@@ -441,3 +441,296 @@
 [INFO] Enemy attacked Player to 20 damage
 [INFO] Damage received: 0 HP: 100
 [INFO] Enemy attacked Player to 20 damage
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: ball
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 35
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 15 HP: 20
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 5
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: ball
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 35
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 20
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 15 HP: 5
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 15 HP: 0
+[INFO] Player attacked Enemy to 20 damage
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: ball
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: ball
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: ball
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: ball
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[ERROR] Fatal error: Failed to load texture: Resources/Textures/wall_01.png
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Damage received: 0 HP: 100
+[INFO] Enemy attacked Player to 20 damage
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started
+[INFO] Application started
+[INFO] Loading game resources
+[INFO] Texture loaded: floor
+[INFO] Texture loaded: wall_01
+[INFO] Texture loaded: rat
+[INFO] Texture loaded: knight
+[INFO] Sound loaded: hurt_01
+[INFO] Sound loaded: step_01
+[INFO] Music loaded: music_menu
+[INFO] Music loaded: music_game
+[INFO] Game resources loaded
+[INFO] Developer level started
+[INFO] Game music started

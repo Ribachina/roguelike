@@ -127,7 +127,7 @@
       <PreprocessorDefinitions>SFML_STATIC;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>$(SolutionDir)XYZEngine;$(SolutionDir)\SFML\SFML-2.5.1\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <ShowIncludes>true</ShowIncludes>
     </ClCompile>
     <Link>
@@ -175,6 +175,7 @@
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyAttackComponent.cpp" />
     <ClCompile Include="EnemyChaseComponent.cpp" />
+    <ClCompile Include="Floor.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameResources.cpp" />
     <ClCompile Include="GameState.cpp" />
@@ -183,6 +184,7 @@
     <ClCompile Include="LevelLoader.cpp" />
     <ClCompile Include="MainMenuComponent.cpp" />
     <ClCompile Include="MainMenuScene.cpp" />
+    <ClCompile Include="MazeGenerator.cpp" />
     <ClCompile Include="Platform.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerControllerComponent.cpp" />
@@ -213,6 +215,7 @@
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyAttackComponent.h" />
     <ClInclude Include="EnemyChaseComponent.h" />
+    <ClInclude Include="Floor.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameResources.h" />
     <ClInclude Include="GameState.h" />
@@ -224,6 +227,7 @@
     <ClInclude Include="LevelLoader.h" />
     <ClInclude Include="MainMenuComponent.h" />
     <ClInclude Include="MainMenuScene.h" />
+    <ClInclude Include="MazeGenerator.h" />
     <ClInclude Include="Platform.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerControllerComponent.h" />

@@ -12,7 +12,7 @@ namespace XYZRoguelike
 	class Wall
 	{
 	public:
-		Wall(float x, float y, float width, float height); // Создаём стену нужного размера в нужнйо позиции
+		Wall(float x, float y, float width, float height); // Создаём стену нужного размера в нужной позиции
 
 		XYZEngine::GameObject* GetGameObject();
 

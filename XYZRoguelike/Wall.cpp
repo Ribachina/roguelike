@@ -13,7 +13,7 @@ namespace XYZRoguelike
 		gameObject = XYZEngine::GameWorld::Instance()->CreateGameObject("Wall");
 
 		auto renderer = gameObject->AddComponent<XYZEngine::SpriteRendererComponent>();
-		renderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("ball"));
+		renderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("wall_01"));
 		renderer->SetPixelSize(static_cast<int>(width), static_cast<int>(height));
 
 		auto transform = gameObject->GetComponent<XYZEngine::TransformComponent>();

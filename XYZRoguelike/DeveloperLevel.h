@@ -12,6 +12,10 @@ using namespace XYZEngine;
 
 namespace XYZRoguelike
 {	
+	class MazeGenerator;
+	class Floor;
+	class Wall;
+	
 	class DeveloperLevel : public Scene
 	{
 	public:
@@ -19,9 +23,12 @@ namespace XYZRoguelike
 		void Restart() override;
 		void Stop() override;
 	private:
+		friend class MazeGenerator;
+		
 		std::shared_ptr<Player> player;
 		std::shared_ptr<RatEnemy> ratEnemy;
 		
 		std::vector<std::shared_ptr<Wall>> walls;
+		std::vector<std::shared_ptr<Floor>> floors;
 	};
 }

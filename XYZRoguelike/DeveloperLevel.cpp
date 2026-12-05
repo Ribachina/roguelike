@@ -1,6 +1,9 @@
 #include "DeveloperLevel.h"
 #include "ResourceSystem.h"
 #include "Logger.h"
+#include "MazeGenerator.h"
+#include "GameObject.h"
+#include "TransformComponent.h"
 
 using namespace XYZEngine;
 
@@ -10,8 +13,22 @@ namespace XYZRoguelike
 	{
 		LOG_INFO("Developer level started");
 		
-		player = std::make_shared<Player>();
-		ratEnemy = std::make_shared<RatEnemy>();
+		// Настройки уровня
+		constexpr int mazeWidth = 21;
+		constexpr int mazeHeight = 13;
+		constexpr float tileSize = 64.f;
+
+		MazeGenerator mazeGenerator(mazeWidth, mazeHeight, tileSize, this); // Генерируем окружение до создания игровых персонажей
+		mazeGenerator.Generate();
+		
+		player = std::make_shared<Player>(); // Размещаем игрока внутри ПРОХОДИМЫХ клеток лабиринта
+		ratEnemy = std::make_shared<RatEnemy>(); // Размещаем крысу внутри ПРОХОДИМЫХ клеток лабиринта
+
+		auto playerTransform = player->GetGameObject()->GetComponent<XYZEngine::TransformComponent>();
+		playerTransform->SetWorldPosition(tileSize, tileSize);
+
+		auto ratTransform = ratEnemy->GetGameObject()->GetComponent<XYZEngine::TransformComponent>();
+		ratTransform->SetWorldPosition((mazeWidth - 2) * tileSize, (mazeHeight - 2) * tileSize);
 
 		sf::Music* gameMusic = XYZEngine::ResourceSystem::Instance()->GetMusic("music_game");
 		if (gameMusic != nullptr)
@@ -25,11 +42,6 @@ namespace XYZRoguelike
 		{
 			LOG_WARNING("Game music resource not founded");
 		}
-
-		walls.push_back(std::make_shared<Wall>(0.f, -300.f, 800.f, 32.f));
-		walls.push_back(std::make_shared<Wall>(0.f, 300.f, 800.f, 32.f));
-		walls.push_back(std::make_shared<Wall>(-400.f, 0.f, 32.f, 600.f));
-		walls.push_back(std::make_shared<Wall>(400.f, 0.f, 32.f, 600.f));
 	}
 	void DeveloperLevel::Restart()
 	{
@@ -47,5 +59,10 @@ namespace XYZRoguelike
 		}
 		
 		GameWorld::Instance()->Clear();
+		walls.clear();
+		floors.clear();
+		player.reset();
+		ratEnemy.reset();
+
 	}
 }
