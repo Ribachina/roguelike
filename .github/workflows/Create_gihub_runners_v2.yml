@@ -1,0 +1,29 @@
+name: Build Game Solution
+
+on:
+  push:
+    branches:
+      - main
+      - M2L4
+
+  pull_request:
+    branches:
+      - main
+      - M2L4
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v3
+
+      - name: Build solution
+        run: |
+          msbuild Game.sln /p:Configuration=Release /p:Platform=x64
