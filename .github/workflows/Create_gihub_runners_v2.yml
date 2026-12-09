@@ -24,6 +24,9 @@ jobs:
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v3
 
+      - name: Setup Nuget
+        uses: NuGet/setup-nuget@v3
+
       - name: Build solution
         run: |
           msbuild Game.sln /p:Configuration=Release /p:Platform=x64
