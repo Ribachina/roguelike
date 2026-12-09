@@ -27,8 +27,16 @@ jobs:
       - name: Setup Nuget
         uses: NuGet/setup-nuget@v3
 
+      - name: Clean NuGet packages
+        shell: pwsh
+        run: |
+         if (Test-Path packages) {
+          Remove-Item packages -Recurse -  Force
+         }
+
       - name: Restore NuGet packages
-        run: nuget restore Game.sln
+        run: nuget restore Game.sln -PackagesDirectory packages -
+NonInteractive
 
       - name: Build solution
         run: |
