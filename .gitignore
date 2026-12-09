@@ -6,3 +6,6 @@
 
 # NuGet packages
 /packages/
+
+# Game logs
+/XYZRoguelike/log.txt
