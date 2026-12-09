@@ -36,3 +36,19 @@ jobs:
 
       - name: Run unit tests
         run: .\x64\Release\EngineTest.exe
+
+      - name: Prepare game build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path Build
+          Copy-Item XYZRoguelike/x64/Release/XYZRoguelike.exe Build/
+          Copy-Item XYZRoguelike/openal32.dll Build/
+          Copy-Item XYZRoguelike/Resources Build/ -Recurse
+
+      - name: Upload game build
+        uses: actions/upload-artifact@v7
+        with:
+          name: Roguelike-Windows-x64
+          path: actions/upload-artifact@v7
+          if-no-files-found: error
+          retention-days: 30
