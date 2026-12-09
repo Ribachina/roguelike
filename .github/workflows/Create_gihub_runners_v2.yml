@@ -31,12 +31,11 @@ jobs:
         shell: pwsh
         run: |
          if (Test-Path packages) {
-          Remove-Item packages -Recurse -  Force
+          Remove-Item packages -Recurse -Force
          }
 
       - name: Restore NuGet packages
-        run: nuget restore Game.sln -PackagesDirectory packages -
-NonInteractive
+        run: nuget restore Game.sln -PackagesDirectory packages -NonInteractive
 
       - name: Build solution
         run: |
