@@ -27,6 +27,9 @@ jobs:
       - name: Setup Nuget
         uses: NuGet/setup-nuget@v3
 
+      - name: Restore NuGet packages
+        run: nuget restore Game.sln
+
       - name: Build solution
         run: |
           msbuild Game.sln /p:Configuration=Release /p:Platform=x64
