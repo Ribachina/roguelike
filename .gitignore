@@ -3,3 +3,6 @@
 **/x86/
 *.vcxproj.filters
 *.vcxproj.user
+
+# NuGet packages
+/packages/
