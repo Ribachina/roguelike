@@ -49,6 +49,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: Roguelike-Windows-x64
-          path: actions/upload-artifact@v7
+          path: Build/
           if-no-files-found: error
           retention-days: 30
