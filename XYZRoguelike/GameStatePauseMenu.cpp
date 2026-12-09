@@ -20,17 +20,13 @@ namespace XYZRoguelike
 		resumeItem.text.setString("Return to game");
 		resumeItem.text.setFont(font);
 		resumeItem.text.setCharacterSize(24);
-		resumeItem.onPressCallback = [](MenuItem&) {
-			Application::Instance().GetGame().PopState();
-			};
+		resumeItem.onPressCallback = [](MenuItem&) { Application::Instance().GetGame().PopState(); };
 
 		MenuItem exitItem;
 		exitItem.text.setString("Exit to main menu");
 		exitItem.text.setFont(font);
 		exitItem.text.setCharacterSize(24);
-		exitItem.onPressCallback = [](MenuItem&) {
-			Application::Instance().GetGame().ExitGame();
-			};
+		exitItem.onPressCallback = [](MenuItem&) { Application::Instance().GetGame().ExitGame(); };
 
 		MenuItem pauseMenu;
 		pauseMenu.childrenOrientation = Orientation::Vertical;
@@ -69,21 +65,20 @@ namespace XYZRoguelike
 
 	void GameStatePauseMenuData::Update(float timeDelta)
 	{
-
 	}
 
 	void GameStatePauseMenuData::Draw(sf::RenderWindow& window)
 	{
 		sf::Vector2f viewSize = (sf::Vector2f)window.getView().getSize();
-		
+
 		background.setSize(viewSize);
 		window.draw(background);
 
-		titleText.setOrigin(GetTextOrigin(titleText, { 0.5f, 0.f }));
+		titleText.setOrigin(GetTextOrigin(titleText, {0.5f, 0.f}));
 		titleText.setPosition(viewSize.x / 2.f, 100);
 		window.draw(titleText);
 
-		menu.Draw(window, window.getView().getCenter(), { 0.5f, 0.f });
+		menu.Draw(window, window.getView().getCenter(), {0.5f, 0.f});
 	}
 
-}
+} // namespace XYZRoguelike

@@ -5,13 +5,13 @@ namespace XYZEngine
 {
 	class GameObject;
 	class TransformComponent;
-}
+} // namespace XYZEngine
 
 namespace XYZRoguelike
 {
 	class AttackComponent : public XYZEngine::Component
 	{
-	public:
+	  public:
 		AttackComponent(XYZEngine::GameObject* gameObject);
 
 		void Update(float deltaTime) override;
@@ -28,7 +28,7 @@ namespace XYZRoguelike
 
 		bool TryAttack(XYZEngine::GameObject* target);
 
-	private:
+	  private:
 		XYZEngine::TransformComponent* transform = nullptr;
 
 		int damage = 10;
@@ -36,4 +36,4 @@ namespace XYZRoguelike
 		float attackCooldown = 1.f;
 		float cooldownTimer = 0.f;
 	};
-}
+} // namespace XYZRoguelike

@@ -60,12 +60,12 @@ namespace XYZRoguelike
 		background.setSize(viewSize);
 		window.draw(background);
 
-		gameWinText.setOrigin(GetTextOrigin(gameWinText, { 0.5f, 1.f }));
+		gameWinText.setOrigin(GetTextOrigin(gameWinText, {0.5f, 1.f}));
 		gameWinText.setPosition(viewSize.x / 2.f, viewSize.y / 2 - 50.f);
 		window.draw(gameWinText);
 
-		hintText.setOrigin(GetTextOrigin(hintText, { 0.5f, 1.f }));
+		hintText.setOrigin(GetTextOrigin(hintText, {0.5f, 1.f}));
 		hintText.setPosition(viewSize.x / 2.f, viewSize.y - 50.f);
 		window.draw(hintText);
 	}
-}
+} // namespace XYZRoguelike

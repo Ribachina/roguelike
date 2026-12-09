@@ -7,16 +7,16 @@ namespace XYZEngine
 {
 	class Engine
 	{
-	public:
+	  public:
 		Engine(const Engine& app) = delete;
-		Engine& operator= (const Engine&) = delete;
+		Engine& operator=(const Engine&) = delete;
 
 		static Engine* Instance();
 
 		void Run();
 
-	private:
+	  private:
 		Engine();
 		~Engine() = default;
 	};
-}
+} // namespace XYZEngine

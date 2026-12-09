@@ -8,11 +8,12 @@ namespace XYZRoguelike
 		rootItem = item;
 
 		InitMenuItem(rootItem);
-		if (!rootItem.childrens.empty()) {
+		if (!rootItem.childrens.empty())
+		{
 			SelectMenuItem(rootItem.childrens.front());
 		}
 	}
-	
+
 	void Menu::InitMenuItem(MenuItem& item)
 	{
 		for (auto& child : item.childrens)
@@ -28,35 +29,34 @@ namespace XYZRoguelike
 
 		std::vector<sf::Text*> texts;
 		texts.reserve(expandedItem.childrens.size());
-		for (auto& child : expandedItem.childrens) {
-			if (child.isEnabled) {
+		for (auto& child : expandedItem.childrens)
+		{
+			if (child.isEnabled)
+			{
 				texts.push_back(&child.text);
 			}
 		}
 
-		DrawTextList(
-			window,
-			texts,
-			expandedItem.childrenSpacing,
-			expandedItem.childrenOrientation,
-			expandedItem.childrenAlignment,
-			position,
-			origin);
+		DrawTextList(window, texts, expandedItem.childrenSpacing, expandedItem.childrenOrientation,
+		             expandedItem.childrenAlignment, position, origin);
 	}
-	
+
 	void Menu::PressOnSelectedItem()
 	{
-		if (!selectedItem) {
+		if (!selectedItem)
+		{
 			return;
 		}
 
-		if (selectedItem->onPressCallback) {
+		if (selectedItem->onPressCallback)
+		{
 			selectedItem->onPressCallback(*selectedItem);
 			return;
 		}
 
 		// default behaviour
-		if (!selectedItem->childrens.empty()) {
+		if (!selectedItem->childrens.empty())
+		{
 			SelectMenuItem(selectedItem->childrens.front());
 		}
 	}
@@ -64,42 +64,45 @@ namespace XYZRoguelike
 	void Menu::GoBack()
 	{
 		MenuItem& parent = GetCurrentContext();
-		if (&parent != &rootItem) {
+		if (&parent != &rootItem)
+		{
 			SelectMenuItem(parent);
 		}
 	}
 
 	void Menu::SwitchToPreviousMenuItem()
 	{
-		if (!selectedItem) {
+		if (!selectedItem)
+		{
 			return;
 		}
-		
+
 		MenuItem* parent = selectedItem->parent;
 		assert(parent); // There always should be parent
 
-		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(), [this](const auto& item) {
-			return selectedItem == &item;
-		});
-		if (it != parent->childrens.begin()) {
+		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(),
+		                       [this](const auto& item) { return selectedItem == &item; });
+		if (it != parent->childrens.begin())
+		{
 			SelectMenuItem(*std::prev(it));
 		}
 	}
 
 	void Menu::SwitchToNextMenuItem()
 	{
-		if (!selectedItem) {
+		if (!selectedItem)
+		{
 			return;
 		}
-		
+
 		MenuItem* parent = selectedItem->parent;
 		assert(parent); // There always should be parent
-		
-		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(), [this](const auto& item) {
-			return selectedItem == &item;
-			});
+
+		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(),
+		                       [this](const auto& item) { return selectedItem == &item; });
 		it = std::next(it);
-		if (it != parent->childrens.end()) {
+		if (it != parent->childrens.end())
+		{
 			SelectMenuItem(*it);
 		}
 	}
@@ -136,4 +139,4 @@ namespace XYZRoguelike
 	{
 		return selectedItem ? *(selectedItem->parent) : rootItem;
 	}
-}
+} // namespace XYZRoguelike

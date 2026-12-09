@@ -13,13 +13,10 @@ namespace XYZRoguelike
 	Game::Game()
 	{
 		// Generate fake records table
-		recordsTable =
-		{
-			{"John", SETTINGS.MAX_APPLES / 2},
-			{"Jane", SETTINGS.MAX_APPLES / 3 },
-			{"Alice", SETTINGS.MAX_APPLES / 4 },
-			{"Bob", SETTINGS.MAX_APPLES / 5 },
-			{"Clementine", SETTINGS.MAX_APPLES / 5 },
+		recordsTable = {
+		    {"John", SETTINGS.MAX_APPLES / 2},       {"Jane", SETTINGS.MAX_APPLES / 3},
+		    {"Alice", SETTINGS.MAX_APPLES / 4},      {"Bob", SETTINGS.MAX_APPLES / 5},
+		    {"Clementine", SETTINGS.MAX_APPLES / 5},
 		};
 
 		stateChangeType = GameStateChangeType::None;
@@ -162,10 +159,12 @@ namespace XYZRoguelike
 
 	void Game::SetOption(GameOptions option, bool value)
 	{
-		if (value) {
+		if (value)
+		{
 			options = (GameOptions)((std::uint8_t)options | (std::uint8_t)option);
 		}
-		else {
+		else
+		{
 			options = (GameOptions)((std::uint8_t)options & ~(std::uint8_t)option);
 		}
 	}
@@ -176,7 +175,8 @@ namespace XYZRoguelike
 		return it == recordsTable.end() ? 0 : it->second;
 	}
 
-	void Game::QuitGame() {
+	void Game::QuitGame()
+	{
 		SwitchStateTo(GameStateType::None);
 	}
 
@@ -189,17 +189,17 @@ namespace XYZRoguelike
 	{
 		SwitchStateTo(GameStateType::Playing);
 	}
-	
+
 	void Game::PauseGame()
 	{
 		PushState(GameStateType::ExitDialog, false);
 	}
-	
+
 	void Game::WinGame()
 	{
 		PushState(GameStateType::GameWin, false);
 	}
-	
+
 	void Game::LooseGame()
 	{
 		PushState(GameStateType::GameOver, false);
@@ -231,4 +231,4 @@ namespace XYZRoguelike
 		auto playingData = (stateStack.back().GetData<GameStatePlayingData>());
 		playingData->LoadNextLevel();
 	}
-}
+} // namespace XYZRoguelike

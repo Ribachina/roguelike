@@ -4,7 +4,7 @@ namespace XYZRoguelike
 {
 	class GameResources
 	{
-	public:
+	  public:
 		static void Load();
 	};
-}
+} // namespace XYZRoguelike

@@ -4,19 +4,16 @@
 #include "Block.h"
 #include "Collidable.h"
 
-
-namespace XYZRoguelike {
+namespace XYZRoguelike
+{
 	class ThreeHitBlock : public SmoothDestroyableBlock
 	{
-	public:
+	  public:
 		ThreeHitBlock(const sf::Vector2f& position);
 
-	private:
+	  private:
 		void OnHit() override;
 
 		void StageChange();
-
-
 	};
-}
-
+} // namespace XYZRoguelike

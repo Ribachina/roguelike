@@ -8,7 +8,7 @@ namespace XYZRoguelike
 {
 	class Ball final : public GameObject, public Colladiable, public IObservable
 	{
-	public:
+	  public:
 		Ball(const sf::Vector2f& position);
 		~Ball() = default;
 		void Update(float timeDelta) override;
@@ -16,16 +16,15 @@ namespace XYZRoguelike
 		void InvertDirectionX();
 		void InvertDirectionY();
 
-		bool GetCollision(std::shared_ptr<Colladiable> collidable) const  override;
+		bool GetCollision(std::shared_ptr<Colladiable> collidable) const override;
 		void ChangeAngle(float x);
 		void restart() override;
 		void ChangeSpeed(float multipleSpeed);
-	private:
+
+	  private:
 		void OnHit();
 		sf::Vector2f direction;
 		float lastAngle = 90;
 		float multiplySpeed = 1.f;
 	};
-}
-
-
+} // namespace XYZRoguelike

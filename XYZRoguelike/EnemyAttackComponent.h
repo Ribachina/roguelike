@@ -8,7 +8,7 @@ namespace XYZRoguelike
 
 	class EnemyAttackComponent : public XYZEngine::Component
 	{
-	public:
+	  public:
 		EnemyAttackComponent(XYZEngine::GameObject* gameObject);
 
 		void Update(float deltaTime) override;
@@ -17,8 +17,8 @@ namespace XYZRoguelike
 		void SetPlayerSearch(PlayerSearchComponent* newPlayerSearch);
 		void SetAttack(AttackComponent* newAttack);
 
-	private:
+	  private:
 		PlayerSearchComponent* playerSearch = nullptr;
 		AttackComponent* attack = nullptr;
 	};
-}
+} // namespace XYZRoguelike

@@ -5,14 +5,15 @@ namespace XYZEngine
 {
 	class GameObject;
 	class TransformComponent;
-}
+} // namespace XYZEngine
 
 namespace XYZRoguelike
 {
-	// Класс поиска игрока. Проверяет расстояние между владельцем и игроком, если игрок внутри detectionRadius, то сохраняет игрока как цель
+	// Класс поиска игрока. Проверяет расстояние между владельцем и игроком, если игрок внутри detectionRadius, то
+	// сохраняет игрока как цель
 	class PlayerSearchComponent : public XYZEngine::Component
 	{
-	public:
+	  public:
 		PlayerSearchComponent(XYZEngine::GameObject* gameObject);
 
 		void Update(float deltaTime) override;
@@ -22,10 +23,10 @@ namespace XYZRoguelike
 
 		void SetDetectionRadius(float radius); // Установка радиуса обнаружения игрока
 
-	private:
+	  private:
 		XYZEngine::TransformComponent* transform = nullptr; // Получение позиции врага
-		XYZEngine::GameObject* target = nullptr; // Получение позиции игрока
+		XYZEngine::GameObject* target = nullptr;            // Получение позиции игрока
 
 		float detectionRadius = 2.f;
 	};
-}
+} // namespace XYZRoguelike

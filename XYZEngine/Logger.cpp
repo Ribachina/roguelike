@@ -12,7 +12,7 @@ namespace XYZEngine
 			{
 			case LogLevel::INFO:
 				return "[INFO]";
-				
+
 			case LogLevel::WARNING:
 				return "[WARNING]";
 
@@ -23,7 +23,7 @@ namespace XYZEngine
 				return "[UNKNOWN]";
 			}
 		}
-	}
+	} // namespace
 
 	void ConsoleSink::Log(LogLevel level, const std::string& message)
 	{
@@ -125,4 +125,4 @@ namespace XYZEngine
 
 		LoggerRegistry::Instance().SetDefaultLogger(logger);
 	}
-}
+} // namespace XYZEngine

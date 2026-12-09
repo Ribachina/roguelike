@@ -9,14 +9,14 @@ namespace XYZRoguelike
 
 	class GameStateMainMenuData : public GameStateData
 	{
-	public:
+	  public:
 		void Init() override;
 		void HandleWindowEvent(const sf::Event& event) override;
 		void Update(float timeDelta) override;
 		void Draw(sf::RenderWindow& window) override;
 
-	private:
+	  private:
 		sf::Font font;
 		Menu menu;
 	};
-}
+} // namespace XYZRoguelike

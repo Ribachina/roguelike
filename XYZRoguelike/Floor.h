@@ -9,13 +9,12 @@ namespace XYZRoguelike
 {
 	class Floor
 	{
-	public:
+	  public:
 		Floor(float x, float y, float width, float height);
 
 		XYZEngine::GameObject* GetGameObject();
 
-	private:
+	  private:
 		XYZEngine::GameObject* gameObject = nullptr;
 	};
-}
-
+} // namespace XYZRoguelike

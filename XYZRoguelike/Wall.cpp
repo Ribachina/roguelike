@@ -21,7 +21,7 @@ namespace XYZRoguelike
 
 		auto rigidbody = gameObject->AddComponent<XYZEngine::RigidbodyComponent>();
 		rigidbody->SetKinematic(true);
-		
+
 		gameObject->AddComponent<XYZEngine::SpriteColliderComponent>();
 	}
 
@@ -29,4 +29,4 @@ namespace XYZRoguelike
 	{
 		return gameObject;
 	}
-}
+} // namespace XYZRoguelike

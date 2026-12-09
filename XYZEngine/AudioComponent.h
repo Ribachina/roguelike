@@ -7,11 +7,11 @@ namespace XYZEngine
 	// Класс для воспроизведения звуковых эффектов
 	class AudioComponent : public Component
 	{
-	public:
+	  public:
 		AudioComponent(GameObject* gameObject); // Создаём класс
 
 		void Update(float deltaTime) override; // Обновляем
-		void Render() override; // Ничего не рисует, но обязаны объявить
+		void Render() override;                // Ничего не рисует, но обязаны объявить
 
 		void SetBuffer(const sf::SoundBuffer& buffer);
 		void Play();
@@ -20,7 +20,7 @@ namespace XYZEngine
 		void SetLoop(bool loop);
 		void SetVolume(float volume);
 
-	private:
+	  private:
 		sf::Sound sound;
 	};
-}
+} // namespace XYZEngine

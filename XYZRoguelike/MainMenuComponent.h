@@ -8,19 +8,18 @@ namespace XYZRoguelike
 {
 	class MainMenuScene;
 
-	
 	// Интерфейс главного меню. Обработка ввода, переключение пунктов и отрисовка
 	class MainMenuComponent : public XYZEngine::Component
 	{
-	public:
+	  public:
 		MainMenuComponent(XYZEngine::GameObject* gameObject);
 
 		void SetMenuScene(MainMenuScene* scene);
-		
+
 		void Update(float deltaTime) override;
 		void Render() override;
 
-	private:
+	  private:
 		MainMenuScene* menuScene = nullptr;
 
 		sf::Font font;
@@ -31,4 +30,4 @@ namespace XYZRoguelike
 		bool enterWasPressed = false;
 		bool escapeWasPressed = false;
 	};
-}
+} // namespace XYZRoguelike

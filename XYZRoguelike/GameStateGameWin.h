@@ -8,13 +8,13 @@ namespace XYZRoguelike
 
 	class GameStateGameWinData : public GameStateData
 	{
-	public:
+	  public:
 		void Init() override;
 		void HandleWindowEvent(const sf::Event& event) override;
 		void Update(float timeDelta) override;
 		void Draw(sf::RenderWindow& window) override;
 
-	private:
+	  private:
 		// Resources
 		sf::Font font;
 
@@ -25,4 +25,4 @@ namespace XYZRoguelike
 		sf::Text gameWinText;
 		sf::Text hintText;
 	};
-}
+} // namespace XYZRoguelike

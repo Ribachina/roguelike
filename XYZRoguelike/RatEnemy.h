@@ -3,11 +3,11 @@
 
 namespace XYZRoguelike
 {
-	
+
 	// Конкретный враг - крыса.
 	class RatEnemy : public Enemy
 	{
-	public:
+	  public:
 		RatEnemy();
 	};
-}
+} // namespace XYZRoguelike

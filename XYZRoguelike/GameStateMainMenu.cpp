@@ -13,32 +13,34 @@ namespace XYZRoguelike
 		startGame.text.setString("Start Game");
 		startGame.text.setFont(font);
 		startGame.text.setCharacterSize(24);
-		startGame.onPressCallback = [](MenuItem&) {
-			Application::Instance().GetGame().StartGame();
-			};
+		startGame.onPressCallback = [](MenuItem&) { Application::Instance().GetGame().StartGame(); };
 		const bool isInfiniteApples = Application::Instance().GetGame().IsEnableOptions(GameOptions::InfiniteApples);
 		MenuItem optionsInfiniteApplesItem;
 		optionsInfiniteApplesItem.text.setString("Infinite Apples: " + std::string(isInfiniteApples ? "On" : "Off"));
 		optionsInfiniteApplesItem.text.setFont(font);
 		optionsInfiniteApplesItem.text.setCharacterSize(24);
-		optionsInfiniteApplesItem.onPressCallback = [](MenuItem& item) {
+		optionsInfiniteApplesItem.onPressCallback = [](MenuItem& item)
+		{
 			Game& game = Application::Instance().GetGame();
 			bool newOptionValue = !game.IsEnableOptions(GameOptions::InfiniteApples);
 			game.SetOption(GameOptions::InfiniteApples, newOptionValue);
 			item.text.setString("Infinite Apples: " + std::string(newOptionValue ? "On" : "Off"));
-			};
+		};
 
-		const bool isWithAcceleration = Application::Instance().GetGame().IsEnableOptions(GameOptions::WithAcceleration);
+		const bool isWithAcceleration =
+		    Application::Instance().GetGame().IsEnableOptions(GameOptions::WithAcceleration);
 		MenuItem optionsWithAccelerationItem;
-		optionsWithAccelerationItem.text.setString("With Acceleration: " + std::string(isWithAcceleration ? "On" : "Off"));
+		optionsWithAccelerationItem.text.setString("With Acceleration: " +
+		                                           std::string(isWithAcceleration ? "On" : "Off"));
 		optionsWithAccelerationItem.text.setFont(font);
 		optionsWithAccelerationItem.text.setCharacterSize(24);
-		optionsWithAccelerationItem.onPressCallback = [](MenuItem& item) {
+		optionsWithAccelerationItem.onPressCallback = [](MenuItem& item)
+		{
 			Game& game = Application::Instance().GetGame();
 			bool newOptionValue = !game.IsEnableOptions(GameOptions::WithAcceleration);
 			game.SetOption(GameOptions::WithAcceleration, newOptionValue);
 			item.text.setString("With Acceleration: " + std::string(newOptionValue ? "On" : "Off"));
-			};
+		};
 
 		MenuItem options;
 		options.text.setString("Options");
@@ -57,25 +59,19 @@ namespace XYZRoguelike
 		recordsItem.text.setString("Records");
 		recordsItem.text.setFont(font);
 		recordsItem.text.setCharacterSize(24);
-		recordsItem.onPressCallback = [](MenuItem&) {
-			Application::Instance().GetGame().ShowRecords();
-			};
+		recordsItem.onPressCallback = [](MenuItem&) { Application::Instance().GetGame().ShowRecords(); };
 
 		MenuItem yesItem;
 		yesItem.text.setString("Yes");
 		yesItem.text.setFont(font);
 		yesItem.text.setCharacterSize(24);
-		yesItem.onPressCallback = [](MenuItem&) {
-			Application::Instance().GetGame().QuitGame();
-			};
+		yesItem.onPressCallback = [](MenuItem&) { Application::Instance().GetGame().QuitGame(); };
 
 		MenuItem noItem;
 		noItem.text.setString("No");
 		noItem.text.setFont(font);
 		noItem.text.setCharacterSize(24);
-		noItem.onPressCallback = [this](MenuItem&) {
-			menu.GoBack();
-			};
+		noItem.onPressCallback = [this](MenuItem&) { menu.GoBack(); };
 
 		MenuItem exitGameItem;
 		exitGameItem.text.setString("Exit Game");
@@ -119,15 +115,15 @@ namespace XYZRoguelike
 			{
 				menu.PressOnSelectedItem();
 			}
-			
+
 			Orientation orientation = menu.GetCurrentContext().childrenOrientation;
 			if (orientation == Orientation::Vertical && event.key.code == sf::Keyboard::Up ||
-				orientation == Orientation::Horizontal && event.key.code == sf::Keyboard::Left)
+			    orientation == Orientation::Horizontal && event.key.code == sf::Keyboard::Left)
 			{
 				menu.SwitchToPreviousMenuItem();
 			}
 			else if (orientation == Orientation::Vertical && event.key.code == sf::Keyboard::Down ||
-						orientation == Orientation::Horizontal && event.key.code == sf::Keyboard::Right)
+			         orientation == Orientation::Horizontal && event.key.code == sf::Keyboard::Right)
 			{
 				menu.SwitchToNextMenuItem();
 			}
@@ -136,7 +132,6 @@ namespace XYZRoguelike
 
 	void GameStateMainMenuData::Update(float timeDelta)
 	{
-
 	}
 
 	void GameStateMainMenuData::Draw(sf::RenderWindow& window)
@@ -144,11 +139,11 @@ namespace XYZRoguelike
 		sf::Vector2f viewSize = (sf::Vector2f)window.getView().getSize();
 
 		sf::Text* hintText = &menu.GetCurrentContext().hintText;
-		hintText->setOrigin(GetTextOrigin(*hintText, { 0.5f, 0.f }));
+		hintText->setOrigin(GetTextOrigin(*hintText, {0.5f, 0.f}));
 		hintText->setPosition(viewSize.x / 2.f, 150.f);
 		window.draw(*hintText);
 
-		menu.Draw(window, viewSize / 2.f, { 0.5f, 0.f });
+		menu.Draw(window, viewSize / 2.f, {0.5f, 0.f});
 	}
 
-}
+} // namespace XYZRoguelike

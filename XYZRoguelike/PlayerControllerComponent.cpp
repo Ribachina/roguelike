@@ -12,8 +12,7 @@
 
 namespace XYZRoguelike
 {
-	PlayerControllerComponent::PlayerControllerComponent(XYZEngine::GameObject* gameObject)
-		: Component(gameObject)
+	PlayerControllerComponent::PlayerControllerComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		input = gameObject->GetComponent<XYZEngine::InputComponent>();
 		rigidbody = gameObject->GetComponent<XYZEngine::RigidbodyComponent>();
@@ -23,13 +22,13 @@ namespace XYZRoguelike
 		attack = gameObject->GetComponent<AttackComponent>();
 		assert(attack != nullptr && "AttackComponent is required for PlayerControllerComponent");
 	}
-	
+
 	void PlayerControllerComponent::Update(float deltaTime)
 	{
 		float horizontal = input->GetHorizontalAxis();
 		float vertical = input->GetVerticalAxis();
 
-		XYZEngine::Vector2Df direction{ horizontal, vertical };
+		XYZEngine::Vector2Df direction{horizontal, vertical};
 
 		rigidbody->SetLinearVelocity(direction * moveSpeed);
 
@@ -42,10 +41,10 @@ namespace XYZRoguelike
 			{
 				if (stepSound != nullptr)
 				{
-				audio->SetBuffer(*stepSound);
-				audio->Play();
+					audio->SetBuffer(*stepSound);
+					audio->Play();
 				}
-				
+
 				stepTimer = 0.f;
 			}
 		}
@@ -76,4 +75,4 @@ namespace XYZRoguelike
 	void PlayerControllerComponent::Render()
 	{
 	}
-}
+} // namespace XYZRoguelike

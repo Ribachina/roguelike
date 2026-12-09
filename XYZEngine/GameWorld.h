@@ -7,7 +7,7 @@ namespace XYZEngine
 {
 	class GameWorld
 	{
-	public:
+	  public:
 		static GameWorld* Instance();
 
 		void Update(float deltaTime);
@@ -23,12 +23,16 @@ namespace XYZEngine
 		void Print() const;
 
 		GameObject* FindGameObject(const std::string& name) const; // Метод ищет объекты в игре по имени
-	private:
-		GameWorld() {}
-		~GameWorld() {}
+	  private:
+		GameWorld()
+		{
+		}
+		~GameWorld()
+		{
+		}
 
 		GameWorld(GameWorld const&) = delete;
-		GameWorld& operator= (GameWorld const&) = delete;
+		GameWorld& operator=(GameWorld const&) = delete;
 
 		float fixedCounter = 0.f;
 
@@ -37,4 +41,4 @@ namespace XYZEngine
 
 		void DestroyGameObjectImmediate(GameObject* gameObject);
 	};
-}
+} // namespace XYZEngine

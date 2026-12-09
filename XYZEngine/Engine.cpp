@@ -22,7 +22,7 @@ namespace XYZEngine
 	{
 		sf::Clock gameClock;
 		sf::Event event;
-		
+
 		while (RenderSystem::Instance()->GetMainWindow().isOpen())
 		{
 			sf::Time dt = gameClock.restart();
@@ -51,4 +51,4 @@ namespace XYZEngine
 			RenderSystem::Instance()->GetMainWindow().display();
 		}
 	}
-}
+} // namespace XYZEngine

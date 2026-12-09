@@ -22,4 +22,4 @@ namespace XYZEngine
 	{
 		window->draw(drawable);
 	}
-}
+} // namespace XYZEngine

@@ -3,7 +3,9 @@
 
 namespace XYZEngine
 {
-	InputComponent::InputComponent(GameObject* gameObject) : Component(gameObject) {}
+	InputComponent::InputComponent(GameObject* gameObject) : Component(gameObject)
+	{
+	}
 
 	void InputComponent::Update(float deltaTime)
 	{
@@ -30,7 +32,6 @@ namespace XYZEngine
 	}
 	void InputComponent::Render()
 	{
-
 	}
 
 	float InputComponent::GetHorizontalAxis() const
@@ -45,4 +46,4 @@ namespace XYZEngine
 	{
 		return sf::Keyboard::isKeyPressed(key);
 	}
-}
+} // namespace XYZEngine

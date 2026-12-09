@@ -7,7 +7,7 @@ namespace XYZEngine
 {
 	class RigidbodyComponent : public Component
 	{
-	public:
+	  public:
 		RigidbodyComponent(GameObject* gameObject);
 
 		void Update(float deltaTime) override;
@@ -29,10 +29,11 @@ namespace XYZEngine
 
 		void SetKinematic(bool newIsKinematic);
 		bool GetKinematic() const;
-	private:
+
+	  private:
 		TransformComponent* transform;
 
-		Vector2Df linearVelocity = { 0.f, 0.f };
+		Vector2Df linearVelocity = {0.f, 0.f};
 		float angleVelocity = 0.f;
 
 		float linearDamping = 0.f;
@@ -40,4 +41,4 @@ namespace XYZEngine
 
 		bool isKinematic = false;
 	};
-}
+} // namespace XYZEngine

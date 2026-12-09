@@ -3,13 +3,13 @@
 
 class Bonus
 {
-public:
+  public:
 	Bonus(std::function<void()>&& bonusActivate, std::function<void()>&& bonusDeactivate, float bonusDuration);
 
 	void Activate();
 	void Update(float timeDelta);
 
-private:
+  private:
 	void Deactivate();
 
 	std::function<void()> activation = []() {};
@@ -18,4 +18,3 @@ private:
 	float curentActiveTime = 0;
 	bool isActive = false;
 };
-

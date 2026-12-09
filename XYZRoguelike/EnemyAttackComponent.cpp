@@ -4,12 +4,10 @@
 
 namespace XYZRoguelike
 {
-	EnemyAttackComponent::EnemyAttackComponent(XYZEngine::GameObject* gameObject)
-		: Component(gameObject)
+	EnemyAttackComponent::EnemyAttackComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
-		
 	}
-	
+
 	void EnemyAttackComponent::SetPlayerSearch(PlayerSearchComponent* newPlayerSearch)
 	{
 		playerSearch = newPlayerSearch;
@@ -35,9 +33,8 @@ namespace XYZRoguelike
 
 		attack->TryAttack(target);
 	}
-	
+
 	void EnemyAttackComponent::Render()
 	{
-
 	}
-}
+} // namespace XYZRoguelike

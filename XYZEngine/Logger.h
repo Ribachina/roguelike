@@ -21,7 +21,7 @@ namespace XYZEngine
 
 	class LogSink
 	{
-	public:
+	  public:
 		virtual void Log(LogLevel level, const std::string& message) = 0;
 
 		virtual ~LogSink() = default;
@@ -29,26 +29,26 @@ namespace XYZEngine
 
 	class ConsoleSink : public LogSink
 	{
-	public:
+	  public:
 		void Log(LogLevel level, const std::string& message) override;
 	};
 
 	class FileSink : public LogSink
 	{
-	public:
+	  public:
 		FileSink(const std::string& filename);
 
 		void Log(LogLevel level, const std::string& message) override;
 
 		~FileSink();
 
-	private:
+	  private:
 		std::ofstream logFile;
 	};
 
 	class Logger
 	{
-	public:
+	  public:
 		void AddSink(std::shared_ptr<LogSink> sink);
 
 		void Log(LogLevel level, const std::string& message);
@@ -57,14 +57,14 @@ namespace XYZEngine
 		void Warning(const std::string& message);
 		void Error(const std::string& message);
 
-	private:
+	  private:
 		std::vector<std::shared_ptr<LogSink>> sinks;
 		std::mutex logMutex;
 	};
 
 	class LoggerRegistry
 	{
-	public:
+	  public:
 		static LoggerRegistry& Instance();
 
 		std::shared_ptr<Logger> GetLogger(const std::string& name);
@@ -73,7 +73,7 @@ namespace XYZEngine
 
 		void SetDefaultLogger(std::shared_ptr<Logger> logger);
 
-	private:
+	  private:
 		LoggerRegistry() = default;
 
 		std::unordered_map<std::string, std::shared_ptr<Logger>> loggers;
@@ -84,4 +84,4 @@ namespace XYZEngine
 	};
 
 	void SetupLogger();
-}
+} // namespace XYZEngine

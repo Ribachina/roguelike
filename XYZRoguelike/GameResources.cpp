@@ -7,7 +7,7 @@ namespace XYZRoguelike
 	void GameResources::Load()
 	{
 		LOG_INFO("Loading game resources");
-		
+
 		auto resources = XYZEngine::ResourceSystem::Instance();
 
 		resources->LoadTexture("floor", "Resources/Textures/floor.png");
@@ -21,4 +21,4 @@ namespace XYZRoguelike
 
 		LOG_INFO("Game resources loaded");
 	}
-}
+} // namespace XYZRoguelike

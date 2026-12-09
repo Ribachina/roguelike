@@ -9,10 +9,11 @@ namespace XYZRoguelike
 {
 	class Block : public GameObject, public Colladiable, public IObservable
 	{
-	protected:
+	  protected:
 		void OnHit();
 		int hitCount = 1;
-	public:
+
+	  public:
 		Block(const sf::Vector2f& position, const sf::Color& color = sf::Color::Green);
 		virtual ~Block();
 		bool GetCollision(std::shared_ptr<Colladiable> collidableObject) const override;
@@ -22,10 +23,11 @@ namespace XYZRoguelike
 
 	class SmoothDestroyableBlock : public Block, public IDelayedAction
 	{
-	protected:
+	  protected:
 		void OnHit() override;
 		sf::Color color;
-	public:
+
+	  public:
 		SmoothDestroyableBlock(const sf::Vector2f& position, const sf::Color& color = sf::Color::Green);
 		~SmoothDestroyableBlock() = default;
 		void Update(float timeDelta) override;
@@ -37,13 +39,13 @@ namespace XYZRoguelike
 
 	class UnbreackableBlock : public Block
 	{
-	public:
+	  public:
 		UnbreackableBlock(const sf::Vector2f& position);
 		void OnHit() override;
-		void Update(float) {
+		void Update(float)
+		{
 			int i = 0;
 			++i;
 		};
 	};
-}
-
+} // namespace XYZRoguelike

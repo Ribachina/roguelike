@@ -11,7 +11,7 @@ namespace XYZEngine
 {
 	class TransformComponent : public Component
 	{
-	public:
+	  public:
 		TransformComponent(GameObject* gameObject);
 
 		void Update(float deltaTime) override;
@@ -50,19 +50,19 @@ namespace XYZEngine
 		const Matrix2D GetWorldTransform() const;
 		void Print() const;
 
-	private:
+	  private:
 		TransformComponent* parent = nullptr;
 
 		mutable Matrix2D localTransform;
 		mutable bool isUpdated = false;
 
-		mutable Vector2Df localPosition = { 0, 0 };
+		mutable Vector2Df localPosition = {0, 0};
 		mutable float localRotation = 0.f;
-		mutable Vector2Df localScale = { 1, 1 };
+		mutable Vector2Df localScale = {1, 1};
 
-		mutable Vector2Df position = { 0, 0 };
+		mutable Vector2Df position = {0, 0};
 		mutable float rotation = 0.f;
-		mutable Vector2Df scale = { 1, 1 };
+		mutable Vector2Df scale = {1, 1};
 
 		void setWorldInfoFrom(const Matrix2D& transform) const;
 		void setLocalInfoFrom(const Matrix2D& transform) const;
@@ -70,4 +70,4 @@ namespace XYZEngine
 		void updateLocalTransform(const Vector2Df& position, float rotation, const Vector2Df& scale) const;
 		Matrix2D createTransform(const Vector2Df& position, float rotation, const Vector2Df& scale) const;
 	};
-}
+} // namespace XYZEngine

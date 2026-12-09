@@ -12,12 +12,14 @@ namespace
 namespace XYZRoguelike
 {
 	Block::Block(const sf::Vector2f& position, const sf::Color& color)
-		: GameObject(SETTINGS.TEXTURES_PATH + TEXTURE_ID + ".png", position, SETTINGS.BLOCK_WIDTH, SETTINGS.BLOCK_HEIGHT)
+	    : GameObject(SETTINGS.TEXTURES_PATH + TEXTURE_ID + ".png", position, SETTINGS.BLOCK_WIDTH,
+	                 SETTINGS.BLOCK_HEIGHT)
 	{
 		sprite.setColor(color);
 	}
 
-	bool Block::GetCollision(std::shared_ptr<Colladiable> collidableObject) const {
+	bool Block::GetCollision(std::shared_ptr<Colladiable> collidableObject) const
+	{
 		auto gameObject = std::dynamic_pointer_cast<GameObject>(collidableObject);
 		assert(gameObject);
 		sf::Rect rect = gameObject->GetRect();
@@ -38,31 +40,27 @@ namespace XYZRoguelike
 
 	void Block::Update(float timeDelta)
 	{
-
 	}
 
-	Block::~Block() {
-
-	}
-	
-
-
-	SmoothDestroyableBlock::SmoothDestroyableBlock(const sf::Vector2f& position, const sf::Color& color)
-		: Block(position, color)
-		, color(color)
-
+	Block::~Block()
 	{
 	}
 
+	SmoothDestroyableBlock::SmoothDestroyableBlock(const sf::Vector2f& position, const sf::Color& color)
+	    : Block(position, color), color(color)
 
+	{
+	}
 
 	void SmoothDestroyableBlock::Update(float timeDelta)
 	{
 		UpdateTimer(timeDelta);
 	}
 
-	bool SmoothDestroyableBlock::GetCollision(std::shared_ptr<Colladiable> collidableObject) const {
-		if (isTimerStarted_) {
+	bool SmoothDestroyableBlock::GetCollision(std::shared_ptr<Colladiable> collidableObject) const
+	{
+		if (isTimerStarted_)
+		{
 			return false;
 		}
 
@@ -91,10 +89,12 @@ namespace XYZRoguelike
 	}
 
 	UnbreackableBlock::UnbreackableBlock(const sf::Vector2f& position)
-		: Block(position, sf::Color::Color(105, 105, 105))
-	{	}
+	    : Block(position, sf::Color::Color(105, 105, 105))
+	{
+	}
 
-	void UnbreackableBlock::OnHit() {
+	void UnbreackableBlock::OnHit()
+	{
 		//--hit_count ;
 	}
-}
+} // namespace XYZRoguelike

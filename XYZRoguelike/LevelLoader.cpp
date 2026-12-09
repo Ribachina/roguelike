@@ -5,12 +5,15 @@
 #include <assert.h>
 #include <filesystem>
 
-namespace XYZRoguelike {
-	Level& LevelLoader::GetLevel(int i) {
+namespace XYZRoguelike
+{
+	Level& LevelLoader::GetLevel(int i)
+	{
 		return levels.at(i);
 	}
 
-	BlockType LevelLoader::CharToBlockType(char symbol) {
+	BlockType LevelLoader::CharToBlockType(char symbol)
+	{
 		BlockType blockType;
 		switch (symbol)
 		{
@@ -30,13 +33,16 @@ namespace XYZRoguelike {
 		return blockType;
 	}
 
-	void LevelLoader::LoadLevelsFromFile() {
+	void LevelLoader::LoadLevelsFromFile()
+	{
 		std::string filepath = SETTINGS.LEVELS_CONFIG_PATH;
 		std::string line;
 		std::ifstream file(filepath);
 		int y = 0;
-		while (getline(file, line)) {
-			if (line.rfind("level ", 0) == 0) {
+		while (getline(file, line))
+		{
+			if (line.rfind("level ", 0) == 0)
+			{
 				auto level = std::stoi(line.substr(6, line.size() - 6));
 				levels.emplace_back(Level());
 				y = 0;
@@ -44,9 +50,11 @@ namespace XYZRoguelike {
 			else
 			{
 				int x = 0;
-				for (char c : line) {
-					if (c != ' ') {
-						levels.back().m_blocks.emplace_back(std::make_pair(sf::Vector2i{ x, y }, CharToBlockType(c)));
+				for (char c : line)
+				{
+					if (c != ' ')
+					{
+						levels.back().m_blocks.emplace_back(std::make_pair(sf::Vector2i{x, y}, CharToBlockType(c)));
 					}
 					++x;
 				}
@@ -60,4 +68,4 @@ namespace XYZRoguelike {
 	{
 		return levels.size();
 	}
-}
+} // namespace XYZRoguelike

@@ -17,16 +17,20 @@ namespace XYZRoguelike
 
 	class GameState
 	{
-	public:
+	  public:
 		GameState() = default;
 		GameState(GameStateType type, bool isExclusivelyVisible);
 		GameState(const GameState& state) = delete;
-		GameState(GameState&& state) { operator=(std::move(state)); }
+		GameState(GameState&& state)
+		{
+			operator=(std::move(state));
+		}
 
 		~GameState();
 
-		GameState& operator= (const GameState& state) = delete;
-		GameState& operator= (GameState&& state) noexcept {
+		GameState& operator=(const GameState& state) = delete;
+		GameState& operator=(GameState&& state) noexcept
+		{
 			type = state.type;
 			data = std::move(state.data);
 			isExclusivelyVisible = state.isExclusivelyVisible;
@@ -34,11 +38,17 @@ namespace XYZRoguelike
 			return *this;
 		}
 
-		GameStateType GetType() const { return type; }
-		bool IsExclusivelyVisible() const { return isExclusivelyVisible; }
+		GameStateType GetType() const
+		{
+			return type;
+		}
+		bool IsExclusivelyVisible() const
+		{
+			return isExclusivelyVisible;
+		}
 
-		template<class T>
-		T* GetData() const {
+		template <class T> T* GetData() const
+		{
 			return static_cast<T*>(data.get());
 		}
 
@@ -46,10 +56,10 @@ namespace XYZRoguelike
 		void Draw(sf::RenderWindow& window);
 		void HandleWindowEvent(sf::Event& event);
 
-	private:
+	  private:
 		GameStateType type = GameStateType::None;
 		std::shared_ptr<GameStateData> data = nullptr;
 		bool isExclusivelyVisible = false;
 	};
 
-}
+} // namespace XYZRoguelike

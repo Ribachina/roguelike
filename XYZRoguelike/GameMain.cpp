@@ -16,10 +16,11 @@ int main()
 {
 	XYZEngine::SetupLogger();
 	LOG_INFO("Application started");
-	
+
 	try
 	{
-		XYZEngine::RenderSystem::Instance()->SetMainWindow(new sf::RenderWindow(sf::VideoMode(1280, 720), "XYZRoguelike"));
+		XYZEngine::RenderSystem::Instance()->SetMainWindow(
+		    new sf::RenderWindow(sf::VideoMode(1280, 720), "XYZRoguelike"));
 
 		GameResources::Load();
 
@@ -27,7 +28,6 @@ int main()
 		auto mainMenuScene = std::make_shared<MainMenuScene>(developerLevel);
 
 		mainMenuScene->Start();
-
 
 		XYZEngine::Engine::Instance()->Run();
 

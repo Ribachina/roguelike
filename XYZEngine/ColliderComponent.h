@@ -12,7 +12,7 @@ namespace XYZEngine
 {
 	class ColliderComponent : public Component
 	{
-	public:
+	  public:
 		ColliderComponent(GameObject* gameObject);
 
 		virtual void Update(float deltaTime) = 0;
@@ -31,7 +31,7 @@ namespace XYZEngine
 
 		friend class PhysicsSystem;
 
-	protected:
+	  protected:
 		sf::FloatRect bounds;
 		bool isTrigger = false;
 
@@ -43,4 +43,4 @@ namespace XYZEngine
 		std::vector<std::function<void(Trigger)>> onTriggerEnterActions;
 		std::vector<std::function<void(Trigger)>> onTriggerExitActions;
 	};
-}
+} // namespace XYZEngine

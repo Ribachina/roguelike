@@ -28,7 +28,7 @@ namespace XYZEngine
 	void SetSpriteSize(sf::Sprite& sprite, float desiredWidth, float desiredHeight)
 	{
 		sf::FloatRect spriteRect = sprite.getGlobalBounds();
-		sf::Vector2f scale = { desiredWidth / spriteRect.width, desiredHeight / spriteRect.height };
+		sf::Vector2f scale = {desiredWidth / spriteRect.width, desiredHeight / spriteRect.height};
 		sprite.setScale(scale);
 	}
 
@@ -40,24 +40,28 @@ namespace XYZEngine
 
 	void SetSpriteRandomPosition(sf::Sprite& sprite, const sf::FloatRect& rect, const std::list<sf::Sprite>& collection)
 	{
-		
 	}
 
-	bool CheckSpriteIntersection(const sf::Sprite& sprite1, const sf::Sprite& sprite2) {
+	bool CheckSpriteIntersection(const sf::Sprite& sprite1, const sf::Sprite& sprite2)
+	{
 		const auto distance = sprite1.getPosition() - sprite2.getPosition();
-		if (sqrtf(distance.x * distance.x + distance.y * distance.y) * 2 < sprite1.getGlobalBounds().width + sprite2.getGlobalBounds().width) {
+		if (sqrtf(distance.x * distance.x + distance.y * distance.y) * 2 <
+		    sprite1.getGlobalBounds().width + sprite2.getGlobalBounds().width)
+		{
 			return true;
 		}
 		return false;
 	}
 
-	sf::Vector2f GetVectorBetweenSprites(const sf::Sprite& spriteFrom, const sf::Sprite& spriteTo) {
+	sf::Vector2f GetVectorBetweenSprites(const sf::Sprite& spriteFrom, const sf::Sprite& spriteTo)
+	{
 		const auto result = spriteTo.getPosition() - spriteFrom.getPosition();
 		return result;
 	}
 
-	float GetManhattanDistanceBetweenSprites(const sf::Sprite& spriteFrom, const sf::Sprite& spriteTo) {
+	float GetManhattanDistanceBetweenSprites(const sf::Sprite& spriteFrom, const sf::Sprite& spriteTo)
+	{
 		const auto result = spriteTo.getPosition() - spriteFrom.getPosition();
 		return std::fabs(result.x) + std::fabs(result.y);
 	}
-}
+} // namespace XYZEngine

@@ -9,7 +9,7 @@ namespace XYZEngine
 {
 	class SpriteRendererComponent : public Component
 	{
-	public:
+	  public:
 		SpriteRendererComponent(GameObject* gameObject);
 		~SpriteRendererComponent();
 
@@ -22,7 +22,8 @@ namespace XYZEngine
 
 		void FlipX(bool flip);
 		void FlipY(bool flip);
-	private:
+
+	  private:
 		Vector2Df scale;
 		sf::Sprite* sprite;
 		TransformComponent* transform;
@@ -30,4 +31,4 @@ namespace XYZEngine
 		bool isFlipX = false;
 		bool isFlipY = false;
 	};
-}
+} // namespace XYZEngine

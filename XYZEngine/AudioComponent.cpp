@@ -39,4 +39,4 @@ namespace XYZEngine
 	{
 		sound.setVolume(volume);
 	}
-}
+} // namespace XYZEngine

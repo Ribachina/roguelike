@@ -1,9 +1,7 @@
 #include "Bonus.h"
 
-Bonus::Bonus(std::function<void()>&& bonusActivate, std::function<void()>&& bonusDeactivate, float bonusDuration) :
-	activation(std::move(bonusActivate)),
-	deactivation(std::move(bonusDeactivate)),
-	duration(bonusDuration)
+Bonus::Bonus(std::function<void()>&& bonusActivate, std::function<void()>&& bonusDeactivate, float bonusDuration)
+    : activation(std::move(bonusActivate)), deactivation(std::move(bonusDeactivate)), duration(bonusDuration)
 {
 }
 
@@ -33,4 +31,3 @@ void Bonus::Deactivate()
 	if (deactivation)
 		deactivation();
 }
-

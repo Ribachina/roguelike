@@ -4,7 +4,9 @@
 
 namespace XYZEngine
 {
-	Component::Component(GameObject* gameObject) : gameObject(gameObject) {}
+	Component::Component(GameObject* gameObject) : gameObject(gameObject)
+	{
+	}
 	Component::~Component()
 	{
 		std::cout << "Deleted component: " << this << std::endl;
@@ -13,4 +15,4 @@ namespace XYZEngine
 	{
 		return gameObject;
 	}
-}
+} // namespace XYZEngine

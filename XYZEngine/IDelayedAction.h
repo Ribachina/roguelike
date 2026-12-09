@@ -6,12 +6,13 @@ namespace XYZEngine
 {
 	class IDelayedAction
 	{
-	protected:
+	  protected:
 		bool isTimerStarted_ = false;
 		float destroyTime_ = 0;
 		float currentTime_ = 0;
 
-		virtual void UpdateTimer(float deltaTime) {
+		virtual void UpdateTimer(float deltaTime)
+		{
 			if (!isTimerStarted_)
 				return;
 			currentTime_ -= deltaTime;
@@ -25,7 +26,8 @@ namespace XYZEngine
 
 		virtual void FinalAction() = 0;
 		virtual void EachTickAction(float deltaTime) = 0;
-	public:
+
+	  public:
 		void StartTimer(float destroyTime)
 		{
 			destroyTime_ = destroyTime;
@@ -34,4 +36,4 @@ namespace XYZEngine
 		}
 	};
 
-}
+} // namespace XYZEngine

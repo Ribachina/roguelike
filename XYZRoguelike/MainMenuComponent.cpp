@@ -6,8 +6,7 @@
 
 namespace XYZRoguelike
 {
-	MainMenuComponent::MainMenuComponent(XYZEngine::GameObject* gameObject)
-		: Component(gameObject)
+	MainMenuComponent::MainMenuComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		const bool fontLoaded = font.loadFromFile("Resources/Fonts/Roboto-Regular.ttf");
 		assert(fontLoaded);
@@ -17,12 +16,12 @@ namespace XYZRoguelike
 		startGame.text.setFont(font);
 		startGame.text.setCharacterSize(24);
 		startGame.onPressCallback = [this](MenuItem&)
+		{
+			if (menuScene != nullptr)
 			{
-				if (menuScene != nullptr)
-				{
-					menuScene->StartGame();
-				}
-			};
+				menuScene->StartGame();
+			}
+		};
 
 		MenuItem options;
 		options.text.setString("Options");
@@ -111,11 +110,11 @@ namespace XYZRoguelike
 		sf::Vector2f viewSize = window.getView().getSize();
 		sf::Text& hintText = menu.GetCurrentContext().hintText;
 
-		hintText.setOrigin(GetTextOrigin(hintText, { 0.5f, 0.f }));
+		hintText.setOrigin(GetTextOrigin(hintText, {0.5f, 0.f}));
 		hintText.setPosition(viewSize.x / 2.f, 150.f);
 
 		window.draw(hintText);
-		menu.Draw(window, viewSize / 2.f, { 0.5f, 0.f });
+		menu.Draw(window, viewSize / 2.f, {0.5f, 0.f});
 	}
 
-}
+} // namespace XYZRoguelike

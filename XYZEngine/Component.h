@@ -6,7 +6,7 @@ namespace XYZEngine
 
 	class Component
 	{
-	public:
+	  public:
 		Component(GameObject* gameObject);
 		virtual ~Component();
 
@@ -14,7 +14,8 @@ namespace XYZEngine
 		virtual void Render() = 0;
 
 		GameObject* GetGameObject();
-	protected:
+
+	  protected:
 		GameObject* gameObject;
 	};
-}
+} // namespace XYZEngine

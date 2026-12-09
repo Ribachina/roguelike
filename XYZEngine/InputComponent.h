@@ -1,13 +1,13 @@
 #pragma once
 
 #include "Component.h"
-#include <SFML/Window.hpp> 
+#include <SFML/Window.hpp>
 
 namespace XYZEngine
 {
 	class InputComponent : public Component
 	{
-	public:
+	  public:
 		InputComponent(GameObject* gameObject);
 
 		void Update(float deltaTime) override;
@@ -18,8 +18,8 @@ namespace XYZEngine
 
 		bool IsKeyPressed(sf::Keyboard::Key key) const;
 
-	private:
+	  private:
 		float horizontalAxis = 0.f;
 		float verticalAxis = 0.f;
 	};
-}
+} // namespace XYZEngine

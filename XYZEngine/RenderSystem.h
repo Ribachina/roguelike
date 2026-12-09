@@ -6,7 +6,7 @@ namespace XYZEngine
 {
 	class RenderSystem
 	{
-	public:
+	  public:
 		static RenderSystem* Instance();
 
 		void SetMainWindow(sf::RenderWindow* newWindow);
@@ -14,13 +14,17 @@ namespace XYZEngine
 
 		void Render(const sf::Drawable& drawable);
 
-	private:
+	  private:
 		sf::RenderWindow* window = nullptr;
 
-		RenderSystem() {}
-		~RenderSystem() {}
+		RenderSystem()
+		{
+		}
+		~RenderSystem()
+		{
+		}
 
 		RenderSystem(RenderSystem const&) = delete;
-		RenderSystem& operator= (RenderSystem const&) = delete;
+		RenderSystem& operator=(RenderSystem const&) = delete;
 	};
-}
+} // namespace XYZEngine

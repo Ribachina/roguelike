@@ -4,7 +4,8 @@
 
 namespace XYZRoguelike
 {
-	int BlockFactory::GetcreatedBreackableBlocksCount() {
+	int BlockFactory::GetcreatedBreackableBlocksCount()
+	{
 
 		return createdBreackableBlocksCount;
 	}
@@ -13,7 +14,7 @@ namespace XYZRoguelike
 	{
 		createdBreackableBlocksCount = 0;
 	}
-	
+
 	std::shared_ptr<Block> SimpleBlockFactory::CreateBlock(const sf::Vector2f& position)
 	{
 		++createdBreackableBlocksCount;
@@ -31,6 +32,4 @@ namespace XYZRoguelike
 		return std::make_shared<ThreeHitBlock>(position);
 	}
 
-	
-
-}
+} // namespace XYZRoguelike

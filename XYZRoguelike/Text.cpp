@@ -6,12 +6,14 @@ namespace XYZRoguelike
 	{
 		sf::FloatRect textSize = text.getLocalBounds();
 		return {
-			(textSize.left + textSize.width) * relativePosition.x,
-			(textSize.top + textSize.height) * relativePosition.y,
+		    (textSize.left + textSize.width) * relativePosition.x,
+		    (textSize.top + textSize.height) * relativePosition.y,
 		};
 	}
 
-	void DrawTextList(sf::RenderWindow& window, const std::vector<sf::Text*>& items, float spacing, Orientation orientation, Alignment alignment, const sf::Vector2f& position, const sf::Vector2f& origin)
+	void DrawTextList(sf::RenderWindow& window, const std::vector<sf::Text*>& items, float spacing,
+	                  Orientation orientation, Alignment alignment, const sf::Vector2f& position,
+	                  const sf::Vector2f& origin)
 	{
 		sf::FloatRect totalRect;
 		// Calculate total height/width of all texts
@@ -33,8 +35,8 @@ namespace XYZRoguelike
 
 		totalRect.left = position.x - origin.x * totalRect.width;
 		totalRect.top = position.y - origin.y * totalRect.height;
-		sf::Vector2f currentPos = { totalRect.left, totalRect.top };
-		
+		sf::Vector2f currentPos = {totalRect.left, totalRect.top};
+
 		for (auto it = items.begin(); it != items.end(); ++it)
 		{
 			sf::FloatRect itemRect = (*it)->getGlobalBounds();
@@ -52,7 +54,7 @@ namespace XYZRoguelike
 				itemOrigin.x = alignment == Alignment::Min ? 0.f : alignment == Alignment::Middle ? 0.5f : 1.f;
 				currentPos.x = totalRect.left + itemOrigin.x * totalRect.width;
 			}
-			
+
 			(*it)->setOrigin(GetTextOrigin(**it, itemOrigin));
 			(*it)->setPosition(currentPos);
 			window.draw(**it);
@@ -65,8 +67,6 @@ namespace XYZRoguelike
 			{
 				currentPos.y += itemRect.height + spacing;
 			}
-
-			
 		}
 	}
-}
+} // namespace XYZRoguelike

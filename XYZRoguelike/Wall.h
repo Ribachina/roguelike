@@ -7,16 +7,16 @@ namespace XYZEngine
 
 namespace XYZRoguelike
 {
-	
+
 	// Класс для стен
 	class Wall
 	{
-	public:
+	  public:
 		Wall(float x, float y, float width, float height); // Создаём стену нужного размера в нужной позиции
 
 		XYZEngine::GameObject* GetGameObject();
 
-	private:
+	  private:
 		XYZEngine::GameObject* gameObject = nullptr;
 	};
-}
+} // namespace XYZRoguelike

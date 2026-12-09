@@ -114,10 +114,16 @@ namespace XYZEngine
 		{
 			GameObject* gameObjectToDelete = transform->GetGameObject();
 
-			gameObjects.erase(std::remove_if(gameObjects.begin(), gameObjects.end(), [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }), gameObjects.end());
-			markedToDestroyGameObjects.erase(std::remove_if(markedToDestroyGameObjects.begin(), markedToDestroyGameObjects.end(), [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }), markedToDestroyGameObjects.end());
+			gameObjects.erase(std::remove_if(gameObjects.begin(), gameObjects.end(),
+			                                 [gameObjectToDelete](GameObject* obj)
+			                                 { return obj == gameObjectToDelete; }),
+			                  gameObjects.end());
+			markedToDestroyGameObjects.erase(
+			    std::remove_if(markedToDestroyGameObjects.begin(), markedToDestroyGameObjects.end(),
+			                   [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }),
+			    markedToDestroyGameObjects.end());
 
 			delete gameObjectToDelete;
 		}
 	}
-}
+} // namespace XYZEngine

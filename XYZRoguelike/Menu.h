@@ -4,7 +4,6 @@
 #include <list>
 #include <functional>
 
-
 namespace XYZRoguelike
 {
 	struct MenuItem
@@ -28,27 +27,27 @@ namespace XYZRoguelike
 
 	class Menu
 	{
-	public:
+	  public:
 		void Init(const MenuItem& item);
 
 		void Update(float deltaTime);
 
 		void Draw(sf::RenderWindow& window, sf::Vector2f position, sf::Vector2f origin);
 
-		void PressOnSelectedItem();	// press on selected menu item
-		void GoBack();	// go back to previous menu
-		
+		void PressOnSelectedItem(); // press on selected menu item
+		void GoBack();              // go back to previous menu
+
 		void SwitchToPreviousMenuItem();
 		void SwitchToNextMenuItem();
 
 		MenuItem& GetCurrentContext();
 
-	private:
+	  private:
 		void InitMenuItem(MenuItem& item);
 		void SelectMenuItem(MenuItem& item);
 
-	private:
+	  private:
 		MenuItem rootItem;
 		MenuItem* selectedItem = nullptr;
 	};
-}
+} // namespace XYZRoguelike

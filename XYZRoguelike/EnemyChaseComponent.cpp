@@ -7,8 +7,7 @@
 
 namespace XYZRoguelike
 {
-	EnemyChaseComponent::EnemyChaseComponent(XYZEngine::GameObject* gameObject)
-		: Component(gameObject)
+	EnemyChaseComponent::EnemyChaseComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		rigidbody = gameObject->GetComponent<XYZEngine::RigidbodyComponent>();
 		playerSearch = gameObject->GetComponent<PlayerSearchComponent>();
@@ -23,7 +22,7 @@ namespace XYZRoguelike
 		XYZEngine::GameObject* target = playerSearch->GetTarget();
 		if (target == nullptr)
 		{
-			rigidbody->SetLinearVelocity({ 0.f, 0.f });
+			rigidbody->SetLinearVelocity({0.f, 0.f});
 			return;
 		}
 
@@ -31,7 +30,7 @@ namespace XYZRoguelike
 		auto targetTransform = target->GetComponent<XYZEngine::TransformComponent>();
 		if (enemyTransform == nullptr || targetTransform == nullptr)
 		{
-			rigidbody->SetLinearVelocity({ 0.f, 0.f });
+			rigidbody->SetLinearVelocity({0.f, 0.f});
 			return;
 		}
 
@@ -40,7 +39,7 @@ namespace XYZRoguelike
 		float distance = toTarget.GetLength();
 		if (distance == 0.f)
 		{
-			rigidbody->SetLinearVelocity({ 0.f, 0.f });
+			rigidbody->SetLinearVelocity({0.f, 0.f});
 			return;
 		}
 
@@ -48,10 +47,9 @@ namespace XYZRoguelike
 
 		rigidbody->SetLinearVelocity(direction * moveSpeed);
 	}
-	
+
 	void EnemyChaseComponent::Render()
 	{
-
 	}
 
 	void EnemyChaseComponent::SetMoveSpeed(float speed)
@@ -59,6 +57,4 @@ namespace XYZRoguelike
 		moveSpeed = speed;
 	}
 
-}
-
-
+} // namespace XYZRoguelike

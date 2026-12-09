@@ -49,4 +49,4 @@ namespace XYZEngine
 		}
 		view->zoom(newZoom);
 	}
-}
+} // namespace XYZEngine

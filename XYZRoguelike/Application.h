@@ -2,29 +2,31 @@
 #include <SFML/Graphics.hpp>
 #include "Game.h"
 
-namespace XYZRoguelike {
-	
+namespace XYZRoguelike
+{
+
 	class Application
 	{
-	public:
+	  public:
 		Application(const Application& app) = delete;
-		Application& operator= (const Application&) = delete;
-		
+		Application& operator=(const Application&) = delete;
+
 		static Application& Instance();
 
 		void Run();
 
-		Game& GetGame() { return game; }
+		Game& GetGame()
+		{
+			return game;
+		}
 
-	private:
+	  private:
 		Application();
 		~Application() = default;
 
-	private:
+	  private:
 		Game game;
 		sf::RenderWindow window;
 	};
 
-}
-
-
+} // namespace XYZRoguelike

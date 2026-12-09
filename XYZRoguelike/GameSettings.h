@@ -1,19 +1,19 @@
 #pragma once
 #include <string>
 
-
 namespace XYZRoguelike
 {
-	class GameWorld {
-	private:
-
+	class GameWorld
+	{
+	  private:
 		GameWorld() = default;
-	public:
-		static GameWorld& Instance() {
+
+	  public:
+		static GameWorld& Instance()
+		{
 			static GameWorld gameWorld;
 			return gameWorld;
 		}
-
 
 		// Resources path
 		const std::string RESOURCES_PATH = "Resources/";
@@ -50,6 +50,6 @@ namespace XYZRoguelike
 		const float BONUS_DURATION = 30.f;
 		const int BONUS_PROPABILITY_PERCENT = 5;
 	};
-}
+} // namespace XYZRoguelike
 
 #define SETTINGS GameWorld::Instance()

@@ -27,7 +27,7 @@ namespace XYZRoguelike
 		auto chase = gameObject->AddComponent<EnemyChaseComponent>();
 		chase->SetMoveSpeed(moveSpeed);
 	}
-	
+
 	void Enemy::SetupStats(int healthPoints, int armor)
 	{
 		stats = gameObject->AddComponent<CharacterStatsComponent>();
@@ -52,4 +52,4 @@ namespace XYZRoguelike
 		enemyAttack->SetPlayerSearch(playerSearch);
 		enemyAttack->SetAttack(attack);
 	}
-}
+} // namespace XYZRoguelike

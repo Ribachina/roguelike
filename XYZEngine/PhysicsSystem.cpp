@@ -36,7 +36,8 @@ namespace XYZEngine
 				{
 					if (colliders[i]->isTrigger != colliders[j]->isTrigger)
 					{
-						if (triggersEnteredPair.find(colliders[i]) == triggersEnteredPair.end() && triggersEnteredPair.find(colliders[j]) == triggersEnteredPair.end())
+						if (triggersEnteredPair.find(colliders[i]) == triggersEnteredPair.end() &&
+						    triggersEnteredPair.find(colliders[j]) == triggersEnteredPair.end())
 						{
 							auto trigger = new Trigger(colliders[i], colliders[j]);
 							colliders[i]->OnTriggerEnter(*trigger);
@@ -49,35 +50,36 @@ namespace XYZEngine
 					{
 						float intersectionWidth = intersection.width;
 						float intersectionHeight = intersection.height;
-						Vector2Df intersectionPosition = { intersection.left - 0.5f * intersectionWidth, intersection.top - 0.5f * intersectionHeight };
+						Vector2Df intersectionPosition = {intersection.left - 0.5f * intersectionWidth,
+						                                  intersection.top - 0.5f * intersectionHeight};
 
-						Vector2Df aPosition = { colliders[i]->bounds.left,  colliders[i]->bounds.top };
+						Vector2Df aPosition = {colliders[i]->bounds.left, colliders[i]->bounds.top};
 						auto aTransform = colliders[i]->GetGameObject()->GetComponent<TransformComponent>();
 
 						if (intersectionWidth > intersectionHeight)
 						{
 							if (intersectionPosition.y > aPosition.y)
 							{
-								aTransform->MoveBy({ 0, -intersectionHeight });
-								//std::cout << "Top collision" << std::endl;
+								aTransform->MoveBy({0, -intersectionHeight});
+								// std::cout << "Top collision" << std::endl;
 							}
 							else
 							{
-								aTransform->MoveBy({ 0, intersectionHeight });
-								//std::cout << "Down collision" << std::endl;
+								aTransform->MoveBy({0, intersectionHeight});
+								// std::cout << "Down collision" << std::endl;
 							}
 						}
 						else
 						{
 							if (intersectionPosition.x > aPosition.x)
 							{
-								aTransform->MoveBy({ -intersectionWidth, 0.f });
-								//std::cout << "Right collision" << std::endl;
+								aTransform->MoveBy({-intersectionWidth, 0.f});
+								// std::cout << "Right collision" << std::endl;
 							}
 							else
 							{
-								aTransform->MoveBy({ intersectionWidth, 0.f });
-								//std::cout << "Left collision" << std::endl;
+								aTransform->MoveBy({intersectionWidth, 0.f});
+								// std::cout << "Left collision" << std::endl;
 							}
 						}
 
@@ -89,7 +91,8 @@ namespace XYZEngine
 			}
 		}
 
-		for (auto triggeredPair = triggersEnteredPair.cbegin(), nextTriggeredPair = triggeredPair; triggeredPair != triggersEnteredPair.cend(); triggeredPair = nextTriggeredPair)
+		for (auto triggeredPair = triggersEnteredPair.cbegin(), nextTriggeredPair = triggeredPair;
+		     triggeredPair != triggersEnteredPair.cend(); triggeredPair = nextTriggeredPair)
 		{
 			++nextTriggeredPair;
 			if (!triggeredPair->first->bounds.intersects(triggeredPair->second->bounds))
@@ -112,6 +115,8 @@ namespace XYZEngine
 	{
 		std::cout << "Unsubscribe " << collider << std::endl;
 
-		colliders.erase(std::remove_if(colliders.begin(), colliders.end(), [collider](ColliderComponent* obj) { return obj == collider; }), colliders.end());
+		colliders.erase(std::remove_if(colliders.begin(), colliders.end(),
+		                               [collider](ColliderComponent* obj) { return obj == collider; }),
+		                colliders.end());
 	}
-}
+} // namespace XYZEngine

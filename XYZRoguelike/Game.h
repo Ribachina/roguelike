@@ -27,7 +27,7 @@ namespace XYZRoguelike
 
 	class Game
 	{
-	public:
+	  public:
 		void StartGame();
 		void PauseGame();
 		void WinGame();
@@ -37,7 +37,8 @@ namespace XYZRoguelike
 		void QuitGame();
 		void ShowRecords();
 		void LoadNextLevel();
-	public:
+
+	  public:
 		using RecordsTable = std::unordered_map<std::string, int>;
 
 		Game();
@@ -46,13 +47,16 @@ namespace XYZRoguelike
 		bool IsEnableOptions(GameOptions option) const;
 		void SetOption(GameOptions option, bool value);
 
-		const RecordsTable& GetRecordsTable() const { return recordsTable; }
+		const RecordsTable& GetRecordsTable() const
+		{
+			return recordsTable;
+		}
 		int GetRecordByPlayerId(const std::string& playerId) const;
 
 		// Remove current game state from the stack
 		void PopState();
 
-	private:
+	  private:
 		// Add new game state on top of the stack
 		void PushState(GameStateType stateType, bool isExclusivelyVisible);
 
@@ -66,7 +70,8 @@ namespace XYZRoguelike
 		void HandleWindowEvents(sf::RenderWindow& window);
 		bool Update(float timeDelta); // Return false if game should be closed
 		void Draw(sf::RenderWindow& window);
-	private:
+
+	  private:
 		std::vector<GameState> stateStack;
 		GameStateChangeType stateChangeType = GameStateChangeType::None;
 		GameStateType pendingGameStateType = GameStateType::None;
@@ -75,4 +80,4 @@ namespace XYZRoguelike
 		GameOptions options = GameOptions::Default;
 		RecordsTable recordsTable;
 	};
-}
+} // namespace XYZRoguelike

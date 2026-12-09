@@ -8,7 +8,8 @@
 #include <memory>
 #include <map>
 
-namespace XYZRoguelike {
+namespace XYZRoguelike
+{
 	enum class BlockType
 	{
 		Simple,
@@ -16,22 +17,27 @@ namespace XYZRoguelike {
 		Unbreackable
 	};
 
-	struct Level {
+	struct Level
+	{
 		std::vector<std::pair<sf::Vector2i, BlockType>> m_blocks;
 	};
 
 	class LevelLoader final
 	{
-	public:
-		LevelLoader() { LoadLevelsFromFile(); };
+	  public:
+		LevelLoader()
+		{
+			LoadLevelsFromFile();
+		};
 		Level& GetLevel(int i);
 		~LevelLoader() = default;
 		int GetLevelCount();
-	private:
+
+	  private:
 		void LoadLevelsFromFile();
 
 		static BlockType CharToBlockType(char symbol);
 		std::vector<Level> levels;
 	};
 
-}
+} // namespace XYZRoguelike

@@ -64,6 +64,8 @@ namespace XYZEngine
 	}
 	void GameObject::RemoveChild(GameObject* child)
 	{
-		children.erase(std::remove_if(children.begin(), children.end(), [child](GameObject* obj) { return obj == child; }), children.end());
+		children.erase(
+		    std::remove_if(children.begin(), children.end(), [child](GameObject* obj) { return obj == child; }),
+		    children.end());
 	}
-}
+} // namespace XYZEngine

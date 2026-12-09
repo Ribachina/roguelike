@@ -33,7 +33,8 @@ namespace XYZRoguelike
 
 		bool isPlayerInTable = false;
 		auto it = sortedRecordsTable.rbegin();
-		for (int i = 0; i < SETTINGS.MAX_RECORDS_TABLE_SIZE && it != sortedRecordsTable.rend(); ++i, ++it) // Note, we can do several actions in for action block
+		for (int i = 0; i < SETTINGS.MAX_RECORDS_TABLE_SIZE && it != sortedRecordsTable.rend();
+		     ++i, ++it) // Note, we can do several actions in for action block
 		{
 			recordsTableTexts.emplace_back(); // Create text in place
 			sf::Text& text = recordsTableTexts.back();
@@ -93,7 +94,6 @@ namespace XYZRoguelike
 
 		sf::Color gameOverTextColor = (int)timeSinceGameOver % 2 ? sf::Color::Red : sf::Color::Yellow;
 		gameOverText.setFillColor(gameOverTextColor);
-
 	}
 
 	void GameStateGameOverData::Draw(sf::RenderWindow& window)
@@ -104,7 +104,7 @@ namespace XYZRoguelike
 		background.setSize(viewSize);
 		window.draw(background);
 
-		gameOverText.setOrigin(GetTextOrigin(gameOverText, { 0.5f, 1.f }));
+		gameOverText.setOrigin(GetTextOrigin(gameOverText, {0.5f, 1.f}));
 		gameOverText.setPosition(viewSize.x / 2.f, viewSize.y / 2 - 50.f);
 		window.draw(gameOverText);
 
@@ -116,11 +116,11 @@ namespace XYZRoguelike
 			textsList.push_back(&text);
 		}
 
-		sf::Vector2f tablePosition = { viewSize.x / 2, viewSize.y / 2.f };
-		DrawTextList(window, textsList, 10.f, Orientation::Vertical, Alignment::Min, tablePosition, { 0.5f, 0.f });
+		sf::Vector2f tablePosition = {viewSize.x / 2, viewSize.y / 2.f};
+		DrawTextList(window, textsList, 10.f, Orientation::Vertical, Alignment::Min, tablePosition, {0.5f, 0.f});
 
-		hintText.setOrigin(GetTextOrigin(hintText, { 0.5f, 1.f }));
+		hintText.setOrigin(GetTextOrigin(hintText, {0.5f, 1.f}));
 		hintText.setPosition(viewSize.x / 2.f, viewSize.y - 50.f);
 		window.draw(hintText);
 	}
-}
+} // namespace XYZRoguelike

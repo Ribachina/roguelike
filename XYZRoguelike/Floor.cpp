@@ -23,4 +23,4 @@ namespace XYZRoguelike
 	{
 		return gameObject;
 	}
-}
+} // namespace XYZRoguelike

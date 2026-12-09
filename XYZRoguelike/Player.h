@@ -11,10 +11,11 @@ namespace XYZRoguelike
 {
 	class Player
 	{
-	public:
+	  public:
 		Player();
 		XYZEngine::GameObject* GetGameObject();
-	private:
+
+	  private:
 		XYZEngine::GameObject* gameObject;
 	};
-}
+} // namespace XYZRoguelike

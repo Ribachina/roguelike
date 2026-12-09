@@ -7,10 +7,8 @@
 
 namespace XYZRoguelike
 {
-	MainMenuScene::MainMenuScene(std::shared_ptr<DeveloperLevel> developerLevel)
-		: developerLevel(developerLevel)
+	MainMenuScene::MainMenuScene(std::shared_ptr<DeveloperLevel> developerLevel) : developerLevel(developerLevel)
 	{
-
 	}
 
 	void MainMenuScene::Start()
@@ -58,4 +56,4 @@ namespace XYZRoguelike
 			developerLevel->Start();
 		}
 	}
-}
+} // namespace XYZRoguelike

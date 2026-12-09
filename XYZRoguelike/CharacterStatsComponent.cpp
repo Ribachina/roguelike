@@ -4,20 +4,16 @@
 
 namespace XYZRoguelike
 {
-	CharacterStatsComponent::CharacterStatsComponent(XYZEngine::GameObject* gameobject)
-		: Component(gameobject)
+	CharacterStatsComponent::CharacterStatsComponent(XYZEngine::GameObject* gameobject) : Component(gameobject)
 	{
-
 	}
 
 	void CharacterStatsComponent::Update(float deltaTime)
 	{
-
 	}
 
 	void CharacterStatsComponent::Render()
 	{
-
 	}
 
 	void CharacterStatsComponent::SetHealthPoints(int newHealthPoints)
@@ -32,7 +28,7 @@ namespace XYZRoguelike
 
 	void CharacterStatsComponent::SetArmor(int newArmor)
 	{
-		armor = std::max (0, newArmor);
+		armor = std::max(0, newArmor);
 	}
 
 	int CharacterStatsComponent::GetArmor() const
@@ -57,7 +53,4 @@ namespace XYZRoguelike
 		return healthPoints <= 0;
 	}
 
-
-
-
-}
+} // namespace XYZRoguelike

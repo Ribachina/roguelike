@@ -11,8 +11,7 @@
 
 namespace XYZRoguelike
 {
-	RatEnemy::RatEnemy()
-		: Enemy()
+	RatEnemy::RatEnemy() : Enemy()
 	{
 		auto renderer = gameObject->AddComponent<XYZEngine::SpriteRendererComponent>(); // Визуал крысы
 		renderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("rat"));
@@ -23,11 +22,11 @@ namespace XYZRoguelike
 		auto collider = gameObject->AddComponent<XYZEngine::SpriteColliderComponent>(); // Коллайдер для столкновений
 
 		auto transform = gameObject->GetComponent<XYZEngine::TransformComponent>(); // Начальная позиция
-		transform->MoveBy({ 200.f, 200.f });
+		transform->MoveBy({200.f, 200.f});
 
-		SetupAI(200.f, 100.f); // Радиус обнаружения и скорость
-		SetupStats(50, 5); // Здоровье и броня
+		SetupAI(200.f, 100.f);      // Радиус обнаружения и скорость
+		SetupStats(50, 5);          // Здоровье и броня
 		SetupAttack(20, 40.f, 1.f); // Урон, радиуас атаки, перезарядка атаки
 		SetupEnemyAttack();
 	}
-}
+} // namespace XYZRoguelike
