@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "GameObject.h"
+#include "Component.h"
 
 namespace XYZEngine
 {
@@ -47,14 +48,20 @@ namespace XYZEngine
 	{
 		for (auto& component : components)
 		{
-			component->Update(deltaTime);
+			if (component->IsEnabled())
+			{
+				component->Update(deltaTime);
+			}
 		}
 	}
 	void GameObject::Render()
 	{
 		for (auto& component : components)
 		{
-			component->Render();
+			if (component->IsEnabled())
+			{
+				component->Render();
+			}
 		}
 	}
 

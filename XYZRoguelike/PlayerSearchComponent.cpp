@@ -3,6 +3,7 @@
 #include "GameObject.h"
 #include "TransformComponent.h"
 #include "Vector.h"
+#include "CharacterStatsComponent.h"
 #include <iostream>
 #include <cassert>
 
@@ -21,6 +22,13 @@ namespace XYZRoguelike
 		XYZEngine::GameObject* player = XYZEngine::GameWorld::Instance()->FindGameObject("Player");
 
 		if (player == nullptr)
+		{
+			target = nullptr;
+			return;
+		}
+
+		auto playuerStats = player->GetComponent<CharacterStatsComponent>();
+		if (playuerStats == nullptr || playuerStats->IsDead())
 		{
 			target = nullptr;
 			return;

@@ -11,6 +11,14 @@ namespace XYZEngine
 	{
 		std::cout << "Deleted component: " << this << std::endl;
 	}
+	void Component::SetEnabled(bool newEnabled)
+	{
+		enabled = newEnabled;
+	}
+	bool Component::IsEnabled() const
+	{
+		return enabled;
+	}
 	GameObject* Component::GetGameObject()
 	{
 		return gameObject;

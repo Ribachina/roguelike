@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "PhysicsSystem.h"
+#include "Component.h"
 
 namespace XYZEngine
 {
@@ -18,6 +19,11 @@ namespace XYZEngine
 	{
 		for (int i = 0; i < colliders.size(); i++)
 		{
+			if (!colliders[i]->IsEnabled())
+			{
+				continue;
+			}
+			
 			auto body = colliders[i]->GetGameObject()->GetComponent<RigidbodyComponent>();
 			if (body->GetKinematic())
 			{
@@ -27,6 +33,11 @@ namespace XYZEngine
 			for (int j = 0; j < colliders.size(); j++)
 			{
 				if (j == i)
+				{
+					continue;
+				}
+
+				if (!colliders[j]->IsEnabled())
 				{
 					continue;
 				}

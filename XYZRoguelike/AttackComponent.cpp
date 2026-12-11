@@ -4,6 +4,7 @@
 #include "TransformComponent.h"
 #include "Vector.h"
 #include "Logger.h"
+#include "Component.h"
 #include <algorithm>
 #include <cassert>
 
@@ -65,7 +66,18 @@ namespace XYZRoguelike
 
 	bool AttackComponent::TryAttack(XYZEngine::GameObject* target)
 	{
+		if (!IsEnabled())
+		{
+			return false;
+		}
+		
 		if (target == nullptr)
+		{
+			return false;
+		}
+
+		auto attackerStats = gameObject->GetComponent<CharacterStatsComponent>();
+		if (attackerStats == nullptr || attackerStats->IsDead())
 		{
 			return false;
 		}
@@ -76,7 +88,7 @@ namespace XYZRoguelike
 		}
 
 		auto targetStats = target->GetComponent<CharacterStatsComponent>();
-		if (targetStats == nullptr)
+		if (targetStats == nullptr || targetStats->IsDead())
 		{
 			return false;
 		}
@@ -99,6 +111,10 @@ namespace XYZRoguelike
 
 		targetStats->TakeDamage(damage);
 		cooldownTimer = attackCooldown;
+
+		
+		
+		
 
 		LOG_INFO(gameObject->GetName() + " attacked " + target->GetName() + " to " + std::to_string(damage) +
 		         " damage");

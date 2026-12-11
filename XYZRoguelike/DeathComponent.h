@@ -20,5 +20,6 @@ namespace XYZRoguelike
 		bool destroyOnDeath = false;
 
 		void Die();
+		void DisableCharacterComponents();
 	};
 }
