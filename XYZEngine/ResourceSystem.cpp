@@ -124,19 +124,35 @@ namespace XYZEngine
 	const sf::Texture* ResourceSystem::GetTextureMapElementShared(const std::string& name, int elementIndex) const
 	{
 		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
+		if (textureMap == textureMaps.end())
+		{
+			return nullptr;
+		}
+		
+		const auto& textures = textureMap->second;
+		if (elementIndex < 0 || static_cast<std::size_t>(elementIndex) >= textures.size())
+		{
+			return nullptr;
+		}
+
 		return textures[elementIndex];
 	}
 	sf::Texture* ResourceSystem::GetTextureMapElementCopy(const std::string& name, int elementIndex) const
 	{
 		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
+		
+		const auto& textures = textureMap->second;
 		return new sf::Texture(*textures[elementIndex]);
 	}
 	int ResourceSystem::GetTextureMapElementsCount(const std::string& name) const
 	{
 		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
+		if (textureMap == textureMaps.end())
+		{
+			return 0;
+		}
+		
+		const auto& textures = textureMap->second;
 		return textures.size();
 	}
 	void ResourceSystem::DeleteSharedTextureMap(const std::string& name)

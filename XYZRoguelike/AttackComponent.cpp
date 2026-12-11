@@ -10,7 +10,8 @@
 
 namespace XYZRoguelike
 {
-	AttackComponent::AttackComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
+	AttackComponent::AttackComponent(XYZEngine::GameObject* gameObject) 
+		: Component(gameObject)
 	{
 		transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
 
