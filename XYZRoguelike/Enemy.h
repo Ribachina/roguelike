@@ -12,6 +12,7 @@ namespace XYZRoguelike
 	class AttackComponent;
 	class EnemyAttackComponent;
 	class PlayerSearchComponent;
+	class DeathComponent;
 
 	// Класс для врагов. Создаём GameObject и делаем общую настройку через SetupAI (радиус обнаружения, скорость
 	// перемещения)
@@ -34,6 +35,7 @@ namespace XYZRoguelike
 		AttackComponent* attack = nullptr;
 		EnemyAttackComponent* enemyAttack = nullptr;
 		PlayerSearchComponent* playerSearch = nullptr;
+		DeathComponent* enemyDeath = nullptr;
 
 		void SetupEnemyAttack();
 	};

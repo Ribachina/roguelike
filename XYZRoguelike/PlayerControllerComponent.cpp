@@ -58,16 +58,10 @@ namespace XYZRoguelike
 		{
 			XYZEngine::GameObject* enemy = XYZEngine::GameWorld::Instance()->FindGameObject("Enemy");
 
-			if (enemy == nullptr)
+			if (enemy != nullptr && attack != nullptr)
 			{
-				LOG_WARNING("Enemy not founded");
+				attack->TryAttack(enemy);
 			}
-			else if (attack == nullptr)
-			{
-				LOG_ERROR("Player AttackComponent is missing");
-			}
-
-			attack->TryAttack(enemy);
 		}
 
 		attackWasPressed = attackPressed;

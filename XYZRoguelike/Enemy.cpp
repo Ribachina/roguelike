@@ -6,6 +6,7 @@
 #include "CharacterStatsComponent.h"
 #include "AttackComponent.h"
 #include "EnemyAttackComponent.h"
+#include "DeathComponent.h"
 
 namespace XYZRoguelike
 {
@@ -34,15 +35,18 @@ namespace XYZRoguelike
 
 		stats->SetHealthPoints(healthPoints);
 		stats->SetArmor(armor);
+
+		enemyDeath = gameObject->AddComponent<DeathComponent>();
+		enemyDeath->SetDestroyOnDeath(true);
 	}
 
-	void Enemy::SetupAttack(int damage, float attackRange, float attaclCooldown)
+	void Enemy::SetupAttack(int damage, float attackRange, float attackCooldown)
 	{
 		attack = gameObject->AddComponent<AttackComponent>();
 
 		attack->SetDamage(damage);
 		attack->SetAttackRange(attackRange);
-		attack->SetAttackCooldown(attaclCooldown);
+		attack->SetAttackCooldown(attackCooldown);
 	}
 
 	void Enemy::SetupEnemyAttack()

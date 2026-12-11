@@ -5,6 +5,7 @@
 #include "PlayerControllerComponent.h"
 #include "CharacterStatsComponent.h"
 #include "AttackComponent.h"
+#include "DeathComponent.h"
 
 namespace XYZRoguelike
 {
@@ -32,7 +33,7 @@ namespace XYZRoguelike
 
 		auto stats = gameObject->AddComponent<CharacterStatsComponent>();
 		stats->SetHealthPoints(100);
-		stats->SetArmor(20);
+		stats->SetArmor(0);
 
 		auto playerAttack = gameObject->AddComponent<AttackComponent>();
 		playerAttack->SetDamage(20);
@@ -40,6 +41,8 @@ namespace XYZRoguelike
 		playerAttack->SetAttackCooldown(0.5f);
 
 		auto playerController = gameObject->AddComponent<PlayerControllerComponent>();
+
+		auto playerDeath = gameObject->AddComponent<DeathComponent>();
 	}
 
 	XYZEngine::GameObject* Player::GetGameObject()
