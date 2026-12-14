@@ -36,4 +36,4 @@ namespace XYZEngine
 		}
 	};
 
-} // namespace XYZEngine
+}

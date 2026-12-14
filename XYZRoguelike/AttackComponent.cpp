@@ -10,8 +10,7 @@
 
 namespace XYZRoguelike
 {
-	AttackComponent::AttackComponent(XYZEngine::GameObject* gameObject) 
-		: Component(gameObject)
+	AttackComponent::AttackComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
 
@@ -71,7 +70,7 @@ namespace XYZRoguelike
 		{
 			return false;
 		}
-		
+
 		if (target == nullptr)
 		{
 			return false;
@@ -113,14 +112,9 @@ namespace XYZRoguelike
 		targetStats->TakeDamage(damage);
 		cooldownTimer = attackCooldown;
 
-		
-		
-		
-
-		LOG_INFO(gameObject->GetName() + " attacked " + target->GetName() + " to " + std::to_string(damage) +
-		         " damage");
+		LOG_INFO(gameObject->GetName() + " attacked " + target->GetName() + " to " + std::to_string(damage) + " damage");
 
 		return true;
 	}
 
-} // namespace XYZRoguelike
+}

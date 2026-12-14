@@ -27,11 +27,9 @@ namespace XYZRoguelike
 			item.text.setString("Infinite Apples: " + std::string(newOptionValue ? "On" : "Off"));
 		};
 
-		const bool isWithAcceleration =
-		    Application::Instance().GetGame().IsEnableOptions(GameOptions::WithAcceleration);
+		const bool isWithAcceleration = Application::Instance().GetGame().IsEnableOptions(GameOptions::WithAcceleration);
 		MenuItem optionsWithAccelerationItem;
-		optionsWithAccelerationItem.text.setString("With Acceleration: " +
-		                                           std::string(isWithAcceleration ? "On" : "Off"));
+		optionsWithAccelerationItem.text.setString("With Acceleration: " + std::string(isWithAcceleration ? "On" : "Off"));
 		optionsWithAccelerationItem.text.setFont(font);
 		optionsWithAccelerationItem.text.setCharacterSize(24);
 		optionsWithAccelerationItem.onPressCallback = [](MenuItem& item)
@@ -146,4 +144,4 @@ namespace XYZRoguelike
 		menu.Draw(window, viewSize / 2.f, {0.5f, 0.f});
 	}
 
-} // namespace XYZRoguelike
+}

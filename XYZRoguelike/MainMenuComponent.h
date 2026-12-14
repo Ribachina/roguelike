@@ -30,4 +30,4 @@ namespace XYZRoguelike
 		bool enterWasPressed = false;
 		bool escapeWasPressed = false;
 	};
-} // namespace XYZRoguelike
+}

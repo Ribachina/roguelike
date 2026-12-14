@@ -27,4 +27,4 @@ namespace XYZRoguelike
 		float lastAngle = 90;
 		float multiplySpeed = 1.f;
 	};
-} // namespace XYZRoguelike
+}

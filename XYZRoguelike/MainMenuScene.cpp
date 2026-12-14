@@ -56,4 +56,4 @@ namespace XYZRoguelike
 			developerLevel->Start();
 		}
 	}
-} // namespace XYZRoguelike
+}

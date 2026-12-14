@@ -12,8 +12,7 @@ namespace
 namespace XYZRoguelike
 {
 	Platform::Platform(const sf::Vector2f& position)
-	    : GameObject(SETTINGS.TEXTURES_PATH + TEXTURE_ID + ".png", position, (float)SETTINGS.PLATFORM_WIDTH,
-	                 (float)SETTINGS.PLATFORM_HEIGHT)
+	    : GameObject(SETTINGS.TEXTURES_PATH + TEXTURE_ID + ".png", position, (float)SETTINGS.PLATFORM_WIDTH, (float)SETTINGS.PLATFORM_HEIGHT)
 	{
 	}
 
@@ -32,8 +31,7 @@ namespace XYZRoguelike
 	void Platform::Move(float speed)
 	{
 		auto position = sprite.getPosition();
-		position.x = std::clamp(position.x + speed, SETTINGS.PLATFORM_WIDTH / 2.f,
-		                        SETTINGS.SCREEN_WIDTH - SETTINGS.PLATFORM_WIDTH / 2.f);
+		position.x = std::clamp(position.x + speed, SETTINGS.PLATFORM_WIDTH / 2.f, SETTINGS.SCREEN_WIDTH - SETTINGS.PLATFORM_WIDTH / 2.f);
 		sprite.setPosition(position);
 	}
 
@@ -79,4 +77,4 @@ namespace XYZRoguelike
 	{
 		sprite.scale(sf::Vector2f(multiplyWidth, 1));
 	}
-} // namespace XYZRoguelike
+}

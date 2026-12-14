@@ -81,4 +81,4 @@ namespace XYZRoguelike
 		menu.Draw(window, window.getView().getCenter(), {0.5f, 0.f});
 	}
 
-} // namespace XYZRoguelike
+}

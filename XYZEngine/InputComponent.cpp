@@ -46,4 +46,4 @@ namespace XYZEngine
 	{
 		return sf::Keyboard::isKeyPressed(key);
 	}
-} // namespace XYZEngine
+}

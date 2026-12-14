@@ -50,8 +50,7 @@ namespace XYZEngine
 		delete deletingTexure;
 	}
 
-	void ResourceSystem::LoadTextureMap(const std::string& name, std::string sourcePath, sf::Vector2u elementPixelSize,
-	                                    int totalElements, bool isSmooth)
+	void ResourceSystem::LoadTextureMap(const std::string& name, std::string sourcePath, sf::Vector2u elementPixelSize, int totalElements, bool isSmooth)
 	{
 		if (textureMaps.find(name) != textureMaps.end())
 		{
@@ -63,8 +62,7 @@ namespace XYZEngine
 		sf::Texture textureMap;
 		if (!textureMap.loadFromFile(sourcePath))
 		{
-			throw std::runtime_error("Failed to load texure map: " +
-			                         sourcePath); // Невозможно загрузить элемент или файл
+			throw std::runtime_error("Failed to load texure map: " + sourcePath); // Невозможно загрузить элемент или файл
 		}
 
 		std::vector<sf::Texture*> textureMapElements;
@@ -86,8 +84,7 @@ namespace XYZEngine
 				}
 
 				sf::Texture* newTextureMapElement = new sf::Texture();
-				if (!newTextureMapElement->loadFromFile(sourcePath,
-				                                        sf::IntRect(x, y, elementPixelSize.x, elementPixelSize.y)))
+				if (!newTextureMapElement->loadFromFile(sourcePath, sf::IntRect(x, y, elementPixelSize.x, elementPixelSize.y)))
 				{
 					delete newTextureMapElement;
 
@@ -123,13 +120,13 @@ namespace XYZEngine
 	}
 	const sf::Texture* ResourceSystem::GetTextureMapElementShared(const std::string& name, int elementIndex) const
 	{
-		auto textureMap = textureMaps.find(name);
+		auto textureMap = textureMaps.find(name); // Проверяем наличие карты текстур
 		if (textureMap == textureMaps.end())
 		{
 			return nullptr;
 		}
-		
-		const auto& textures = textureMap->second;
+
+		const auto& textures = textureMap->second; // Проверка границ массива
 		if (elementIndex < 0 || static_cast<std::size_t>(elementIndex) >= textures.size())
 		{
 			return nullptr;
@@ -140,7 +137,7 @@ namespace XYZEngine
 	sf::Texture* ResourceSystem::GetTextureMapElementCopy(const std::string& name, int elementIndex) const
 	{
 		auto textureMap = textureMaps.find(name);
-		
+
 		const auto& textures = textureMap->second;
 		return new sf::Texture(*textures[elementIndex]);
 	}
@@ -151,7 +148,7 @@ namespace XYZEngine
 		{
 			return 0;
 		}
-		
+
 		const auto& textures = textureMap->second;
 		return textures.size();
 	}
@@ -326,4 +323,4 @@ namespace XYZEngine
 			DeleteMusic(key);
 		}
 	}
-} // namespace XYZEngine
+}

@@ -68,4 +68,4 @@ namespace XYZRoguelike
 	{
 		return levels.size();
 	}
-} // namespace XYZRoguelike
+}

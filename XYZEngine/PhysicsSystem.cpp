@@ -23,7 +23,7 @@ namespace XYZEngine
 			{
 				continue;
 			}
-			
+
 			auto body = colliders[i]->GetGameObject()->GetComponent<RigidbodyComponent>();
 			if (body->GetKinematic())
 			{
@@ -61,8 +61,7 @@ namespace XYZEngine
 					{
 						float intersectionWidth = intersection.width;
 						float intersectionHeight = intersection.height;
-						Vector2Df intersectionPosition = {intersection.left - 0.5f * intersectionWidth,
-						                                  intersection.top - 0.5f * intersectionHeight};
+						Vector2Df intersectionPosition = {intersection.left - 0.5f * intersectionWidth, intersection.top - 0.5f * intersectionHeight};
 
 						Vector2Df aPosition = {colliders[i]->bounds.left, colliders[i]->bounds.top};
 						auto aTransform = colliders[i]->GetGameObject()->GetComponent<TransformComponent>();
@@ -102,8 +101,8 @@ namespace XYZEngine
 			}
 		}
 
-		for (auto triggeredPair = triggersEnteredPair.cbegin(), nextTriggeredPair = triggeredPair;
-		     triggeredPair != triggersEnteredPair.cend(); triggeredPair = nextTriggeredPair)
+		for (auto triggeredPair = triggersEnteredPair.cbegin(), nextTriggeredPair = triggeredPair; triggeredPair != triggersEnteredPair.cend();
+		     triggeredPair = nextTriggeredPair)
 		{
 			++nextTriggeredPair;
 			if (!triggeredPair->first->bounds.intersects(triggeredPair->second->bounds))
@@ -126,8 +125,6 @@ namespace XYZEngine
 	{
 		std::cout << "Unsubscribe " << collider << std::endl;
 
-		colliders.erase(std::remove_if(colliders.begin(), colliders.end(),
-		                               [collider](ColliderComponent* obj) { return obj == collider; }),
-		                colliders.end());
+		colliders.erase(std::remove_if(colliders.begin(), colliders.end(), [collider](ColliderComponent* obj) { return obj == collider; }), colliders.end());
 	}
-} // namespace XYZEngine
+}

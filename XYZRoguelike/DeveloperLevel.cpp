@@ -65,4 +65,4 @@ namespace XYZRoguelike
 		player.reset();
 		ratEnemy.reset();
 	}
-} // namespace XYZRoguelike
+}

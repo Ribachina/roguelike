@@ -25,4 +25,4 @@ namespace XYZRoguelike
 		sf::Text gameWinText;
 		sf::Text hintText;
 	};
-} // namespace XYZRoguelike
+}

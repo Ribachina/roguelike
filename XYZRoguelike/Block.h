@@ -48,4 +48,4 @@ namespace XYZRoguelike
 			++i;
 		};
 	};
-} // namespace XYZRoguelike
+}

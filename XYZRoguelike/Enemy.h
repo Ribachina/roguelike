@@ -39,4 +39,4 @@ namespace XYZRoguelike
 
 		void SetupEnemyAttack();
 	};
-} // namespace XYZRoguelike
+}

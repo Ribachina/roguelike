@@ -176,6 +176,7 @@
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="BlockFactory.cpp" />
     <ClCompile Include="Bonus.cpp" />
+    <ClCompile Include="CharacterAnimationComponent.cpp" />
     <ClCompile Include="CharacterStatsComponent.cpp" />
     <ClCompile Include="DeathComponent.cpp" />
     <ClCompile Include="DeveloperLevel.cpp" />
@@ -217,6 +218,7 @@
     <ClInclude Include="Block.h" />
     <ClInclude Include="BlockFactory.h" />
     <ClInclude Include="Bonus.h" />
+    <ClInclude Include="CharacterAnimationComponent.h" />
     <ClInclude Include="CharacterStatsComponent.h" />
     <ClInclude Include="DeathComponent.h" />
     <ClInclude Include="DeveloperLevel.h" />

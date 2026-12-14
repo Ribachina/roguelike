@@ -14,9 +14,8 @@ namespace XYZRoguelike
 	{
 		// Generate fake records table
 		recordsTable = {
-		    {"John", SETTINGS.MAX_APPLES / 2},       {"Jane", SETTINGS.MAX_APPLES / 3},
-		    {"Alice", SETTINGS.MAX_APPLES / 4},      {"Bob", SETTINGS.MAX_APPLES / 5},
-		    {"Clementine", SETTINGS.MAX_APPLES / 5},
+		    {"John", SETTINGS.MAX_APPLES / 2}, {"Jane", SETTINGS.MAX_APPLES / 3},       {"Alice", SETTINGS.MAX_APPLES / 4},
+		    {"Bob", SETTINGS.MAX_APPLES / 5},  {"Clementine", SETTINGS.MAX_APPLES / 5},
 		};
 
 		stateChangeType = GameStateChangeType::None;
@@ -231,4 +230,4 @@ namespace XYZRoguelike
 		auto playingData = (stateStack.back().GetData<GameStatePlayingData>());
 		playingData->LoadNextLevel();
 	}
-} // namespace XYZRoguelike
+}

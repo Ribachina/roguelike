@@ -7,7 +7,7 @@ namespace XYZEngine
 	class InputComponent;
 	class RigidbodyComponent;
 	class AudioComponent;
-} // namespace XYZEngine
+}
 
 namespace XYZRoguelike
 {
@@ -38,4 +38,4 @@ namespace XYZRoguelike
 		AttackComponent* attack = nullptr;
 		bool attackWasPressed = false;
 	};
-} // namespace XYZRoguelike
+}

@@ -50,6 +50,6 @@ namespace XYZRoguelike
 		const float BONUS_DURATION = 30.f;
 		const int BONUS_PROPABILITY_PERCENT = 5;
 	};
-} // namespace XYZRoguelike
+}
 
 #define SETTINGS GameWorld::Instance()

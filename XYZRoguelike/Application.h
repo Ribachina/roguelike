@@ -29,4 +29,4 @@ namespace XYZRoguelike
 		sf::RenderWindow window;
 	};
 
-} // namespace XYZRoguelike
+}

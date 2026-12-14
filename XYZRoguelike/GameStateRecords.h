@@ -23,4 +23,4 @@ namespace XYZRoguelike
 		std::vector<sf::Text> tableTexts;
 		sf::Text hintText;
 	};
-} // namespace XYZRoguelike
+}

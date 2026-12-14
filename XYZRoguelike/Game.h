@@ -80,4 +80,4 @@ namespace XYZRoguelike
 		GameOptions options = GameOptions::Default;
 		RecordsTable recordsTable;
 	};
-} // namespace XYZRoguelike
+}

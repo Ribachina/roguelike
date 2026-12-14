@@ -6,8 +6,9 @@ IndentWidth: 4
 TabWidth: 4
 UseTab: ForIndentation
 NamespaceIndentation: All
+FixNamespaceComments: false
 
-ColumnLimit: 120
+ColumnLimit: 160
 BreakBeforeBraces: Allman
 
 PointerAlignment: Left

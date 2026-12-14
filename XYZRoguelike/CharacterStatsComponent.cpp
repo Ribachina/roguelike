@@ -53,4 +53,4 @@ namespace XYZRoguelike
 		return healthPoints <= 0;
 	}
 
-} // namespace XYZRoguelike
+}

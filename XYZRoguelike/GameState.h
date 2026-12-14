@@ -62,4 +62,4 @@ namespace XYZRoguelike
 		bool isExclusivelyVisible = false;
 	};
 
-} // namespace XYZRoguelike
+}

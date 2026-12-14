@@ -12,8 +12,7 @@ namespace
 namespace XYZRoguelike
 {
 	Block::Block(const sf::Vector2f& position, const sf::Color& color)
-	    : GameObject(SETTINGS.TEXTURES_PATH + TEXTURE_ID + ".png", position, SETTINGS.BLOCK_WIDTH,
-	                 SETTINGS.BLOCK_HEIGHT)
+	    : GameObject(SETTINGS.TEXTURES_PATH + TEXTURE_ID + ".png", position, SETTINGS.BLOCK_WIDTH, SETTINGS.BLOCK_HEIGHT)
 	{
 		sprite.setColor(color);
 	}
@@ -46,8 +45,7 @@ namespace XYZRoguelike
 	{
 	}
 
-	SmoothDestroyableBlock::SmoothDestroyableBlock(const sf::Vector2f& position, const sf::Color& color)
-	    : Block(position, color), color(color)
+	SmoothDestroyableBlock::SmoothDestroyableBlock(const sf::Vector2f& position, const sf::Color& color) : Block(position, color), color(color)
 
 	{
 	}
@@ -88,8 +86,7 @@ namespace XYZRoguelike
 		sprite.setColor(color);
 	}
 
-	UnbreackableBlock::UnbreackableBlock(const sf::Vector2f& position)
-	    : Block(position, sf::Color::Color(105, 105, 105))
+	UnbreackableBlock::UnbreackableBlock(const sf::Vector2f& position) : Block(position, sf::Color::Color(105, 105, 105))
 	{
 	}
 
@@ -97,4 +94,4 @@ namespace XYZRoguelike
 	{
 		//--hit_count ;
 	}
-} // namespace XYZRoguelike
+}

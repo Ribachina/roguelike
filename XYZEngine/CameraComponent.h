@@ -24,4 +24,4 @@ namespace XYZEngine
 		sf::RenderWindow* window;
 		sf::View* view;
 	};
-} // namespace XYZEngine
+}

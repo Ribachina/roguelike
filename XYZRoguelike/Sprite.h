@@ -13,8 +13,7 @@ namespace XYZRoguelike
 	 * The sprite is set a random position inside the rect
 	 * It should not intersect with the collection of sprites
 	 */
-	void SetSpriteRandomPosition(sf::Sprite& sprite, const sf::FloatRect& rect,
-	                             const std::list<sf::Sprite>& collection);
+	void SetSpriteRandomPosition(sf::Sprite& sprite, const sf::FloatRect& rect, const std::list<sf::Sprite>& collection);
 
 	sf::Vector2f GetRandomSpritePositionInRectangle(const sf::Sprite& sprite, const sf::FloatRect& rect);
 
@@ -43,4 +42,4 @@ namespace XYZRoguelike
 		}
 		return false;
 	}
-} // namespace XYZRoguelike
+}

@@ -41,4 +41,4 @@ namespace XYZEngine
 
 		bool isKinematic = false;
 	};
-} // namespace XYZEngine
+}

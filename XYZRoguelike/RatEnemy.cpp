@@ -29,4 +29,4 @@ namespace XYZRoguelike
 		SetupAttack(20, 40.f, 1.f); // Урон, радиуас атаки, перезарядка атаки
 		SetupEnemyAttack();
 	}
-} // namespace XYZRoguelike
+}

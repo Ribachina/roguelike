@@ -25,9 +25,7 @@ namespace XYZRoguelike
 		Count
 	};
 
-	class GameStatePlayingData : public GameStateData,
-	                             public IObserver,
-	                             public std::enable_shared_from_this<GameStatePlayingData>
+	class GameStatePlayingData : public GameStateData, public IObserver, public std::enable_shared_from_this<GameStatePlayingData>
 	{
 	  public:
 		void Init() override;
@@ -39,8 +37,7 @@ namespace XYZRoguelike
 
 	  private:
 		void createBlocks();
-		void GetBallInverse(const sf::Vector2f& ballPos, const sf::FloatRect& blockRect, bool& needInverseDirX,
-		                    bool& needInverseDirY);
+		void GetBallInverse(const sf::Vector2f& ballPos, const sf::FloatRect& blockRect, bool& needInverseDirX, bool& needInverseDirY);
 
 		// Resources
 		sf::Texture appleTexture;
@@ -74,4 +71,4 @@ namespace XYZRoguelike
 		// Bonus
 		std::map<BonusType, Bonus> bonuses;
 	};
-} // namespace XYZRoguelike
+}

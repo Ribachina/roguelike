@@ -21,4 +21,4 @@ namespace XYZRoguelike
 		PlayerSearchComponent* playerSearch = nullptr;
 		AttackComponent* attack = nullptr;
 	};
-} // namespace XYZRoguelike
+}

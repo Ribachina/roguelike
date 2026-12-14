@@ -16,4 +16,4 @@ namespace XYZEngine
 		ColliderComponent* second;
 		sf::FloatRect collisionRect;
 	};
-} // namespace XYZEngine
+}

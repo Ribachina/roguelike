@@ -19,8 +19,7 @@ int main()
 
 	try
 	{
-		XYZEngine::RenderSystem::Instance()->SetMainWindow(
-		    new sf::RenderWindow(sf::VideoMode(1280, 720), "XYZRoguelike"));
+		XYZEngine::RenderSystem::Instance()->SetMainWindow(new sf::RenderWindow(sf::VideoMode(1280, 720), "XYZRoguelike"));
 
 		GameResources::Load();
 

@@ -12,4 +12,4 @@ namespace XYZEngine
 		ColliderComponent* first;
 		ColliderComponent* second;
 	};
-} // namespace XYZEngine
+}

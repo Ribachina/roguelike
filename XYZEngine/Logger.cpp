@@ -125,4 +125,4 @@ namespace XYZEngine
 
 		LoggerRegistry::Instance().SetDefaultLogger(logger);
 	}
-} // namespace XYZEngine
+}

@@ -28,9 +28,8 @@ namespace XYZRoguelike
 		DeveloperLevel* level;
 		std::vector<std::vector<bool>> grid; // Карта лабиринта false - стена, true - прооход
 
-		std::vector<std::pair<int, int>> GetAvailableDirections(
-		    int x, int y);                               // Возвращает доступные непосещённые направления для генерации
-		void RemoveWall(int x1, int y1, int x2, int y2); // Открывает проход между двумя соседними клетками
-		void BuildLevel();                               // Создаёт Floor и Wall на основе готовой сетки
+		std::vector<std::pair<int, int>> GetAvailableDirections(int x, int y); // Возвращает доступные непосещённые направления для генерации
+		void RemoveWall(int x1, int y1, int x2, int y2);                       // Открывает проход между двумя соседними клетками
+		void BuildLevel();                                                     // Создаёт Floor и Wall на основе готовой сетки
 	};
-} // namespace XYZRoguelike
+}

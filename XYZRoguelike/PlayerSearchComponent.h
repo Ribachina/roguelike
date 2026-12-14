@@ -5,7 +5,7 @@ namespace XYZEngine
 {
 	class GameObject;
 	class TransformComponent;
-} // namespace XYZEngine
+}
 
 namespace XYZRoguelike
 {
@@ -29,4 +29,4 @@ namespace XYZRoguelike
 
 		float detectionRadius = 2.f;
 	};
-} // namespace XYZRoguelike
+}

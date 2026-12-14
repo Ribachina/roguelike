@@ -6,6 +6,8 @@
 #include "CharacterStatsComponent.h"
 #include "AttackComponent.h"
 #include "DeathComponent.h"
+#include <AnimationComponent.h>
+#include "CharacterAnimationComponent.h"
 
 namespace XYZRoguelike
 {
@@ -16,6 +18,15 @@ namespace XYZRoguelike
 
 		playerRenderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("knight"));
 		playerRenderer->SetPixelSize(32, 32);
+
+		auto playerAnimation = gameObject->AddComponent<XYZEngine::AnimationComponent>(); // Создание компонента для воспроизведения анимаций
+		playerAnimation->AddAnimation("IdleDown", {"knight_idle_down", 1, 0.2f, true});
+		playerAnimation->AddAnimation("IdleSide", {"knight_idle_side", 1, 0.2f, true});
+		playerAnimation->AddAnimation("IdleUp", {"knight_idle_up", 1, 0.2f, true});
+		playerAnimation->AddAnimation("WalkDown", {"knight_walk_down", 4, 0.2f, true});
+		playerAnimation->AddAnimation("WalkSide", {"knight_walk_side", 4, 0.2f, true});
+		playerAnimation->AddAnimation("WalkUp", {"knight_walk_up", 4, 0.2f, true});
+		playerAnimation->Play("IdleDown"); // Начальная анимация - рыцарь смотрит вниз
 
 		auto playerCamera = gameObject->AddComponent<XYZEngine::CameraComponent>();
 		playerCamera->SetWindow(&XYZEngine::RenderSystem::Instance()->GetMainWindow());
@@ -42,6 +53,9 @@ namespace XYZRoguelike
 
 		auto playerController = gameObject->AddComponent<PlayerControllerComponent>();
 
+		auto playerAnimationComponent = gameObject->AddComponent<CharacterAnimationComponent>(); // Компонент управления анимациями, только после
+		                                                                                         // PlayerControllerComponent!!!
+
 		auto playerDeath = gameObject->AddComponent<DeathComponent>();
 	}
 
@@ -49,4 +63,4 @@ namespace XYZRoguelike
 	{
 		return gameObject;
 	}
-} // namespace XYZRoguelike
+}

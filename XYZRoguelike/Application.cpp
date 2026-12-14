@@ -9,12 +9,10 @@ namespace XYZRoguelike
 		return instance;
 	}
 
-	Application::Application()
-	    : window(sf::VideoMode(SETTINGS.SCREEN_WIDTH, SETTINGS.SCREEN_HEIGHT), SETTINGS.GAME_NAME)
+	Application::Application() : window(sf::VideoMode(SETTINGS.SCREEN_WIDTH, SETTINGS.SCREEN_HEIGHT), SETTINGS.GAME_NAME)
 	{
 		// Init random number generator
-		unsigned int seed = (unsigned int)time(
-		    nullptr); // Get current time as seed. You can also use any other number to fix randomization
+		unsigned int seed = (unsigned int)time(nullptr); // Get current time as seed. You can also use any other number to fix randomization
 		srand(seed);
 	}
 
@@ -45,4 +43,4 @@ namespace XYZRoguelike
 		}
 	}
 
-} // namespace XYZRoguelike
+}

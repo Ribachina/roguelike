@@ -18,11 +18,10 @@ namespace XYZEngine
 	}
 	void ColliderComponent::UnsubscribeCollision(std::function<void(Collision)> onCollisionAction)
 	{
-		onCollisionActions.erase(
-		    std::remove_if(onCollisionActions.begin(), onCollisionActions.end(),
-		                   [&onCollisionAction](const std::function<void(Collision)>& action)
-		                   { return action.target<void(Collision)>() == onCollisionAction.target<void(Collision)>(); }),
-		    onCollisionActions.end());
+		onCollisionActions.erase(std::remove_if(onCollisionActions.begin(), onCollisionActions.end(),
+		                                        [&onCollisionAction](const std::function<void(Collision)>& action)
+		                                        { return action.target<void(Collision)>() == onCollisionAction.target<void(Collision)>(); }),
+		                         onCollisionActions.end());
 	}
 
 	void ColliderComponent::SubscribeTriggerEnter(std::function<void(Trigger)> onTriggerEnterAction)
@@ -31,11 +30,10 @@ namespace XYZEngine
 	}
 	void ColliderComponent::UnsubscribeTriggerEnter(std::function<void(Trigger)> onTriggerEnterAction)
 	{
-		onTriggerEnterActions.erase(
-		    std::remove_if(onTriggerEnterActions.begin(), onTriggerEnterActions.end(),
-		                   [&onTriggerEnterAction](const std::function<void(Trigger)>& action)
-		                   { return action.target<void(Trigger)>() == onTriggerEnterAction.target<void(Trigger)>(); }),
-		    onTriggerEnterActions.end());
+		onTriggerEnterActions.erase(std::remove_if(onTriggerEnterActions.begin(), onTriggerEnterActions.end(),
+		                                           [&onTriggerEnterAction](const std::function<void(Trigger)>& action)
+		                                           { return action.target<void(Trigger)>() == onTriggerEnterAction.target<void(Trigger)>(); }),
+		                            onTriggerEnterActions.end());
 	}
 
 	void ColliderComponent::SubscribeTriggerExit(std::function<void(Trigger)> onTriggerExitAction)
@@ -44,11 +42,10 @@ namespace XYZEngine
 	}
 	void ColliderComponent::UnsubscribeTriggerExit(std::function<void(Trigger)> onTriggerExitAction)
 	{
-		onTriggerExitActions.erase(
-		    std::remove_if(onTriggerExitActions.begin(), onTriggerExitActions.end(),
-		                   [&onTriggerExitAction](const std::function<void(Trigger)>& action)
-		                   { return action.target<void(Trigger)>() == onTriggerExitAction.target<void(Trigger)>(); }),
-		    onTriggerExitActions.end());
+		onTriggerExitActions.erase(std::remove_if(onTriggerExitActions.begin(), onTriggerExitActions.end(),
+		                                          [&onTriggerExitAction](const std::function<void(Trigger)>& action)
+		                                          { return action.target<void(Trigger)>() == onTriggerExitAction.target<void(Trigger)>(); }),
+		                           onTriggerExitActions.end());
 	}
 
 	void ColliderComponent::OnCollision(Collision collision)
@@ -72,4 +69,4 @@ namespace XYZEngine
 			onTriggerExitActions[i](trigger);
 		}
 	}
-} // namespace XYZEngine
+}

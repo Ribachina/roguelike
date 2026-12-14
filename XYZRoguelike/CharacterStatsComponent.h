@@ -25,4 +25,4 @@ namespace XYZRoguelike
 		int healthPoints = 100;
 		int armor = 0;
 	};
-} // namespace XYZRoguelike
+}

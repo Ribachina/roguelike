@@ -32,4 +32,4 @@ namespace XYZRoguelike
 		std::vector<std::shared_ptr<Wall>> walls;
 		std::vector<std::shared_ptr<Floor>> floors;
 	};
-} // namespace XYZRoguelike
+}

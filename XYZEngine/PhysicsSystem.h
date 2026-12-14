@@ -35,4 +35,4 @@ namespace XYZEngine
 
 		float fixedDeltaTime = 0.02f;
 	};
-} // namespace XYZEngine
+}

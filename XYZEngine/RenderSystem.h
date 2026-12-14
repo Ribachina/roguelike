@@ -27,4 +27,4 @@ namespace XYZEngine
 		RenderSystem(RenderSystem const&) = delete;
 		RenderSystem& operator=(RenderSystem const&) = delete;
 	};
-} // namespace XYZEngine
+}

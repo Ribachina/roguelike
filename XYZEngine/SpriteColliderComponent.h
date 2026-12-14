@@ -19,4 +19,4 @@ namespace XYZEngine
 	  private:
 		const sf::Sprite* sprite;
 	};
-} // namespace XYZEngine
+}

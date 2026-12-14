@@ -7,8 +7,7 @@
 
 namespace XYZEngine
 {
-	AnimationComponent::AnimationComponent(GameObject* gameObject)
-		: Component(gameObject)
+	AnimationComponent::AnimationComponent(GameObject* gameObject) : Component(gameObject)
 	{
 		renderer = gameObject->GetComponent<SpriteRendererComponent>();
 	}
@@ -35,17 +34,18 @@ namespace XYZEngine
 
 		frameTimer += deltaTime;
 
-		while (frameTimer >= clip.frameDuration)
+		while (frameTimer >= clip.frameDuration) // »спользуем while, чтобы при большом deltaTime можно было обработать
+		                                         // сразу несколько кадров анимации
 		{
-			frameTimer -= clip.frameDuration;
+			frameTimer -= clip.frameDuration; // —охран€ем остаток накопленного вроемени, чтобы анимаци€ не замедл€лась
 			currentFrame++;
 			if (currentFrame >= clip.frameCount)
 			{
-				if (clip.loop == true)
+				if (clip.loop == true) // ѕри завершении зацикленной анимации, возвращаемс€ к первому кадру
 				{
 					currentFrame = 0;
 				}
-				else
+				else // "ќдноразова€" анимаци€ остаЄтс€ на последнем кадре
 				{
 					currentFrame = clip.frameCount - 1;
 					isPlaying = false;
@@ -61,7 +61,6 @@ namespace XYZEngine
 
 	void AnimationComponent::Render()
 	{
-
 	}
 
 	bool AnimationComponent::IsPlaying() const
@@ -76,17 +75,17 @@ namespace XYZEngine
 
 	void AnimationComponent::AddAnimation(const std::string& name, const AnimationClip& clip)
 	{
-		if (name.empty() || clip.textureMapName.empty() || clip.frameCount <= 0 || clip.frameDuration <= 0.f)
+		if (name.empty() || clip.textureMapName.empty() || clip.frameCount <= 0 || clip.frameDuration <= 0.f) // ѕроверка корректности параметров
 		{
 			LOG_WARNING("Invalid animation parameters: " + name);
 			return;
 		}
-		if (animations.find(name) != animations.end())
+		if (animations.find(name) != animations.end()) // Ќе допускаем повторной регистрации анимации
 		{
 			LOG_WARNING("Animation already exists: " + name);
 			return;
 		}
-		
+
 		animations.emplace(name, clip);
 	}
 
@@ -103,7 +102,7 @@ namespace XYZEngine
 			return;
 		}
 
-		const auto& clip = animation->second;
+		const auto& clip = animation->second; // ѕолучаем отдельный кадр из зарегестрированной карты текстур
 		auto texture = ResourceSystem::Instance()->GetTextureMapElementShared(clip.textureMapName, currentFrame);
 		if (texture == nullptr)
 		{
@@ -118,7 +117,7 @@ namespace XYZEngine
 		{
 			return;
 		}
-		
+
 		auto animation = animations.find(name);
 		if (animation == animations.end())
 		{
@@ -145,7 +144,7 @@ namespace XYZEngine
 		isPlaying = true;
 		isFinished = false;
 
-		ApplyCurrentFrame();
+		ApplyCurrentFrame(); // —разу отображаем первый кадр, до Update
 	}
 
 	void AnimationComponent::Stop()

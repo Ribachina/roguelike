@@ -56,4 +56,4 @@ namespace XYZRoguelike
 		enemyAttack->SetPlayerSearch(playerSearch);
 		enemyAttack->SetAttack(attack);
 	}
-} // namespace XYZRoguelike
+}

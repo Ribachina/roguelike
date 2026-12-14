@@ -43,4 +43,4 @@ namespace XYZEngine
 		std::vector<std::function<void(Trigger)>> onTriggerEnterActions;
 		std::vector<std::function<void(Trigger)>> onTriggerExitActions;
 	};
-} // namespace XYZEngine
+}

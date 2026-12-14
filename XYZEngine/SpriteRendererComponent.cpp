@@ -68,4 +68,4 @@ namespace XYZEngine
 			isFlipY = flip;
 		}
 	}
-} // namespace XYZEngine
+}

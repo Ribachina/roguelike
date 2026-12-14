@@ -36,4 +36,4 @@ namespace XYZRoguelike
 		}
 	};
 
-} // namespace XYZRoguelike
+}

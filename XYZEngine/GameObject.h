@@ -46,9 +46,7 @@ namespace XYZEngine
 
 		void RemoveComponent(Component* component)
 		{
-			components.erase(std::remove_if(components.begin(), components.end(),
-			                                [component](Component* obj) { return obj == component; }),
-			                 components.end());
+			components.erase(std::remove_if(components.begin(), components.end(), [component](Component* obj) { return obj == component; }), components.end());
 			delete component;
 			std::cout << "Deleted component";
 		}
@@ -129,4 +127,4 @@ namespace XYZEngine
 		void AddChild(GameObject* child);
 		void RemoveChild(GameObject* child);
 	};
-} // namespace XYZEngine
+}

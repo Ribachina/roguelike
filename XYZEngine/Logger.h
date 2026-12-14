@@ -84,4 +84,4 @@ namespace XYZEngine
 	};
 
 	void SetupLogger();
-} // namespace XYZEngine
+}

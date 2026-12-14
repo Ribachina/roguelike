@@ -24,4 +24,4 @@ namespace XYZEngine
 	  private:
 		std::array<std::array<float, 3>, 3> m;
 	};
-} // namespace XYZEngine
+}

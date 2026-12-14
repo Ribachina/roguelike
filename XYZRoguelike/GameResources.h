@@ -7,4 +7,4 @@ namespace XYZRoguelike
 	  public:
 		static void Load();
 	};
-} // namespace XYZRoguelike
+}

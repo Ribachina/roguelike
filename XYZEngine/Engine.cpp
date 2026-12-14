@@ -51,4 +51,4 @@ namespace XYZEngine
 			RenderSystem::Instance()->GetMainWindow().display();
 		}
 	}
-} // namespace XYZEngine
+}

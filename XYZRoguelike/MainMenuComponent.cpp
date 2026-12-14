@@ -117,4 +117,4 @@ namespace XYZRoguelike
 		menu.Draw(window, viewSize / 2.f, {0.5f, 0.f});
 	}
 
-} // namespace XYZRoguelike
+}

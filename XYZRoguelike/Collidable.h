@@ -23,4 +23,4 @@ namespace XYZRoguelike
 
 		virtual bool GetCollision(std::shared_ptr<Colladiable> collidable) const = 0;
 	};
-} // namespace XYZRoguelike
+}

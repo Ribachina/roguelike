@@ -12,8 +12,7 @@
 
 namespace XYZRoguelike
 {
-	DeathComponent::DeathComponent(XYZEngine::GameObject* gameObject) 
-		: Component(gameObject)
+	DeathComponent::DeathComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		stats = gameObject->GetComponent<CharacterStatsComponent>();
 	}
@@ -36,7 +35,6 @@ namespace XYZRoguelike
 	}
 	void DeathComponent::Render()
 	{
-
 	}
 	void DeathComponent::Die()
 	{
@@ -45,7 +43,7 @@ namespace XYZRoguelike
 		LOG_INFO(gameObject->GetName() + " died");
 
 		DisableCharacterComponents();
-		
+
 		if (destroyOnDeath)
 		{
 			XYZEngine::GameWorld::Instance()->DestroyGameObject(gameObject);
@@ -91,4 +89,4 @@ namespace XYZRoguelike
 			collider->SetEnabled(false);
 		}
 	}
-} // namespace XYZRoguelike
+}

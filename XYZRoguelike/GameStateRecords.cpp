@@ -87,4 +87,4 @@ namespace XYZRoguelike
 		window.draw(hintText);
 	}
 
-} // namespace XYZRoguelike
+}

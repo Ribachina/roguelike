@@ -41,4 +41,4 @@ namespace XYZEngine
 
 		void DestroyGameObjectImmediate(GameObject* gameObject);
 	};
-} // namespace XYZEngine
+}

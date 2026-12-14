@@ -38,4 +38,4 @@ namespace XYZRoguelike
 		std::shared_ptr<Block> CreateBlock(const sf::Vector2f& position) override;
 		~UnbreackableBlockFactory() override = default;
 	};
-} // namespace XYZRoguelike
+}

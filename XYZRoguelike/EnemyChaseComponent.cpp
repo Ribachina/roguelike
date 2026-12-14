@@ -57,4 +57,4 @@ namespace XYZRoguelike
 		moveSpeed = speed;
 	}
 
-} // namespace XYZRoguelike
+}

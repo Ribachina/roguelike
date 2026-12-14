@@ -8,8 +8,7 @@ namespace XYZEngine
 	{
 		transform = gameObject->GetComponent<TransformComponent>();
 
-		assert(transform != nullptr &&
-		       "TransformComponent is required for RigidbodyComponent"); // Обязан иметь Transform
+		assert(transform != nullptr && "TransformComponent is required for RigidbodyComponent"); // Обязан иметь Transform
 	}
 
 	void RigidbodyComponent::Update(float deltaTime)
@@ -90,4 +89,4 @@ namespace XYZEngine
 	{
 		return isKinematic;
 	}
-} // namespace XYZEngine
+}

@@ -5,7 +5,7 @@ namespace XYZEngine
 {
 	class GameObject;
 	class TransformComponent;
-} // namespace XYZEngine
+}
 
 namespace XYZRoguelike
 {
@@ -36,4 +36,4 @@ namespace XYZRoguelike
 		float attackCooldown = 1.f;
 		float cooldownTimer = 0.f;
 	};
-} // namespace XYZRoguelike
+}

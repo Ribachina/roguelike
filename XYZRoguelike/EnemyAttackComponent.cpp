@@ -37,4 +37,4 @@ namespace XYZRoguelike
 	void EnemyAttackComponent::Render()
 	{
 	}
-} // namespace XYZRoguelike
+}

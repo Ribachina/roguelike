@@ -4,8 +4,7 @@
 
 namespace XYZRoguelike
 {
-	GameObject::GameObject(const std::string& texturePath, const sf::Vector2f& position, float width, float height)
-	    : startPosition(position)
+	GameObject::GameObject(const std::string& texturePath, const sf::Vector2f& position, float width, float height) : startPosition(position)
 	{
 		assert(texture.loadFromFile(texturePath));
 
@@ -22,4 +21,4 @@ namespace XYZRoguelike
 		sprite.setPosition(startPosition);
 	}
 
-} // namespace XYZRoguelike
+}

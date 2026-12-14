@@ -81,4 +81,4 @@ namespace XYZEngine
 		// decltype deduces type from expression
 		return {static_cast<decltype(U::x)>(v.x), static_cast<decltype(U::y)>(v.y)};
 	}
-} // namespace XYZEngine
+}

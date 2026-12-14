@@ -40,4 +40,4 @@ namespace XYZRoguelike
 		std::vector<Level> levels;
 	};
 
-} // namespace XYZRoguelike
+}

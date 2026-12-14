@@ -17,8 +17,7 @@ namespace XYZEngine
 		sf::Texture* GetTextureCopy(const std::string& name) const;
 		void DeleteSharedTexture(const std::string& name);
 
-		void LoadTextureMap(const std::string& name, std::string sourcePath, sf::Vector2u elementPixelSize,
-		                    int totalElements, bool isSmooth = true);
+		void LoadTextureMap(const std::string& name, std::string sourcePath, sf::Vector2u elementPixelSize, int totalElements, bool isSmooth = true);
 		const sf::Texture* GetTextureMapElementShared(const std::string& name, int elementIndex) const;
 		sf::Texture* GetTextureMapElementCopy(const std::string& name, int elementIndex) const;
 		int GetTextureMapElementsCount(const std::string& name) const;
@@ -58,4 +57,4 @@ namespace XYZEngine
 		void DeleteAllSoundBuffers();
 		void DeleteAllMusic();
 	};
-} // namespace XYZEngine
+}

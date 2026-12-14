@@ -69,4 +69,4 @@ namespace XYZRoguelike
 	void PlayerControllerComponent::Render()
 	{
 	}
-} // namespace XYZRoguelike
+}

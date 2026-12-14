@@ -68,4 +68,4 @@ namespace XYZRoguelike
 		hintText.setPosition(viewSize.x / 2.f, viewSize.y - 50.f);
 		window.draw(hintText);
 	}
-} // namespace XYZRoguelike
+}

@@ -16,4 +16,4 @@ namespace XYZRoguelike
 
 		void StageChange();
 	};
-} // namespace XYZRoguelike
+}

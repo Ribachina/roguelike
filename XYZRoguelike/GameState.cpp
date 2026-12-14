@@ -11,8 +11,7 @@
 
 namespace XYZRoguelike
 {
-	GameState::GameState(GameStateType type, bool isExclusivelyVisible)
-	    : type(type), isExclusivelyVisible(isExclusivelyVisible)
+	GameState::GameState(GameStateType type, bool isExclusivelyVisible) : type(type), isExclusivelyVisible(isExclusivelyVisible)
 	{
 		switch (type)
 		{
@@ -78,4 +77,4 @@ namespace XYZRoguelike
 	{
 		data->HandleWindowEvent(event);
 	}
-} // namespace XYZRoguelike
+}

@@ -9,7 +9,7 @@ namespace XYZRoguelike
 	{
 	  public:
 		DeathComponent(XYZEngine::GameObject* gameObject);
-		
+
 		void SetDestroyOnDeath(bool newDestroyOnDeath);
 		void Update(float deltaTime) override;
 		void Render() override;

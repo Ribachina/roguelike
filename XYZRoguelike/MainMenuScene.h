@@ -28,4 +28,4 @@ namespace XYZRoguelike
 		std::shared_ptr<DeveloperLevel> developerLevel;
 		XYZEngine::GameObject* menuObject = nullptr;
 	};
-} // namespace XYZRoguelike
+}

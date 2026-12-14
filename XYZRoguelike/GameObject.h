@@ -27,4 +27,4 @@ namespace XYZRoguelike
 		sf::Texture texture;
 		const sf::Vector2f startPosition;
 	};
-} // namespace XYZRoguelike
+}

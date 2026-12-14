@@ -50,8 +50,7 @@ namespace XYZRoguelike
 	bool CheckSpriteIntersection(const sf::Sprite& sprite1, const sf::Sprite& sprite2)
 	{
 		const auto distance = sprite1.getPosition() - sprite2.getPosition();
-		if (sqrtf(distance.x * distance.x + distance.y * distance.y) * 2 <
-		    sprite1.getGlobalBounds().width + sprite2.getGlobalBounds().width)
+		if (sqrtf(distance.x * distance.x + distance.y * distance.y) * 2 < sprite1.getGlobalBounds().width + sprite2.getGlobalBounds().width)
 		{
 			return true;
 		}
@@ -69,4 +68,4 @@ namespace XYZRoguelike
 		const auto result = spriteTo.getPosition() - spriteFrom.getPosition();
 		return std::fabs(result.x) + std::fabs(result.y);
 	}
-} // namespace XYZRoguelike
+}

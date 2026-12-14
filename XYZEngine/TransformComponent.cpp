@@ -220,8 +220,7 @@ namespace XYZEngine
 		{
 			parent->gameObject->RemoveChild(gameObject);
 			newParent->gameObject->AddChild(gameObject);
-			localTransform =
-			    newParent->GetWorldTransform().GetInversed() * (parent->GetWorldTransform() * localTransform);
+			localTransform = newParent->GetWorldTransform().GetInversed() * (parent->GetWorldTransform() * localTransform);
 		}
 
 		setLocalInfoFrom(localTransform);
@@ -268,10 +267,8 @@ namespace XYZEngine
 		position.x = transform.GetMatrix()[0][2];
 		position.y = transform.GetMatrix()[1][2];
 
-		scale.x = std::sqrt(transform.GetMatrix()[0][0] * transform.GetMatrix()[0][0] +
-		                    transform.GetMatrix()[1][0] * transform.GetMatrix()[1][0]);
-		scale.y = std::sqrt(transform.GetMatrix()[0][1] * transform.GetMatrix()[0][1] +
-		                    transform.GetMatrix()[1][1] * transform.GetMatrix()[1][1]);
+		scale.x = std::sqrt(transform.GetMatrix()[0][0] * transform.GetMatrix()[0][0] + transform.GetMatrix()[1][0] * transform.GetMatrix()[1][0]);
+		scale.y = std::sqrt(transform.GetMatrix()[0][1] * transform.GetMatrix()[0][1] + transform.GetMatrix()[1][1] * transform.GetMatrix()[1][1]);
 
 		rotation = std::atan2(transform.GetMatrix()[0][1], transform.GetMatrix()[0][0]) * 180 / 3.14159265;
 	}
@@ -280,10 +277,8 @@ namespace XYZEngine
 		localPosition.x = transform.GetMatrix()[0][2];
 		localPosition.y = transform.GetMatrix()[1][2];
 
-		localScale.x = std::sqrt(transform.GetMatrix()[0][0] * transform.GetMatrix()[0][0] +
-		                         transform.GetMatrix()[1][0] * transform.GetMatrix()[1][0]);
-		localScale.y = std::sqrt(transform.GetMatrix()[0][1] * transform.GetMatrix()[0][1] +
-		                         transform.GetMatrix()[1][1] * transform.GetMatrix()[1][1]);
+		localScale.x = std::sqrt(transform.GetMatrix()[0][0] * transform.GetMatrix()[0][0] + transform.GetMatrix()[1][0] * transform.GetMatrix()[1][0]);
+		localScale.y = std::sqrt(transform.GetMatrix()[0][1] * transform.GetMatrix()[0][1] + transform.GetMatrix()[1][1] * transform.GetMatrix()[1][1]);
 
 		localRotation = std::atan2(transform.GetMatrix()[0][1], transform.GetMatrix()[0][0]) * 180 / 3.14159265;
 	}
@@ -295,8 +290,7 @@ namespace XYZEngine
 			isUpdated = true;
 		}
 	}
-	void TransformComponent::updateLocalTransform(const Vector2Df& position, float rotation,
-	                                              const Vector2Df& scale) const
+	void TransformComponent::updateLocalTransform(const Vector2Df& position, float rotation, const Vector2Df& scale) const
 	{
 		if (!isUpdated)
 		{
@@ -304,9 +298,8 @@ namespace XYZEngine
 			isUpdated = true;
 		}
 	}
-	Matrix2D TransformComponent::createTransform(const Vector2Df& position, float rotation,
-	                                             const Vector2Df& scale) const
+	Matrix2D TransformComponent::createTransform(const Vector2Df& position, float rotation, const Vector2Df& scale) const
 	{
 		return Matrix2D(position, rotation, scale);
 	}
-} // namespace XYZEngine
+}

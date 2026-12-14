@@ -24,4 +24,4 @@ namespace XYZEngine
 	  private:
 		bool enabled = true;
 	};
-} // namespace XYZEngine
+}

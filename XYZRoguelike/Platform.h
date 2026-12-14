@@ -21,4 +21,4 @@ namespace XYZRoguelike
 	  private:
 		void Move(float speed);
 	};
-} // namespace XYZRoguelike
+}

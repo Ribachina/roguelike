@@ -70,4 +70,4 @@ namespace XYZEngine
 		void updateLocalTransform(const Vector2Df& position, float rotation, const Vector2Df& scale) const;
 		Matrix2D createTransform(const Vector2Df& position, float rotation, const Vector2Df& scale) const;
 	};
-} // namespace XYZEngine
+}

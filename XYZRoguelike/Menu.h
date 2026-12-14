@@ -50,4 +50,4 @@ namespace XYZRoguelike
 		MenuItem rootItem;
 		MenuItem* selectedItem = nullptr;
 	};
-} // namespace XYZRoguelike
+}

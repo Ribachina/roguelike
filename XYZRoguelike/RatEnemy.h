@@ -10,4 +10,4 @@ namespace XYZRoguelike
 	  public:
 		RatEnemy();
 	};
-} // namespace XYZRoguelike
+}

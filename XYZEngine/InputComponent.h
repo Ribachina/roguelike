@@ -22,4 +22,4 @@ namespace XYZEngine
 		float horizontalAxis = 0.f;
 		float verticalAxis = 0.f;
 	};
-} // namespace XYZEngine
+}

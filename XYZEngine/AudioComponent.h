@@ -23,4 +23,4 @@ namespace XYZEngine
 	  private:
 		sf::Sound sound;
 	};
-} // namespace XYZEngine
+}

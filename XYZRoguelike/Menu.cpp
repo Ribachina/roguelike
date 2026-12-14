@@ -37,8 +37,7 @@ namespace XYZRoguelike
 			}
 		}
 
-		DrawTextList(window, texts, expandedItem.childrenSpacing, expandedItem.childrenOrientation,
-		             expandedItem.childrenAlignment, position, origin);
+		DrawTextList(window, texts, expandedItem.childrenSpacing, expandedItem.childrenOrientation, expandedItem.childrenAlignment, position, origin);
 	}
 
 	void Menu::PressOnSelectedItem()
@@ -80,8 +79,7 @@ namespace XYZRoguelike
 		MenuItem* parent = selectedItem->parent;
 		assert(parent); // There always should be parent
 
-		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(),
-		                       [this](const auto& item) { return selectedItem == &item; });
+		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(), [this](const auto& item) { return selectedItem == &item; });
 		if (it != parent->childrens.begin())
 		{
 			SelectMenuItem(*std::prev(it));
@@ -98,8 +96,7 @@ namespace XYZRoguelike
 		MenuItem* parent = selectedItem->parent;
 		assert(parent); // There always should be parent
 
-		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(),
-		                       [this](const auto& item) { return selectedItem == &item; });
+		auto it = std::find_if(parent->childrens.begin(), parent->childrens.end(), [this](const auto& item) { return selectedItem == &item; });
 		it = std::next(it);
 		if (it != parent->childrens.end())
 		{
@@ -139,4 +136,4 @@ namespace XYZRoguelike
 	{
 		return selectedItem ? *(selectedItem->parent) : rootItem;
 	}
-} // namespace XYZRoguelike
+}

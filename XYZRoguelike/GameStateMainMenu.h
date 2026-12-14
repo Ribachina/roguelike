@@ -19,4 +19,4 @@ namespace XYZRoguelike
 		sf::Font font;
 		Menu menu;
 	};
-} // namespace XYZRoguelike
+}

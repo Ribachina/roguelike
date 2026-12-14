@@ -13,8 +13,7 @@ namespace XYZRoguelike
 	{
 		transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
 
-		assert(transform != nullptr &&
-		       "TransformComponent is required for PlayerSearchComponent"); // Объект врага обязан иметь Transform
+		assert(transform != nullptr && "TransformComponent is required for PlayerSearchComponent"); // Объект врага обязан иметь Transform
 	}
 
 	void XYZRoguelike::PlayerSearchComponent::Update(float deltaTime)
@@ -69,4 +68,4 @@ namespace XYZRoguelike
 	{
 		detectionRadius = radius;
 	}
-} // namespace XYZRoguelike
+}

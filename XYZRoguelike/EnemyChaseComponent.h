@@ -27,4 +27,4 @@ namespace XYZRoguelike
 
 		float moveSpeed = 2.f;
 	};
-} // namespace XYZRoguelike
+}

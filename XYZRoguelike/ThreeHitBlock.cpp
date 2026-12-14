@@ -32,4 +32,4 @@ namespace XYZRoguelike
 			color = sf::Color::Green;
 		}
 	}
-} // namespace XYZRoguelike
+}

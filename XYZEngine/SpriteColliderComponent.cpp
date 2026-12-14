@@ -9,8 +9,7 @@ namespace XYZEngine
 	{
 		auto spriteRenderer = gameObject->GetComponent<SpriteRendererComponent>();
 
-		assert(spriteRenderer != nullptr &&
-		       "SpriteRendererComponent is required for SpriteColiderComponent"); // Обязан иметь SpriteRenderer
+		assert(spriteRenderer != nullptr && "SpriteRendererComponent is required for SpriteColiderComponent"); // Обязан иметь SpriteRenderer
 
 		if (spriteRenderer == nullptr)
 		{
@@ -46,4 +45,4 @@ namespace XYZEngine
 
 		RenderSystem::Instance()->Render(rectangle);*/
 	}
-} // namespace XYZEngine
+}

@@ -32,4 +32,4 @@ namespace XYZRoguelike
 		return std::make_shared<ThreeHitBlock>(position);
 	}
 
-} // namespace XYZRoguelike
+}
