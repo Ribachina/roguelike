@@ -8,6 +8,8 @@
 #include "DeathComponent.h"
 #include <AnimationComponent.h>
 #include "CharacterAnimationComponent.h"
+#include "WeaponComponent.h"
+#include "WeaponPresets.h"
 
 namespace XYZRoguelike
 {
@@ -64,15 +66,15 @@ namespace XYZRoguelike
 		stats->SetArmor(0);
 
 		auto playerAttack = gameObject->AddComponent<AttackComponent>();
-		playerAttack->SetDamage(20);
-		playerAttack->SetAttackRange(40.f);
-		playerAttack->SetAttackCooldown(0.5f);
 
 		auto playerController = gameObject->AddComponent<PlayerControllerComponent>();
 
 		auto playerAnimationComponent = gameObject->AddComponent<CharacterAnimationComponent>(); // Компонент управления анимациями, только после
 		                                                                                         // PlayerControllerComponent!!!
 		playerAnimationComponent->SetWeaponTransform(transformWeapon); 
+
+		auto playerWeapon = gameObject->AddComponent<WeaponComponent>();
+		playerWeapon->SetWeaponObject(weapon);
 
 		auto playerDeath = gameObject->AddComponent<DeathComponent>();
 	}

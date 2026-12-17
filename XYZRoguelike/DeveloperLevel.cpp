@@ -4,6 +4,8 @@
 #include "MazeGenerator.h"
 #include "GameObject.h"
 #include "TransformComponent.h"
+#include "WeaponPickupComponent.h"
+#include "WeaponPresets.h"
 
 using namespace XYZEngine;
 
@@ -27,6 +29,9 @@ namespace XYZRoguelike
 
 		auto playerTransform = player->GetGameObject()->GetComponent<XYZEngine::TransformComponent>();
 		playerTransform->SetWorldPosition(tileSize, tileSize);
+
+		SpawnWeaponPickup(WeaponPresets::CreateDagger(), tileSize - 20.f, tileSize);
+		SpawnWeaponPickup(WeaponPresets::CreateSword(), tileSize + 20.f, tileSize);
 
 		auto ratTransform = ratEnemy->GetGameObject()->GetComponent<XYZEngine::TransformComponent>();
 		ratTransform->SetWorldPosition((mazeWidth - 2) * tileSize, (mazeHeight - 2) * tileSize);
@@ -64,5 +69,20 @@ namespace XYZRoguelike
 		floors.clear();
 		player.reset();
 		ratEnemy.reset();
+	}
+	void DeveloperLevel::SpawnWeaponPickup(const WeaponData& data, float x, float y)
+	{
+		auto pickup = GameWorld::Instance()->CreateGameObject(data.name);
+		pickup->AddComponent<SpriteRendererComponent>();
+
+		auto weaponPickup = pickup->AddComponent<WeaponPickupComponent>();
+		if (!weaponPickup->SetWeaponData(data))
+		{
+			GameWorld::Instance()->DestroyGameObject(pickup);
+			return;
+		}
+		
+		auto transform = pickup->GetComponent<XYZEngine::TransformComponent>();
+		transform->SetWorldPosition(x, y);
 	}
 }

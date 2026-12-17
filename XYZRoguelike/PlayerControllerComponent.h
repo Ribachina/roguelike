@@ -37,5 +37,9 @@ namespace XYZRoguelike
 
 		AttackComponent* attack = nullptr;
 		bool attackWasPressed = false;
+
+		void TryPickupWeapon(); // Поиск и подбор БЛИЖАЙШЕГО оружия
+
+		bool pickupWasPressed = false;
 	};
 }

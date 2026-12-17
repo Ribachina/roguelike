@@ -89,6 +89,11 @@ namespace XYZEngine
 		}
 	}
 
+	const std::vector<GameObject*>& GameWorld::GetGameObjects() const
+	{
+		return gameObjects;
+	}
+
 	GameObject* GameWorld::FindGameObject(const std::string& name) const
 	{
 		for (GameObject* gameObject : gameObjects)

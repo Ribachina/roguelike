@@ -210,6 +210,9 @@
     <ClCompile Include="Text.cpp" />
     <ClCompile Include="ThreeHitBlock.cpp" />
     <ClCompile Include="Wall.cpp" />
+    <ClCompile Include="WeaponComponent.cpp" />
+    <ClCompile Include="WeaponPickupComponent.cpp" />
+    <ClCompile Include="WeaponPresets.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
@@ -257,6 +260,10 @@
     <ClInclude Include="ThreeHitBlock.h" />
     <ClInclude Include="Vector.h" />
     <ClInclude Include="Wall.h" />
+    <ClInclude Include="WeaponComponent.h" />
+    <ClInclude Include="WeaponData.h" />
+    <ClInclude Include="WeaponPickupComponent.h" />
+    <ClInclude Include="WeaponPresets.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\XYZEngine\XYZEngine.vcxproj">

@@ -10,6 +10,10 @@
 #include <cassert>
 #include "Logger.h"
 #include "CharacterAnimationComponent.h"
+#include "WeaponPickupComponent.h"
+#include <TransformComponent.h>
+#include <limits>
+#include <cmath>
 
 namespace XYZRoguelike
 {
@@ -76,10 +80,62 @@ namespace XYZRoguelike
 				}
 			}
 		}
-
 		attackWasPressed = attackPressed;
+
+		const bool pickupPressed = input->IsKeyPressed(sf::Keyboard::E);
+		if (pickupPressed && !pickupWasPressed)
+		{
+			TryPickupWeapon();
+		}
+		pickupWasPressed = pickupPressed;
 	}
 	void PlayerControllerComponent::Render()
 	{
+	}
+	void PlayerControllerComponent::TryPickupWeapon()
+	{
+		auto transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
+		if (transform == nullptr)
+		{
+			return;
+		}
+
+		auto playerPosition = transform->GetWorldPosition();
+
+		WeaponPickupComponent* nearest = nullptr; // Компонент близь лежащего оружия
+		float nearestDistance = std::numeric_limits<float>::max();
+		
+		const auto& objects = XYZEngine::GameWorld::Instance()->GetGameObjects();
+		for (auto object : objects)
+		{
+			auto pickup = object->GetComponent<WeaponPickupComponent>();
+			if (pickup == nullptr)
+			{
+				continue;
+			}
+
+			auto transformPickupWeapon = object->GetComponent<XYZEngine::TransformComponent>();
+			if (transformPickupWeapon == nullptr)
+			{
+				continue;
+			}
+			auto weaponPosition = transformPickupWeapon->GetWorldPosition();
+
+			float dx = weaponPosition.x - playerPosition.x;
+			float dy = weaponPosition.y - playerPosition.y;
+			float distance = std::sqrt(dx * dx + dy * dy);
+			if (distance < nearestDistance)
+			{
+				nearestDistance = distance;
+				nearest = pickup;
+			}
+
+			LOG_INFO("Weapon found: " + pickup->GetWeaponData().name);
+		}
+
+		if (nearest != nullptr)
+		{
+			nearest->TryPickup(gameObject);
+		}
 	}
 }

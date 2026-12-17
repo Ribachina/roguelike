@@ -36,6 +36,9 @@ namespace XYZRoguelike
 
 		void SetWeaponTransform(XYZEngine::TransformComponent* newWeaponTransform);
 
+		void SetWeaponRadius(float newRadius);
+		void SetSwingAngle(float newAngle);
+
 	  private:
 		XYZEngine::AnimationComponent* animation = nullptr;       // Компонент воспроизведения анимации
 		XYZEngine::RigidbodyComponent* rigidbody = nullptr;       // Источник данных о velocity
@@ -46,5 +49,8 @@ namespace XYZRoguelike
 		XYZEngine::TransformComponent* weaponTransform = nullptr; // Компонент трансформации оружия в руках
 		void UpdateWeaponPosition();							  // Устанавливает исходное положение и угол оружия. Восстанавливает положение после атаки
 		void UpdateWeaponAttack();								  // Обновление положения оружия во время атаки по дуге
+
+		float weaponRadius = 18.f;								  // Расстояние от центра персонажа до оружия
+		float swingAngle = 120.f;								  // Ширина дуги взмаха в градусах
 	};
 }

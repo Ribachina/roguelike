@@ -7,6 +7,7 @@
 #include "RatEnemy.h"
 #include <vector>
 #include "Wall.h"
+#include "WeaponData.h"
 
 using namespace XYZEngine;
 
@@ -31,5 +32,7 @@ namespace XYZRoguelike
 
 		std::vector<std::shared_ptr<Wall>> walls;
 		std::vector<std::shared_ptr<Floor>> floors;
+
+		void SpawnWeaponPickup(const WeaponData& data, float x, float y);
 	};
 }

@@ -4,7 +4,8 @@
 
 namespace XYZRoguelike
 {
-	CharacterAnimationComponent::CharacterAnimationComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
+	CharacterAnimationComponent::CharacterAnimationComponent(XYZEngine::GameObject* gameObject) 
+		: Component(gameObject)
 	{
 		animation = gameObject->GetComponent<XYZEngine::AnimationComponent>();
 		rigidbody = gameObject->GetComponent<XYZEngine::RigidbodyComponent>();
@@ -154,6 +155,16 @@ namespace XYZRoguelike
 		weaponTransform = newWeaponTransform;
 	}
 
+	void CharacterAnimationComponent::SetWeaponRadius(float newRadius)
+	{
+		weaponRadius = newRadius;
+	}
+
+	void CharacterAnimationComponent::SetSwingAngle(float newAngle)
+	{
+		swingAngle = newAngle;
+	}
+
 	void CharacterAnimationComponent::UpdateWeaponPosition()
 	{
 		if (weaponTransform == nullptr)
@@ -164,19 +175,19 @@ namespace XYZRoguelike
 		switch (direction)
 		{
 		case XYZRoguelike::CharacterDirection::Down:
-			weaponTransform->SetLocalPosition(0.f, -18.f);
+			weaponTransform->SetLocalPosition(0.f, -weaponRadius);
 			weaponTransform->SetLocalRotation(-90.f);
 			break;
 		case XYZRoguelike::CharacterDirection::Up:
-			weaponTransform->SetLocalPosition(0.f, 18.f);
+			weaponTransform->SetLocalPosition(0.f, weaponRadius);
 			weaponTransform->SetLocalRotation(90.f);
 			break;
 		case XYZRoguelike::CharacterDirection::Left:
-			weaponTransform->SetLocalPosition(-18.f, 0.f);
+			weaponTransform->SetLocalPosition(-weaponRadius, 0.f);
 			weaponTransform->SetLocalRotation(180.f);
 			break;
 		case XYZRoguelike::CharacterDirection::Right:
-			weaponTransform->SetLocalPosition(18.f, 0.f);
+			weaponTransform->SetLocalPosition(weaponRadius, 0.f);
 			weaponTransform->SetLocalRotation(0.f);
 			break;
 		default:
@@ -212,12 +223,9 @@ namespace XYZRoguelike
 		}
 
 		const float progress = animation->GetProgress();  // Получаем прогресс анимации
-		const float swingAngle = 120.f;					  // Ширина дуги взмаха в градусах
+
 		const float currentAngle = baseAngle + swingAngle / 2.f - swingAngle * progress;
-
 		constexpr float pi = 3.14159265f;
-		constexpr float weaponRadius = 18.f;			  // Расстояние от центра персонажа до центра оружия
-
 		const float radians = currentAngle * pi / 180.f;  // Переводим углы в радианы
 
 		const float x = weaponRadius * std::cos(radians); // Преобразуем координаты в декартовы:
