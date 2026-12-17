@@ -20,7 +20,7 @@ namespace XYZRoguelike
 		playerRenderer->SetPixelSize(32, 32);
 
 		
-		auto weapon = XYZEngine::GameWorld::Instance()->CreateGameObject("Weapon");
+		auto weapon = XYZEngine::GameWorld::Instance()->CreateGameObject("Weapon"); // Создаём отдельный объект Weapon
 
 		auto weaponRenderer = weapon->AddComponent<XYZEngine::SpriteRendererComponent>();
 		weaponRenderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("wall_01"));
@@ -56,7 +56,7 @@ namespace XYZRoguelike
 		auto playerAudio = gameObject->AddComponent<XYZEngine::AudioComponent>();
 
 		auto transformWeapon = weapon->GetComponent<XYZEngine::TransformComponent>();
-		transformWeapon->SetParent(transform);
+		transformWeapon->SetParent(transform); // Делаем оружие дочерним объектом игрока, чтобы оно перемещалось с игроком
 		transformWeapon->SetLocalPosition(18.f, 0.f);
 
 		auto stats = gameObject->AddComponent<CharacterStatsComponent>();
@@ -72,7 +72,7 @@ namespace XYZRoguelike
 
 		auto playerAnimationComponent = gameObject->AddComponent<CharacterAnimationComponent>(); // Компонент управления анимациями, только после
 		                                                                                         // PlayerControllerComponent!!!
-		playerAnimationComponent->SetWeaponTransform(transformWeapon);
+		playerAnimationComponent->SetWeaponTransform(transformWeapon); 
 
 		auto playerDeath = gameObject->AddComponent<DeathComponent>();
 	}

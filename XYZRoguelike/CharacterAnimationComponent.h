@@ -32,7 +32,7 @@ namespace XYZRoguelike
 		void Update(float deltaTime) override;
 		void Render() override;
 
-		void PlayAttack();
+		void PlayAttack();										  // Переводит персонажа в Attack и запускает "одноразовую" анимацию с учётом направления
 
 		void SetWeaponTransform(XYZEngine::TransformComponent* newWeaponTransform);
 
@@ -44,7 +44,7 @@ namespace XYZRoguelike
 		CharacterState state = CharacterState::Idle;			  // Текущее состояние персонажа
 
 		XYZEngine::TransformComponent* weaponTransform = nullptr; // Компонент трансформации оружия в руках
-		void UpdateWeaponPosition();							  // Обновляет положение оружие относительно персонажа
-		void UpdateWeaponAttack();								  // Обновление положения оружия во время атаки
+		void UpdateWeaponPosition();							  // Устанавливает исходное положение и угол оружия. Восстанавливает положение после атаки
+		void UpdateWeaponAttack();								  // Обновление положения оружия во время атаки по дуге
 	};
 }

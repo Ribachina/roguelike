@@ -191,7 +191,7 @@ namespace XYZRoguelike
 			return;
 		}
 		
-		float baseAngle = 0.f;
+		float baseAngle = 0.f; // Угол взмаха зависит от напрвления персонажа
 
 		switch (direction)
 		{
@@ -211,20 +211,20 @@ namespace XYZRoguelike
 			break;
 		}
 
-		const float progress = animation->GetProgress(); // Получаем прогресс анимации
-		const float swingAngle = 120.f;					 // Ширина взмаха в градусах
+		const float progress = animation->GetProgress();  // Получаем прогресс анимации
+		const float swingAngle = 120.f;					  // Ширина дуги взмаха в градусах
 		const float currentAngle = baseAngle + swingAngle / 2.f - swingAngle * progress;
 
 		constexpr float pi = 3.14159265f;
-		constexpr float weaponRadius = 18.f;
+		constexpr float weaponRadius = 18.f;			  // Расстояние от центра персонажа до центра оружия
 
-		const float radians = currentAngle * pi / 180.f;
+		const float radians = currentAngle * pi / 180.f;  // Переводим углы в радианы
 
-		const float x = weaponRadius * std::cos(radians);
-		const float y = weaponRadius * std::sin(radians);
+		const float x = weaponRadius * std::cos(radians); // Преобразуем координаты в декартовы:
+		const float y = weaponRadius * std::sin(radians); // косинус - смещение по Х, синус - по Y
 
-		weaponTransform->SetLocalPosition(x, y);
-		weaponTransform->SetLocalRotation(currentAngle);
+		weaponTransform->SetLocalPosition(x, y);		  // Перемещаем оружие по дуге относительно персонажа
+		weaponTransform->SetLocalRotation(currentAngle);  // Синхронизируем поворот спрайта с углом взмаха
 	}
 
 }

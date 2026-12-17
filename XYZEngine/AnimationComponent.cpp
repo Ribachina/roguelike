@@ -81,17 +81,17 @@ namespace XYZEngine
 			return 0.0f;
 		}
 
-		if (isFinished)
+		if (isFinished) // Одноразовая анимация заверешена прогресс - 100
 		{
 			return 1.f;
 		}
 
 		const auto& clip = currentAnimationClip->second;
 
-		float elapsedTime = currentFrame * clip.frameDuration + frameTimer;
-		float totalDuration = clip.frameCount * clip.frameDuration;
+		float elapsedTime = currentFrame * clip.frameDuration + frameTimer; // Время пройденных кадров с учётом текущего кадра
+		float totalDuration = clip.frameCount * clip.frameDuration;			// Полная продолжительность одного цикла анимации
 
-		return elapsedTime / totalDuration;
+		return elapsedTime / totalDuration;									// Возвращаем прошедшее время в диапазон от 0 до 1
 	}
 
 	void AnimationComponent::AddAnimation(const std::string& name, const AnimationClip& clip)
