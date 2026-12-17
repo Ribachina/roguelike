@@ -9,6 +9,7 @@
 #include "GameWorld.h"
 #include <cassert>
 #include "Logger.h"
+#include "CharacterAnimationComponent.h"
 
 namespace XYZRoguelike
 {
@@ -60,7 +61,19 @@ namespace XYZRoguelike
 
 			if (enemy != nullptr && attack != nullptr)
 			{
-				attack->TryAttack(enemy);
+				if (attack->TryAttack(enemy))
+				{
+					auto characterAnimation = gameObject->GetComponent<XYZRoguelike::CharacterAnimationComponent>();
+
+					if (characterAnimation != nullptr)
+					{
+						characterAnimation->PlayAttack();
+					}
+					else
+					{
+						LOG_WARNING("CharacterAnimationComponent not found");
+					}
+				}
 			}
 		}
 

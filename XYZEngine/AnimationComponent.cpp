@@ -73,6 +73,27 @@ namespace XYZEngine
 		return isFinished;
 	}
 
+	float AnimationComponent::GetProgress() const
+	{
+		auto currentAnimationClip = animations.find(currentAnimationName);
+		if (currentAnimationClip == animations.end())
+		{
+			return 0.0f;
+		}
+
+		if (isFinished)
+		{
+			return 1.f;
+		}
+
+		const auto& clip = currentAnimationClip->second;
+
+		float elapsedTime = currentFrame * clip.frameDuration + frameTimer;
+		float totalDuration = clip.frameCount * clip.frameDuration;
+
+		return elapsedTime / totalDuration;
+	}
+
 	void AnimationComponent::AddAnimation(const std::string& name, const AnimationClip& clip)
 	{
 		if (name.empty() || clip.textureMapName.empty() || clip.frameCount <= 0 || clip.frameDuration <= 0.f) // Проверка корректности параметров

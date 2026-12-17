@@ -14,6 +14,14 @@ namespace XYZRoguelike
 		Right
 	};
 
+	enum class CharacterState // Состояния персонажа
+	{
+		Idle,
+		Walk,
+		Attack,
+		Death
+	};
+
 	// Компонент управления анимациями персонажа
 	// Определяет направление по velocity RigidbodyComponent
 	// И выбирает соответствующую анимацию
@@ -24,10 +32,19 @@ namespace XYZRoguelike
 		void Update(float deltaTime) override;
 		void Render() override;
 
+		void PlayAttack();
+
+		void SetWeaponTransform(XYZEngine::TransformComponent* newWeaponTransform);
+
 	  private:
-		XYZEngine::AnimationComponent* animation = nullptr;      // Компонент воспроизведения анимации
-		XYZEngine::RigidbodyComponent* rigidbody = nullptr;      // Источник данных о velocity
-		XYZEngine::SpriteRendererComponent* renderer = nullptr;  // Зеркальное отражение спрайта
-		CharacterDirection direction = CharacterDirection::Down; // Последнее направление персонажа
+		XYZEngine::AnimationComponent* animation = nullptr;       // Компонент воспроизведения анимации
+		XYZEngine::RigidbodyComponent* rigidbody = nullptr;       // Источник данных о velocity
+		XYZEngine::SpriteRendererComponent* renderer = nullptr;   // Зеркальное отражение спрайта
+		CharacterDirection direction = CharacterDirection::Down;  // Последнее направление персонажа
+		CharacterState state = CharacterState::Idle;			  // Текущее состояние персонажа
+
+		XYZEngine::TransformComponent* weaponTransform = nullptr; // Компонент трансформации оружия в руках
+		void UpdateWeaponPosition();							  // Обновляет положение оружие относительно персонажа
+		void UpdateWeaponAttack();								  // Обновление положения оружия во время атаки
 	};
 }
