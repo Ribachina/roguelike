@@ -18,6 +18,11 @@ namespace XYZRoguelike
 			return;
 		}
 
+		if (state == CharacterState::Death) // Запрещаем переключение на другие состояния после смерти
+		{
+			return;
+		}
+
 		if (state == CharacterState::Attack && !animation->IsFinished()) // Не прерываем анимацию атаки пока она не завершилась
 		{
 			UpdateWeaponAttack();
@@ -31,29 +36,7 @@ namespace XYZRoguelike
 
 		if (isMoving) // Обновляем направление только при движении
 		{
-			if (std::abs(velocity.x) > std::abs(velocity.y)) // Выьираем направление по преобладающей скорости. При диагональном движении и
-			                                                 // равных значениях приоритет - вертикаль
-			{
-				if (velocity.x > 0.f)
-				{
-					direction = CharacterDirection::Right;
-				}
-				else
-				{
-					direction = CharacterDirection::Left;
-				}
-			}
-			else
-			{
-				if (velocity.y > 0.f)
-				{
-					direction = CharacterDirection::Up;
-				}
-				else
-				{
-					direction = CharacterDirection::Down;
-				}
-			}
+			SetDirectionFromVector(velocity);
 		}
 
 		if (isMoving)
@@ -65,7 +48,6 @@ namespace XYZRoguelike
 			state = CharacterState::Idle;
 		}
 
-		renderer->FlipX(direction == CharacterDirection::Left); // Исходный спрайт смотрит вправо, зеркалим его
 		switch (direction)
 		{
 		case CharacterDirection::Down:
@@ -119,6 +101,72 @@ namespace XYZRoguelike
 	{
 	}
 
+	void CharacterAnimationComponent::PlayDeath() // Смерть имеет приоритет над всеми анимациями
+	{
+		if (state == CharacterState::Death)
+		{
+			return;
+		}
+		state = CharacterState::Death;
+		
+		if (animation != nullptr) // Прерываем текущую анимацию и запускаем анимацию смерти
+		{
+			animation->Stop();
+			animation->Play("Death");
+		}
+	}
+
+	void CharacterAnimationComponent::SetDirectionFromVector(const XYZEngine::Vector2Df& vector)
+	{
+		if (std::abs(vector.x) == 0 && std::abs(vector.y) == 0) // При нулевом векторе сохраняем последнее направление
+		{
+			return;
+		}
+		
+		if (std::abs(vector.x) > std::abs(vector.y)) // Выьираем направление по преобладающей скорости. При диагональном движении и
+		                                             // равных значениях приоритет - вертикаль
+		{
+			if (vector.x > 0.f)
+			{
+				direction = CharacterDirection::Right;
+			}
+			else
+			{
+				direction = CharacterDirection::Left;
+			}
+		}
+		else
+		{
+			if (vector.y > 0.f)
+			{
+				direction = CharacterDirection::Up;
+			}
+			else
+			{
+				direction = CharacterDirection::Down;
+			}
+		}
+
+		if (renderer != nullptr)
+		{
+			renderer->FlipX(direction == CharacterDirection::Left); // Исходный спрайт смотрит вправо, зеркалим его
+		}
+	}
+
+	bool CharacterAnimationComponent::IsDeathAnimationFinished() const
+	{
+		if (state != CharacterState::Death) // Анимация смерти ещё не запущена
+		{
+			return false;
+		}
+		if (animation == nullptr)
+		{
+			return true;
+		}
+
+		return animation->IsFinished() || !animation->IsPlaying();
+	}
+	
 	void CharacterAnimationComponent::PlayAttack()
 	{
 		if (animation == nullptr)
@@ -163,6 +211,7 @@ namespace XYZRoguelike
 	{
 		rotationOffset = newOffset;
 	}
+
 
 	void CharacterAnimationComponent::UpdateWeaponPosition()
 	{

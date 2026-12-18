@@ -92,4 +92,13 @@ namespace XYZRoguelike
 	{
 		return hasWeapon;
 	}
+	void WeaponComponent::SetWeaponVisible(bool visible)
+	{
+		if (weaponRenderer == nullptr)
+		{
+			return;
+		}
+
+		weaponRenderer->SetEnabled(visible && hasWeapon); // Отображаем оружие только при наличии и разрешённой видимости
+	}
 }

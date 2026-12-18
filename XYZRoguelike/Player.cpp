@@ -40,6 +40,8 @@ namespace XYZRoguelike
 		playerAnimation->AddAnimation("AttackUp", {"knight_walk_up", 4, 0.1f, false});
 		playerAnimation->AddAnimation("AttackSide", {"knight_walk_side", 4, 0.1f, false});
 
+		playerAnimation->AddAnimation("Death", {"knight_death", 4, 0.2f, false});
+
 		playerAnimation->Play("IdleDown"); // Начальная анимация - рыцарь смотрит вниз
 
 		auto playerCamera = gameObject->AddComponent<XYZEngine::CameraComponent>();

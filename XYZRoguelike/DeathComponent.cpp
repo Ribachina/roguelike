@@ -9,6 +9,9 @@
 #include "AttackComponent.h"
 #include "RigidbodyComponent.h"
 #include "ColliderComponent.h"
+#include "CharacterAnimationComponent.h"
+#include "WeaponComponent.h"
+#include "PlayerSearchComponent.h"
 
 namespace XYZRoguelike
 {
@@ -24,19 +27,38 @@ namespace XYZRoguelike
 
 	void DeathComponent::Update(float deltaTime)
 	{
-		if (stats == nullptr || isDeathStarted)
+		if (stats == nullptr)
 		{
 			return;
 		}
-		if (stats->IsDead())
+
+		if (!isDeathStarted)
 		{
-			Die();
+			if (stats->IsDead())
+			{
+				Die();
+			}
+			return;
+		}
+
+		// Если удаление отключено, оставляем тело персонажа на уровне
+		if (!destroyOnDeath)
+		{
+			return;
+		}
+
+		// Удаляем объект только после завершения анимации
+		auto animation = gameObject->GetComponent<CharacterAnimationComponent>();
+		if (animation == nullptr || animation->IsDeathAnimationFinished())
+		{
+			SetEnabled(false);
+			XYZEngine::GameWorld::Instance()->DestroyGameObject(gameObject);
 		}
 	}
 	void DeathComponent::Render()
 	{
 	}
-	void DeathComponent::Die()
+	void DeathComponent::Die() // Отвечает за начало процесса смерти
 	{
 		isDeathStarted = true;
 
@@ -44,9 +66,10 @@ namespace XYZRoguelike
 
 		DisableCharacterComponents();
 
-		if (destroyOnDeath)
+		auto animationDeath = gameObject->GetComponent<CharacterAnimationComponent>();
+		if (animationDeath != nullptr)
 		{
-			XYZEngine::GameWorld::Instance()->DestroyGameObject(gameObject);
+			animationDeath->PlayDeath();
 		}
 	}
 	void DeathComponent::DisableCharacterComponents()
@@ -61,6 +84,12 @@ namespace XYZRoguelike
 		if (chase != nullptr)
 		{
 			chase->SetEnabled(false);
+		}
+
+		auto playerSearch = gameObject->GetComponent<PlayerSearchComponent>();
+		if (playerSearch != nullptr)
+		{
+			playerSearch->SetEnabled(false);
 		}
 
 		auto enemyAttack = gameObject->GetComponent<EnemyAttackComponent>();
@@ -87,6 +116,12 @@ namespace XYZRoguelike
 		if (collider != nullptr)
 		{
 			collider->SetEnabled(false);
+		}
+
+		auto weapon = gameObject->GetComponent<WeaponComponent>(); // Скрываем оружие у персонажа после смерти
+		if (weapon != nullptr)
+		{
+			weapon->SetWeaponVisible(false);
 		}
 	}
 }

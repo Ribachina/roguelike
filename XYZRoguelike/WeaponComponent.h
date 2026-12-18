@@ -21,6 +21,8 @@ namespace XYZRoguelike
 
 		bool HasWeapon() const;
 
+		void SetWeaponVisible(bool visible); // Управляет видимостью экипированного оружия
+
 	  private:
 		WeaponData currentWeapon;                                     // Характеристики оружия
 		AttackComponent* attack = nullptr;                            // Управление боевыми параметрами

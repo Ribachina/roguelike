@@ -29,7 +29,7 @@ namespace XYZRoguelike
 		chase->SetMoveSpeed(moveSpeed);
 	}
 
-	void Enemy::SetupStats(int healthPoints, int armor)
+	void Enemy::SetupStats(int healthPoints, int armor, bool destroyOnDeath)
 	{
 		stats = gameObject->AddComponent<CharacterStatsComponent>();
 
@@ -37,7 +37,7 @@ namespace XYZRoguelike
 		stats->SetArmor(armor);
 
 		enemyDeath = gameObject->AddComponent<DeathComponent>();
-		enemyDeath->SetDestroyOnDeath(true);
+		enemyDeath->SetDestroyOnDeath(destroyOnDeath);
 	}
 
 	void Enemy::SetupAttack(int damage, float attackRange, float attackCooldown)

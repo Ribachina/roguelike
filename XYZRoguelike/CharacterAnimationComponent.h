@@ -40,6 +40,12 @@ namespace XYZRoguelike
 
 		void SetRotationOffset(float newOffset);
 
+		void PlayDeath(); // ѕереводит персонажа в ссо€тоние смерти и запускает одноразовую анимацию
+
+		void SetDirectionFromVector(const XYZEngine::Vector2Df& vector); // ”станавливаем направление персонажа по вектору
+
+		bool IsDeathAnimationFinished() const; // ѕровер€ем, завершилась ли анимаци€ смерти
+
 	  private:
 		XYZEngine::AnimationComponent* animation = nullptr;      //  омпонент воспроизведени€ анимации
 		XYZEngine::RigidbodyComponent* rigidbody = nullptr;      // »сточник данных о velocity

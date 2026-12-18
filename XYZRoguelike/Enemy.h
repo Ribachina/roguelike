@@ -27,7 +27,7 @@ namespace XYZRoguelike
 		Enemy();
 
 		void SetupAI(float detectionRadius, float moveSpeed);
-		void SetupStats(int healthPoints, int armor);
+		void SetupStats(int healthPoints, int armor, bool destroyOnDeath); // Здоровье, броня и исчезает ли после смерти
 		void SetupAttack(int damage, float attackRange, float attackCooldown);
 
 		XYZEngine::GameObject* gameObject = nullptr;
