@@ -6,6 +6,7 @@
 #include "TransformComponent.h"
 #include "WeaponPickupComponent.h"
 #include "WeaponPresets.h"
+#include "GameOverComponent.h"
 
 using namespace XYZEngine;
 
@@ -48,6 +49,10 @@ namespace XYZRoguelike
 		{
 			LOG_WARNING("Game music resource not founded");
 		}
+
+		auto gameOverObject = GameWorld::Instance()->CreateGameObject("GameOver"); // Создаём интерфейс окончания игры
+		auto gameOver = gameOverObject->AddComponent<GameOverComponent>();
+		gameOver->SetPlayer(player->GetGameObject()); // Передаём игрока для отслеживания его состояния
 	}
 	void DeveloperLevel::Restart()
 	{

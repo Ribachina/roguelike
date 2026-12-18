@@ -45,6 +45,8 @@ namespace XYZRoguelike
 		resources->LoadTextureMap("rat_attack_up", "Resources/Textures/rat/rat_attack_up.png", {32u, 32u}, 4, false);
 		resources->LoadTextureMap("rat_attack_side", "Resources/Textures/rat/rat_attack_side.png", {32u, 32u}, 4, false);
 
+		resources->LoadTexture("game_over", "Resources/Textures/ui/game_over.png"); // Фоновое изображение экрана GameOver
+
 		LOG_INFO("Game resources loaded");
 	}
 }

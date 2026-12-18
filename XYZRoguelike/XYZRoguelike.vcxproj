@@ -185,6 +185,7 @@
     <ClCompile Include="EnemyChaseComponent.cpp" />
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="GameOverComponent.cpp" />
     <ClCompile Include="GameResources.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="GameStateData.cpp" />
@@ -230,6 +231,7 @@
     <ClInclude Include="EnemyChaseComponent.h" />
     <ClInclude Include="Floor.h" />
     <ClInclude Include="GameObject.h" />
+    <ClInclude Include="GameOverComponent.h" />
     <ClInclude Include="GameResources.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="GameStateData.h" />
