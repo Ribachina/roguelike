@@ -7,7 +7,7 @@ namespace XYZEngine
 {
 	SpriteColliderComponent::SpriteColliderComponent(GameObject* gameObject) : ColliderComponent(gameObject)
 	{
-		auto spriteRenderer = gameObject->GetComponent<SpriteRendererComponent>();
+		spriteRenderer = gameObject->GetComponent<SpriteRendererComponent>();
 
 		assert(spriteRenderer != nullptr && "SpriteRendererComponent is required for SpriteColiderComponent"); // Обязан иметь SpriteRenderer
 
@@ -19,21 +19,17 @@ namespace XYZEngine
 			return;
 		}
 
-		sprite = gameObject->GetComponent<SpriteRendererComponent>()->GetSprite();
-		PhysicsSystem::Instance()->Subscribe(this);
+		sprite = spriteRenderer->GetSprite();
+		PhysicsSystem::Instance()->Subscribe(this); // Регистрируем коллайдер в физической системе, чтобы он учавствоввал в проверках столкновений
 	}
 	SpriteColliderComponent::~SpriteColliderComponent()
 	{
-		if (&bounds != nullptr)
-		{
-			std::destroy_at(&bounds);
-		}
 		PhysicsSystem::Instance()->Unsubscribe(this);
 	}
 
 	void SpriteColliderComponent::Update(float deltaTime)
 	{
-		bounds = sprite->getGlobalBounds();
+		RefreshBounds(); // Обновляем границы коллайдера при обновлении компонента
 	}
 	void SpriteColliderComponent::Render()
 	{
@@ -44,5 +40,15 @@ namespace XYZEngine
 		rectangle.setOutlineThickness(4);
 
 		RenderSystem::Instance()->Render(rectangle);*/
+	}
+	void SpriteColliderComponent::RefreshBounds()
+	{
+		if (spriteRenderer == nullptr || sprite == nullptr)
+		{
+			return;
+		}
+
+		spriteRenderer->SyncTransform();    // Синхронизируем спрайт с текущим положением игрового объекта
+		bounds = sprite->getGlobalBounds(); // Получаем прямоугольные границы спрайта в мировых координатах
 	}
 }

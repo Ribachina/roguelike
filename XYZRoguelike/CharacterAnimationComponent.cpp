@@ -4,8 +4,7 @@
 
 namespace XYZRoguelike
 {
-	CharacterAnimationComponent::CharacterAnimationComponent(XYZEngine::GameObject* gameObject) 
-		: Component(gameObject)
+	CharacterAnimationComponent::CharacterAnimationComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		animation = gameObject->GetComponent<XYZEngine::AnimationComponent>();
 		rigidbody = gameObject->GetComponent<XYZEngine::RigidbodyComponent>();
@@ -199,7 +198,7 @@ namespace XYZRoguelike
 		{
 			return;
 		}
-		
+
 		float baseAngle = 0.f; // Угол взмаха зависит от напрвления персонажа
 
 		switch (direction)
@@ -220,30 +219,30 @@ namespace XYZRoguelike
 			break;
 		}
 
-		const float progress = animation->GetProgress();  // Получаем прогресс анимации
+		const float progress = animation->GetProgress(); // Получаем прогресс анимации
 
 		const float currentAngle = baseAngle + swingAngle / 2.f - swingAngle * progress;
-		//constexpr float pi = 3.14159265f;
-		//const float radians = currentAngle * pi / 180.f;  // Переводим углы в радианы
+		// constexpr float pi = 3.14159265f;
+		// const float radians = currentAngle * pi / 180.f;  // Переводим углы в радианы
 
-		//const float x = weaponRadius * std::cos(radians); // Преобразуем координаты в декартовы:
-		//const float y = weaponRadius * std::sin(radians); // косинус - смещение по Х, синус - по Y
+		// const float x = weaponRadius * std::cos(radians); // Преобразуем координаты в декартовы:
+		// const float y = weaponRadius * std::sin(radians); // косинус - смещение по Х, синус - по Y
 
-		weaponTransform->SetLocalPosition(GetWeaponHandPosition());		  // Перемещаем оружие по дуге относительно персонажа
-		weaponTransform->SetLocalRotation(currentAngle + rotationOffset);  // Синхронизируем поворот спрайта с углом взмаха
+		weaponTransform->SetLocalPosition(GetWeaponHandPosition());       // Перемещаем оружие по дуге относительно персонажа
+		weaponTransform->SetLocalRotation(currentAngle + rotationOffset); // Синхронизируем поворот спрайта с углом взмаха
 	}
 
 	XYZEngine::Vector2Df CharacterAnimationComponent::GetWeaponHandPosition() const
 	{
-		switch (direction)									// Изменение				Смещение
+		switch (direction) // Изменение				Смещение
 		{
-		case XYZRoguelike::CharacterDirection::Down:		// Увеличение Х				Вправо
+		case XYZRoguelike::CharacterDirection::Down: // Увеличение Х				Вправо
 			return {-8.f, -5.f};
-		case XYZRoguelike::CharacterDirection::Up:			// Уменьшение Х				Влево
+		case XYZRoguelike::CharacterDirection::Up: // Уменьшение Х				Влево
 			return {5.f, -5.f};
-		case XYZRoguelike::CharacterDirection::Left:		// Увеличение Y				Вверх
+		case XYZRoguelike::CharacterDirection::Left: // Увеличение Y				Вверх
 			return {-1.f, -5.f};
-		case XYZRoguelike::CharacterDirection::Right:		// Уменьшение Y				Вниз
+		case XYZRoguelike::CharacterDirection::Right: // Уменьшение Y				Вниз
 			return {1.f, -5.f};
 		default:
 			return {0.f, 0.f};

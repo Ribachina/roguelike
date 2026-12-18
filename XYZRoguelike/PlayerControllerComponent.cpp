@@ -104,7 +104,7 @@ namespace XYZRoguelike
 
 		WeaponPickupComponent* nearest = nullptr; // Компонент близь лежащего оружия
 		float nearestDistance = std::numeric_limits<float>::max();
-		
+
 		const auto& objects = XYZEngine::GameWorld::Instance()->GetGameObjects();
 		for (auto object : objects)
 		{

@@ -22,7 +22,7 @@ namespace XYZEngine
 
 		void Print() const;
 
-		const std::vector<GameObject*>& GetGameObjects() const;    // Возвращает списое объектов игрового мира
+		const std::vector<GameObject*>& GetGameObjects() const; // Возвращает списое объектов игрового мира
 
 		GameObject* FindGameObject(const std::string& name) const; // Метод ищет объекты в игре по имени
 	  private:

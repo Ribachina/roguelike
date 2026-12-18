@@ -15,6 +15,12 @@ namespace XYZEngine
 		{
 			gameObjects[i]->Update(deltaTime);
 		}
+
+		// Обрабатываем столкновения после обновления игровых объектов
+		// Чтобы использовать актуальные позиции и границы коллайдеров.
+		// Это уменьшает проникновение объектов друг в друга
+		// И устраняет дрожание при столконовении
+		PhysicsSystem::Instance()->Update();
 	}
 	void GameWorld::FixedUpdate(float deltaTime)
 	{

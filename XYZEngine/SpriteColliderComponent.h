@@ -16,7 +16,11 @@ namespace XYZEngine
 		void Update(float deltaTime) override;
 		void Render() override;
 
+		void RefreshBounds() override;
+
 	  private:
-		const sf::Sprite* sprite;
+		const sf::Sprite* sprite = nullptr;
+
+		SpriteRendererComponent* spriteRenderer = nullptr;
 	};
 }

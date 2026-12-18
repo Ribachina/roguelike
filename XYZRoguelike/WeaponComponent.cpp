@@ -5,8 +5,7 @@
 
 namespace XYZRoguelike
 {
-	WeaponComponent::WeaponComponent(XYZEngine::GameObject* gameObject)
-		: Component(gameObject)
+	WeaponComponent::WeaponComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		attack = gameObject->GetComponent<AttackComponent>();
 		characterAnimation = gameObject->GetComponent<CharacterAnimationComponent>();
@@ -22,11 +21,9 @@ namespace XYZRoguelike
 	}
 	void WeaponComponent::Update(float deltaTime)
 	{
-
 	}
 	void WeaponComponent::Render()
 	{
-
 	}
 	void WeaponComponent::SetWeaponObject(XYZEngine::GameObject* newWeapon)
 	{
@@ -36,7 +33,7 @@ namespace XYZRoguelike
 		{
 			return;
 		}
-		
+
 		weaponRenderer = weaponObject->GetComponent<XYZEngine::SpriteRendererComponent>();
 
 		if (weaponRenderer != nullptr)
@@ -53,7 +50,8 @@ namespace XYZRoguelike
 		}
 
 		if (newWeaponData.name.empty() || newWeaponData.textureName.empty() || newWeaponData.damage < 0 || newWeaponData.attackRange <= 0 ||
-			newWeaponData.attackCooldown < 0.4f || newWeaponData.pixelWidth <= 0 || newWeaponData.pixelHeight <= 0 || newWeaponData.swingAngle <= 0.f || newWeaponData.swingAngle > 360.f)
+		    newWeaponData.attackCooldown < 0.4f || newWeaponData.pixelWidth <= 0 || newWeaponData.pixelHeight <= 0 || newWeaponData.swingAngle <= 0.f ||
+		    newWeaponData.swingAngle > 360.f)
 		{
 			LOG_WARNING("Invalid weapon parameters");
 			return false;
@@ -83,7 +81,7 @@ namespace XYZRoguelike
 		hasWeapon = true;
 		weaponRenderer->SetEnabled(true);
 		attack->SetEnabled(true);
-		
+
 		return true;
 	}
 	const WeaponData& WeaponComponent::GetCurrentWeapon() const

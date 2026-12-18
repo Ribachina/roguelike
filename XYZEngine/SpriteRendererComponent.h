@@ -25,6 +25,8 @@ namespace XYZEngine
 
 		void SetOrigin(float x, float y); // Устанавливает относительную точку вращения спрайта
 
+		void SyncTransform(); // Синхронизирует трансформацию спрайта с TransformComponent
+
 	  private:
 		Vector2Df scale;
 		sf::Sprite* sprite;

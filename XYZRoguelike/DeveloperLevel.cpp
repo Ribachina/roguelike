@@ -81,7 +81,7 @@ namespace XYZRoguelike
 			GameWorld::Instance()->DestroyGameObject(pickup);
 			return;
 		}
-		
+
 		auto transform = pickup->GetComponent<XYZEngine::TransformComponent>();
 		transform->SetWorldPosition(x, y);
 	}

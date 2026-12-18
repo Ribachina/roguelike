@@ -89,9 +89,9 @@ namespace XYZEngine
 		const auto& clip = currentAnimationClip->second;
 
 		float elapsedTime = currentFrame * clip.frameDuration + frameTimer; // Время пройденных кадров с учётом текущего кадра
-		float totalDuration = clip.frameCount * clip.frameDuration;			// Полная продолжительность одного цикла анимации
+		float totalDuration = clip.frameCount * clip.frameDuration;         // Полная продолжительность одного цикла анимации
 
-		return elapsedTime / totalDuration;									// Возвращаем прошедшее время в диапазон от 0 до 1
+		return elapsedTime / totalDuration; // Возвращаем прошедшее время в диапазон от 0 до 1
 	}
 
 	void AnimationComponent::AddAnimation(const std::string& name, const AnimationClip& clip)

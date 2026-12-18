@@ -15,11 +15,11 @@ namespace XYZRoguelike
 		void Render() override;
 
 		bool SetWeaponData(const WeaponData& newWeaponData); // Установка характеристик и вида оружия
-		bool TryPickup(XYZEngine::GameObject* character);	 // Пытаемся передать оружие игроку
+		bool TryPickup(XYZEngine::GameObject* character);    // Пытаемся передать оружие игроку
 
-		const WeaponData& GetWeaponData() const;			 // Возвращаем характеристики оружия
+		const WeaponData& GetWeaponData() const; // Возвращаем характеристики оружия
 
-		private:
+	  private:
 		WeaponData weaponData;
 		XYZEngine::SpriteRendererComponent* renderer = nullptr;
 		XYZEngine::TransformComponent* transform = nullptr;
@@ -27,4 +27,3 @@ namespace XYZRoguelike
 		bool isAvailable = false;
 	};
 }
-

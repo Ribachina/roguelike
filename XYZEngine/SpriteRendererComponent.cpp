@@ -12,6 +12,7 @@ namespace XYZEngine
 		sprite->setScale({1, -1});
 		transform = gameObject->GetComponent<TransformComponent>();
 	}
+
 	SpriteRendererComponent::~SpriteRendererComponent()
 	{
 		if (sprite != nullptr)
@@ -23,15 +24,12 @@ namespace XYZEngine
 	void SpriteRendererComponent::Update(float deltaTime)
 	{
 	}
+
 	void SpriteRendererComponent::Render()
 	{
 		if (sprite != nullptr)
 		{
-			sprite->setPosition(Convert<sf::Vector2f, Vector2Df>(transform->GetWorldPosition()));
-			sprite->setRotation(transform->GetWorldRotation());
-
-			auto transformScale = Convert<sf::Vector2f, Vector2Df>(transform->GetWorldScale());
-			sprite->setScale({scale.x * transformScale.x, scale.y * transformScale.y});
+			SyncTransform(); // Обновляем параметры спрайта перед отрисовкой
 			RenderSystem::Instance()->Render(*sprite);
 		}
 	}
@@ -40,12 +38,14 @@ namespace XYZEngine
 	{
 		return sprite;
 	}
+
 	void SpriteRendererComponent::SetTexture(const sf::Texture& newTexture)
 	{
 		sprite->setTexture(newTexture);
 		auto textureSize = sprite->getTexture()->getSize();
 		sprite->setOrigin({0.5f * textureSize.x, 0.5f * textureSize.y});
 	}
+
 	void SpriteRendererComponent::SetPixelSize(int newWidth, int newHeight)
 	{
 		auto originalSize = sprite->getTexture()->getSize();
@@ -60,6 +60,7 @@ namespace XYZEngine
 			isFlipX = flip;
 		}
 	}
+
 	void SpriteRendererComponent::FlipY(bool flip)
 	{
 		if (flip != isFlipY)
@@ -68,14 +69,32 @@ namespace XYZEngine
 			isFlipY = flip;
 		}
 	}
+
 	void SpriteRendererComponent::SetOrigin(float x, float y)
 	{
 		if (sprite == nullptr || sprite->getTexture() == nullptr)
 		{
 			return;
 		}
-		
+
 		auto textureSize = sprite->getTexture()->getSize();
 		sprite->setOrigin(x * textureSize.x, y * textureSize.y);
+	}
+
+	// Синхронизируем параметры спрайта SFML с мировыми параматрами игрового объекта
+	// Метод используется при отрисовке и обновлении коллайдера.
+	void SpriteRendererComponent::SyncTransform()
+	{
+		if (sprite == nullptr || transform == nullptr)
+		{
+			return;
+		}
+
+		sprite->setPosition(Convert<sf::Vector2f, Vector2Df>(transform->GetWorldPosition())); // Передаём мировую позицю игрового объекта спрайту
+		sprite->setRotation(transform->GetWorldRotation());                                   // Синхронизируем угол поворота
+
+		auto transformScale = Convert<sf::Vector2f, Vector2Df>(transform->GetWorldScale()); // Получаем мировой масштаб игрового объекта
+		sprite->setScale(
+		    {scale.x * transformScale.x, scale.y * transformScale.y}); // Объединяем масштаб спрайта с мировым масштабом объекта, сохраняя размер текстуры
 	}
 }

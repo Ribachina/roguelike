@@ -21,7 +21,6 @@ namespace XYZRoguelike
 		playerRenderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("knight"));
 		playerRenderer->SetPixelSize(32, 32);
 
-		
 		auto weapon = XYZEngine::GameWorld::Instance()->CreateGameObject("Weapon"); // Создаём отдельный объект Weapon
 
 		auto weaponRenderer = weapon->AddComponent<XYZEngine::SpriteRendererComponent>();
@@ -40,7 +39,7 @@ namespace XYZRoguelike
 		playerAnimation->AddAnimation("AttackDown", {"knight_walk_down", 4, 0.1f, false});
 		playerAnimation->AddAnimation("AttackUp", {"knight_walk_up", 4, 0.1f, false});
 		playerAnimation->AddAnimation("AttackSide", {"knight_walk_side", 4, 0.1f, false});
-		
+
 		playerAnimation->Play("IdleDown"); // Начальная анимация - рыцарь смотрит вниз
 
 		auto playerCamera = gameObject->AddComponent<XYZEngine::CameraComponent>();
@@ -71,7 +70,7 @@ namespace XYZRoguelike
 
 		auto playerAnimationComponent = gameObject->AddComponent<CharacterAnimationComponent>(); // Компонент управления анимациями, только после
 		                                                                                         // PlayerControllerComponent!!!
-		playerAnimationComponent->SetWeaponTransform(transformWeapon); 
+		playerAnimationComponent->SetWeaponTransform(transformWeapon);
 
 		auto playerWeapon = gameObject->AddComponent<WeaponComponent>();
 		playerWeapon->SetWeaponObject(weapon);

@@ -22,13 +22,12 @@ namespace XYZRoguelike
 		bool HasWeapon() const;
 
 	  private:
-		WeaponData currentWeapon;										// Характеристики оружия
-		AttackComponent* attack = nullptr;								// Управление боевыми параметрами
-		CharacterAnimationComponent* characterAnimation = nullptr;		// Управление параметрами взмаха
-		XYZEngine::GameObject* weaponObject = nullptr;					// Дочерний объект оружия
-		XYZEngine::SpriteRendererComponent* weaponRenderer = nullptr;	// Отображение оружия
+		WeaponData currentWeapon;                                     // Характеристики оружия
+		AttackComponent* attack = nullptr;                            // Управление боевыми параметрами
+		CharacterAnimationComponent* characterAnimation = nullptr;    // Управление параметрами взмаха
+		XYZEngine::GameObject* weaponObject = nullptr;                // Дочерний объект оружия
+		XYZEngine::SpriteRendererComponent* weaponRenderer = nullptr; // Отображение оружия
 
-		bool hasWeapon = false;											// Наличие оружия
+		bool hasWeapon = false; // Наличие оружия
 	};
 }
-

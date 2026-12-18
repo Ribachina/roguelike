@@ -17,31 +17,48 @@ namespace XYZEngine
 
 	void PhysicsSystem::Update()
 	{
+		// Перед обработкой столкновений обновляем границы всех активных коллайдеров,
+		// Чтобы они соответсвовали текущим позициям объектов. Использование
+		// Устаревших границ может приводить к дрожангию и некорректному разрешению столкновений
+		for (auto collider : colliders)
+		{
+			if (collider != nullptr && collider->IsEnabled())
+			{
+				collider->RefreshBounds();
+			}
+		}
+
+		// Перебирвем все коллайдеры, которые могут учавствовать в столкновениях
 		for (int i = 0; i < colliders.size(); i++)
 		{
-			if (!colliders[i]->IsEnabled())
+			if (!colliders[i]->IsEnabled()) // Отключенные коллайдеры не проверяем
 			{
 				continue;
 			}
 
 			auto body = colliders[i]->GetGameObject()->GetComponent<RigidbodyComponent>();
+			// Кинематические объекты не перемезаются при разрешении столкновений.
+			// Стены не должны сдвигаться игроком.
 			if (body->GetKinematic())
 			{
 				continue;
 			}
 
+			// Проверяем текущий коллайдер на пересечение с остальными
 			for (int j = 0; j < colliders.size(); j++)
 			{
-				if (j == i)
+				if (j == i) // Исключаем проверку столкновения объекта с самим собой
 				{
 					continue;
 				}
 
-				if (!colliders[j]->IsEnabled())
+				if (!colliders[j]->IsEnabled()) // Игнорим отключенные коллайдеры
 				{
 					continue;
 				}
 
+				// Проверяем пересечение прямоугольных границ двух коллайдеров.
+				// В intersection сохраняем прямоугольную область их пересечения
 				sf::FloatRect intersection;
 				if (colliders[i]->bounds.intersects(colliders[j]->bounds, intersection))
 				{
@@ -57,41 +74,58 @@ namespace XYZEngine
 							triggersEnteredPair.emplace(colliders[i], colliders[j]);
 						}
 					}
+
+					// Если оба коллайдера являются физическими орбъектами, устраняем их взаимное проникновение
 					else if (!colliders[i]->isTrigger)
 					{
+						// Размеры области пересечения по X и Y
 						float intersectionWidth = intersection.width;
 						float intersectionHeight = intersection.height;
-						Vector2Df intersectionPosition = {intersection.left - 0.5f * intersectionWidth, intersection.top - 0.5f * intersectionHeight};
 
-						Vector2Df aPosition = {colliders[i]->bounds.left, colliders[i]->bounds.top};
+						// Вычисляем центра коллайдером, прибавляя половину ширины и высоты
+						// к координатам верхних левых углов. Сравнение центров позволяет
+						// опрределить направление, в котором необходимо переместить первый объект
+						Vector2Df aCenter = {colliders[i]->bounds.left + colliders[i]->bounds.width * 0.5f,
+						                     colliders[i]->bounds.top + colliders[i]->bounds.height * 0.5f};
 						auto aTransform = colliders[i]->GetGameObject()->GetComponent<TransformComponent>();
 
+						Vector2Df bCenter = {colliders[j]->bounds.left + colliders[j]->bounds.width * 0.5f,
+						                     colliders[j]->bounds.top + colliders[j]->bounds.height * 0.5f};
+
+						// Разрешаем столкновение по оси с наименьшей глубиной пересечения
+						// Чтобы минимизировать смещение объекта
 						if (intersectionWidth > intersectionHeight)
 						{
-							if (intersectionPosition.y > aPosition.y)
+							// Пересечение по Y меньше, поэтому смещаем объект по оси Y
+							if (bCenter.y > aCenter.y)
 							{
+								// Второй коллайдер находится со стороны положительной оси Y
+								// Смещаем первый объект в противоположную сторону
 								aTransform->MoveBy({0, -intersectionHeight});
-								// std::cout << "Top collision" << std::endl;
 							}
 							else
 							{
 								aTransform->MoveBy({0, intersectionHeight});
-								// std::cout << "Down collision" << std::endl;
 							}
 						}
 						else
 						{
-							if (intersectionPosition.x > aPosition.x)
+							// Пересечение по X меньше или равно пересечению по Y. Разрешаем столкновение
+							// По оси X
+							if (bCenter.x > aCenter.x)
 							{
-								aTransform->MoveBy({-intersectionWidth, 0.f});
-								// std::cout << "Right collision" << std::endl;
+								aTransform->MoveBy({-intersectionWidth, 0.f}); // Второй коллайдер находится справа. Смещаем первый объект влево
 							}
 							else
 							{
-								aTransform->MoveBy({intersectionWidth, 0.f});
-								// std::cout << "Left collision" << std::endl;
+								aTransform->MoveBy({intersectionWidth, 0.f}); // Второй коллайдер находится слева. Смещаем первый объект вправо
 							}
 						}
+
+						// После коррекции позиции сразу обновляем границы коллайдера
+						// Последующие проверки столкновений должны использовать уже
+						// Исправленную позицию объекта в текущем кадре.
+						colliders[i]->RefreshBounds();
 
 						auto collision = new Collision(colliders[i], colliders[j], intersection);
 						colliders[i]->OnCollision(*collision);

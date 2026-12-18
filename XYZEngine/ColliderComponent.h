@@ -31,6 +31,8 @@ namespace XYZEngine
 
 		friend class PhysicsSystem;
 
+		virtual void RefreshBounds() = 0; // Обновляет границы коллайдера
+
 	  protected:
 		sf::FloatRect bounds;
 		bool isTrigger = false;

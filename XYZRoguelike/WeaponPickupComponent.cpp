@@ -10,8 +10,7 @@
 
 namespace XYZRoguelike
 {
-	WeaponPickupComponent::WeaponPickupComponent(XYZEngine::GameObject* gameObject) 
-		: Component(gameObject)
+	WeaponPickupComponent::WeaponPickupComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		renderer = gameObject->GetComponent<XYZEngine::SpriteRendererComponent>();
 		if (renderer != nullptr)
@@ -22,11 +21,9 @@ namespace XYZRoguelike
 	}
 	void WeaponPickupComponent::Update(float deltaTime)
 	{
-
 	}
 	void WeaponPickupComponent::Render()
 	{
-
 	}
 	bool WeaponPickupComponent::SetWeaponData(const WeaponData& newWeaponData)
 	{
@@ -40,7 +37,7 @@ namespace XYZRoguelike
 			LOG_WARNING("Invalid weapon pickup parameters");
 			return false;
 		}
-		
+
 		auto texture = XYZEngine::ResourceSystem::Instance()->GetTextureShared(newWeaponData.textureName);
 		if (texture == nullptr)
 		{
@@ -53,7 +50,7 @@ namespace XYZRoguelike
 		renderer->SetPixelSize(newWeaponData.pixelWidth, newWeaponData.pixelHeight);
 		isAvailable = true;
 		renderer->SetEnabled(true);
-		
+
 		return true;
 	}
 	bool WeaponPickupComponent::TryPickup(XYZEngine::GameObject* character)
@@ -68,13 +65,13 @@ namespace XYZRoguelike
 		{
 			return false;
 		}
-		
+
 		auto transformCharacter = character->GetComponent<XYZEngine::TransformComponent>();
 		if (transformCharacter == nullptr || transform == nullptr)
 		{
 			return false;
 		}
-		
+
 		auto characterPosition = transformCharacter->GetWorldPosition();
 		auto weaponPosition = transform->GetWorldPosition();
 
@@ -85,14 +82,14 @@ namespace XYZRoguelike
 		{
 			return false;
 		}
-		
+
 		const bool hadWeapon = weapon->HasWeapon(); // Проверяем наличия экипированного оружия
 		WeaponData previousWeapon;
 		if (hadWeapon)
 		{
 			previousWeapon = weapon->GetCurrentWeapon(); // Сохраняем копию характеристик прошлого оружия
 		}
-		
+
 		if (!weapon->Equip(weaponData))
 		{
 			return false;
@@ -105,14 +102,14 @@ namespace XYZRoguelike
 			{
 				LOG_INFO("Weapon dropped: " + previousWeapon.name);
 			}
-			
+
 			return success;
 		}
 
 		// Если персонаж был без оружия, то удаляем подобранный предмет
 		isAvailable = false;
 		XYZEngine::GameWorld::Instance()->DestroyGameObject(gameObject);
-		
+
 		return true;
 	}
 	const WeaponData& WeaponPickupComponent::GetWeaponData() const
