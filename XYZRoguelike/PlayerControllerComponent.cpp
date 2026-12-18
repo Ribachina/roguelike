@@ -129,8 +129,6 @@ namespace XYZRoguelike
 				nearestDistance = distance;
 				nearest = pickup;
 			}
-
-			LOG_INFO("Weapon found: " + pickup->GetWeaponData().name);
 		}
 
 		if (nearest != nullptr)

@@ -70,7 +70,7 @@ namespace XYZRoguelike
 		}
 		
 		auto transformCharacter = character->GetComponent<XYZEngine::TransformComponent>();
-		if (transformCharacter == nullptr)
+		if (transformCharacter == nullptr || transform == nullptr)
 		{
 			return false;
 		}
@@ -86,11 +86,30 @@ namespace XYZRoguelike
 			return false;
 		}
 		
+		const bool hadWeapon = weapon->HasWeapon(); // Проверяем наличия экипированного оружия
+		WeaponData previousWeapon;
+		if (hadWeapon)
+		{
+			previousWeapon = weapon->GetCurrentWeapon(); // Сохраняем копию характеристик прошлого оружия
+		}
+		
 		if (!weapon->Equip(weaponData))
 		{
 			return false;
 		}
 
+		if (hadWeapon) // Заменяем лежащее оружие - экипированным
+		{
+			const bool success = SetWeaponData(previousWeapon);
+			if (success)
+			{
+				LOG_INFO("Weapon dropped: " + previousWeapon.name);
+			}
+			
+			return success;
+		}
+
+		// Если персонаж был без оружия, то удаляем подобранный предмет
 		isAvailable = false;
 		XYZEngine::GameWorld::Instance()->DestroyGameObject(gameObject);
 		

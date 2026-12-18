@@ -26,6 +26,9 @@ namespace XYZRoguelike
 		resources->LoadTextureMap("knight_walk_side", "Resources/Textures/knight_walk_side.png", {32u, 32u}, 4, false); // knight_ для идентификации
 		resources->LoadTextureMap("knight_walk_up", "Resources/Textures/knight_walk_up.png", {32u, 32u}, 4, false);		// sf::Vector2u запрашивает unsigned int
 
+		resources->LoadTexture("dagger", "Resources/Textures/dagger.png");
+		resources->LoadTexture("sword", "Resources/Textures/sword.png");
+
 		LOG_INFO("Game resources loaded");
 	}
 }

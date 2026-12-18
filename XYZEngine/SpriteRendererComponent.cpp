@@ -68,4 +68,14 @@ namespace XYZEngine
 			isFlipY = flip;
 		}
 	}
+	void SpriteRendererComponent::SetOrigin(float x, float y)
+	{
+		if (sprite == nullptr || sprite->getTexture() == nullptr)
+		{
+			return;
+		}
+		
+		auto textureSize = sprite->getTexture()->getSize();
+		sprite->setOrigin(x * textureSize.x, y * textureSize.y);
+	}
 }

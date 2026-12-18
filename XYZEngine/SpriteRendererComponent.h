@@ -23,6 +23,8 @@ namespace XYZEngine
 		void FlipX(bool flip);
 		void FlipY(bool flip);
 
+		void SetOrigin(float x, float y); // Устанавливает относительную точку вращения спрайта
+
 	  private:
 		Vector2Df scale;
 		sf::Sprite* sprite;

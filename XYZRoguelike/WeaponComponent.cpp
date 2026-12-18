@@ -53,8 +53,7 @@ namespace XYZRoguelike
 		}
 
 		if (newWeaponData.name.empty() || newWeaponData.textureName.empty() || newWeaponData.damage < 0 || newWeaponData.attackRange <= 0 ||
-			newWeaponData.attackCooldown < 0.4f || newWeaponData.pixelWidth <= 0 || newWeaponData.pixelHeight <= 0 || newWeaponData.weaponRadius <= 0 ||
-			newWeaponData.swingAngle <= 0.f || newWeaponData.swingAngle > 360.f)
+			newWeaponData.attackCooldown < 0.4f || newWeaponData.pixelWidth <= 0 || newWeaponData.pixelHeight <= 0 || newWeaponData.swingAngle <= 0.f || newWeaponData.swingAngle > 360.f)
 		{
 			LOG_WARNING("Invalid weapon parameters");
 			return false;
@@ -70,13 +69,14 @@ namespace XYZRoguelike
 		currentWeapon = newWeaponData;
 		weaponRenderer->SetTexture(*texture);
 		weaponRenderer->SetPixelSize(newWeaponData.pixelWidth, newWeaponData.pixelHeight);
+		weaponRenderer->SetOrigin(newWeaponData.originX, newWeaponData.originY);
 
 		attack->SetDamage(newWeaponData.damage);
 		attack->SetAttackRange(newWeaponData.attackRange);
 		attack->SetAttackCooldown(newWeaponData.attackCooldown);
 
-		characterAnimation->SetWeaponRadius(newWeaponData.weaponRadius);
 		characterAnimation->SetSwingAngle(newWeaponData.swingAngle);
+		characterAnimation->SetRotationOffset(newWeaponData.rotationOffset);
 
 		LOG_INFO("Weapon equipped: " + currentWeapon.name);
 

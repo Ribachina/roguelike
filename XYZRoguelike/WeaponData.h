@@ -12,8 +12,11 @@ namespace XYZRoguelike
 		float attackCooldown = 0.5f;     // Перезарядка атаки
 		int pixelWidth = 16;			 // Ширина спрайта
 		int pixelHeight = 5;			 // Высота спрайта
-		float weaponRadius = 18.f;       // Радиус взмаха
 		float swingAngle = 120.f;        // Ширина дуги взмаха
+
+		float originX = 0.5f;			 // Горизонтальная точка вращения
+		float originY = 0.5f;			 // Вертикальная точка вращения
+		float rotationOffset = 0.f;		 // Поправка исходного угла текстуры
 	};
 }
 

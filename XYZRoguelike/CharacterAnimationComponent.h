@@ -36,8 +36,9 @@ namespace XYZRoguelike
 
 		void SetWeaponTransform(XYZEngine::TransformComponent* newWeaponTransform);
 
-		void SetWeaponRadius(float newRadius);
 		void SetSwingAngle(float newAngle);
+
+		void SetRotationOffset(float newOffset);
 
 	  private:
 		XYZEngine::AnimationComponent* animation = nullptr;       // Компонент воспроизведения анимации
@@ -48,9 +49,12 @@ namespace XYZRoguelike
 
 		XYZEngine::TransformComponent* weaponTransform = nullptr; // Компонент трансформации оружия в руках
 		void UpdateWeaponPosition();							  // Устанавливает исходное положение и угол оружия. Восстанавливает положение после атаки
-		void UpdateWeaponAttack();								  // Обновление положения оружия во время атаки по дуге
+		void UpdateWeaponAttack();								  // Обновление положения оружия во время атаки по дуге. Устанавливает положение и ориентацию оружия
 
-		float weaponRadius = 18.f;								  // Расстояние от центра персонажа до оружия
+		XYZEngine::Vector2Df GetWeaponHandPosition() const;		  // Возвращает локальные координаты кисти. Определяет положение кисти
+
 		float swingAngle = 120.f;								  // Ширина дуги взмаха в градусах
+
+		float rotationOffset = 0.f;								  // Поправка исходного угла текстуры оружия
 	};
 }
