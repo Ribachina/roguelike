@@ -3,6 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include "Menu.h"
 #include "ResourceSystem.h"
+#include <functional>
 
 namespace XYZRoguelike
 {
@@ -16,6 +17,9 @@ namespace XYZRoguelike
 
 		void SetPlayer(XYZEngine::GameObject* newPlayer);
 
+		void SetRestartCallback(std::function<void()> callback);
+		void SetMainMenuCallback(std::function<void()> callback);
+
 	  private:
 		XYZEngine::GameObject* player = nullptr;
 		bool isVisible = false;
@@ -28,6 +32,8 @@ namespace XYZRoguelike
 		bool enterWasPressed = false;
 
 		void UpdateMenuInput();
+
+		std::function<void()> restartCallback;  // Вызывается при выборе перезапуска уровня
+		std::function<void()> mainMenuCallback; // Вызывается при выборе главного меню
 	};
 }
-

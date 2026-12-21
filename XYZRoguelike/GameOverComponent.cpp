@@ -5,11 +5,11 @@
 #include "CharacterStatsComponent.h"
 #include "CharacterAnimationComponent.h"
 #include "Logger.h"
+#include <utility>
 
 namespace XYZRoguelike
 {
-	GameOverComponent::GameOverComponent(XYZEngine::GameObject* gameObject)
-		: Component(gameObject)
+	GameOverComponent::GameOverComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		auto texture = XYZEngine::ResourceSystem::Instance()->GetTextureShared("game_over");
 		if (texture != nullptr)
@@ -33,10 +33,15 @@ namespace XYZRoguelike
 		tryAgain.text.setCharacterSize(32);
 		tryAgain.selectedColor = sf::Color(230, 180, 110);
 		tryAgain.deselectedColor = sf::Color(200, 200, 200);
-		tryAgain.onPressCallback = [](MenuItem&) 
-			{ 
-				LOG_INFO("Try Again selected");
-			};
+		tryAgain.onPressCallback = [this](MenuItem&)
+		{
+			LOG_INFO("Try Again selected");
+
+			if (restartCallback)
+			{
+				restartCallback();
+			}
+		};
 
 		MenuItem mainMenu;
 		mainMenu.text.setString("Main Menu");
@@ -44,10 +49,15 @@ namespace XYZRoguelike
 		mainMenu.text.setCharacterSize(32);
 		mainMenu.selectedColor = sf::Color(230, 180, 110);
 		mainMenu.deselectedColor = sf::Color(200, 200, 200);
-		mainMenu.onPressCallback = [](MenuItem&)
-			{ 
-				LOG_INFO("Main Menu selected"); 
-			};
+		mainMenu.onPressCallback = [this](MenuItem&)
+		{
+			LOG_INFO("Main Menu selected");
+
+			if (mainMenuCallback)
+			{
+				mainMenuCallback();
+			}
+		};
 
 		MenuItem gameOverMenu;
 		gameOverMenu.hintText.setString("GAME OVER");
@@ -95,7 +105,7 @@ namespace XYZRoguelike
 
 		auto& window = XYZEngine::RenderSystem::Instance()->GetMainWindow();
 
-		const sf::View previousView = window.getView(); // Сохраняем нынешний вид камеры
+		const sf::View previousView = window.getView();          // Сохраняем нынешний вид камеры
 		sf::View uiView(sf::FloatRect(0.f, 0.f, 1280.f, 720.f)); // Устанавливаем отдельный вид для интерфейса
 
 		window.setView(uiView);
@@ -113,10 +123,20 @@ namespace XYZRoguelike
 
 		window.setView(previousView); // Восстанавливаем вид камеры
 	}
-	
+
 	void GameOverComponent::SetPlayer(XYZEngine::GameObject* newPlayer)
 	{
 		player = newPlayer;
+	}
+
+	void GameOverComponent::SetRestartCallback(std::function<void()> callback)
+	{
+		restartCallback = std::move(callback);
+	}
+
+	void GameOverComponent::SetMainMenuCallback(std::function<void()> callback)
+	{
+		mainMenuCallback = std::move(callback);
 	}
 
 	void GameOverComponent::UpdateMenuInput()
@@ -124,7 +144,7 @@ namespace XYZRoguelike
 		const bool upPressed = sf::Keyboard::isKeyPressed(sf::Keyboard::Up);
 		const bool downPressed = sf::Keyboard::isKeyPressed(sf::Keyboard::Down);
 		const bool enterPressed = sf::Keyboard::isKeyPressed(sf::Keyboard::Enter);
-		
+
 		if (upPressed && !upWasPressed)
 		{
 			menu.SwitchToPreviousMenuItem();

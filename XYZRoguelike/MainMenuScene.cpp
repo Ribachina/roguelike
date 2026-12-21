@@ -4,6 +4,7 @@
 #include "GameWorld.h"
 #include "GameObject.h"
 #include "ResourceSystem.h"
+#include "RenderSystem.h"
 
 namespace XYZRoguelike
 {
@@ -13,6 +14,10 @@ namespace XYZRoguelike
 
 	void MainMenuScene::Start()
 	{
+		// Восстанавливаем координаты интерфейса после выхода из игры
+		auto& window = XYZEngine::RenderSystem::Instance()->GetMainWindow();
+		window.setView(sf::View(sf::FloatRect(0.f, 0.f, 1280.f, 720.f)));
+
 		menuObject = XYZEngine::GameWorld::Instance()->CreateGameObject("MainMenu");
 
 		auto menuComponent = menuObject->AddComponent<MainMenuComponent>();

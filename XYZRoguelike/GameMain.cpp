@@ -25,6 +25,7 @@ int main()
 
 		auto developerLevel = std::make_shared<DeveloperLevel>();
 		auto mainMenuScene = std::make_shared<MainMenuScene>(developerLevel);
+		developerLevel->SetMainMenu(mainMenuScene.get());
 
 		mainMenuScene->Start();
 

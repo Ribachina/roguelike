@@ -51,8 +51,6 @@ namespace XYZRoguelike
 
 				attackAnimation->PlayAttack();
 			}
-			
-			
 		}
 	}
 

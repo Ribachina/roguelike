@@ -108,7 +108,7 @@ namespace XYZRoguelike
 			return;
 		}
 		state = CharacterState::Death;
-		
+
 		if (animation != nullptr) // Прерываем текущую анимацию и запускаем анимацию смерти
 		{
 			animation->Stop();
@@ -122,7 +122,7 @@ namespace XYZRoguelike
 		{
 			return;
 		}
-		
+
 		if (std::abs(vector.x) > std::abs(vector.y)) // Выьираем направление по преобладающей скорости. При диагональном движении и
 		                                             // равных значениях приоритет - вертикаль
 		{
@@ -166,7 +166,7 @@ namespace XYZRoguelike
 
 		return animation->IsFinished() || !animation->IsPlaying();
 	}
-	
+
 	void CharacterAnimationComponent::PlayAttack()
 	{
 		if (animation == nullptr)
@@ -211,7 +211,6 @@ namespace XYZRoguelike
 	{
 		rotationOffset = newOffset;
 	}
-
 
 	void CharacterAnimationComponent::UpdateWeaponPosition()
 	{

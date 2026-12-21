@@ -56,6 +56,8 @@ namespace XYZRoguelike
 		mainMenu.childrens.push_back(exitGame);
 
 		menu.Init(mainMenu);
+
+		enterWasPressed = sf::Keyboard::isKeyPressed(sf::Keyboard::Enter); // Защита от повторного подтверждения при переходе между сценами
 	}
 
 	void MainMenuComponent::SetMenuScene(MainMenuScene* scene)

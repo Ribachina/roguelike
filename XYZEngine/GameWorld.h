@@ -2,6 +2,7 @@
 
 #include "GameObject.h"
 #include "PhysicsSystem.h"
+#include <vector>
 
 namespace XYZEngine
 {
@@ -25,6 +26,9 @@ namespace XYZEngine
 		const std::vector<GameObject*>& GetGameObjects() const; // Возвращает списое объектов игрового мира
 
 		GameObject* FindGameObject(const std::string& name) const; // Метод ищет объекты в игре по имени
+
+		void EnqueueAction(std::function<void()> action);
+
 	  private:
 		GameWorld()
 		{
@@ -42,5 +46,8 @@ namespace XYZEngine
 		std::vector<GameObject*> markedToDestroyGameObjects = {};
 
 		void DestroyGameObjectImmediate(GameObject* gameObject);
+
+		std::vector<std::function<void()>> deferredActions; // Действия, которые ожидают выполнения после обновления игровых объектов
+		void ExecuteDeferredActions();                      // Выполняет накопленные отложенные действия
 	};
 }

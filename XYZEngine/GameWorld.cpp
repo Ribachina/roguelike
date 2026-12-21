@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "GameWorld.h"
+#include <utility>
 
 namespace XYZEngine
 {
@@ -37,6 +38,8 @@ namespace XYZEngine
 		{
 			gameObjects[i]->Render();
 		}
+
+		ExecuteDeferredActions(); // Выполняем отложенные действия после завершения удаления объектов
 	}
 	void GameWorld::LateUpdate()
 	{
@@ -113,6 +116,15 @@ namespace XYZEngine
 		return nullptr;
 	}
 
+	void GameWorld::EnqueueAction(std::function<void()> action)
+	{
+		if (!action)
+		{
+			return;
+		}
+		deferredActions.push_back(std::move(action));
+	}
+
 	void GameWorld::DestroyGameObjectImmediate(GameObject* gameObject)
 	{
 		auto parent = gameObject->GetComponent<TransformComponent>()->GetParent();
@@ -133,6 +145,16 @@ namespace XYZEngine
 			                                 markedToDestroyGameObjects.end());
 
 			delete gameObjectToDelete;
+		}
+	}
+	void GameWorld::ExecuteDeferredActions()
+	{
+		auto actions = std::move(deferredActions);
+		deferredActions.clear();
+
+		for (const auto& action : actions)
+		{
+			action();
 		}
 	}
 }

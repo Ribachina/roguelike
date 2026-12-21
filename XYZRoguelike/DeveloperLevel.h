@@ -16,6 +16,7 @@ namespace XYZRoguelike
 	class MazeGenerator;
 	class Floor;
 	class Wall;
+	class MainMenuScene;
 
 	class DeveloperLevel : public Scene
 	{
@@ -23,6 +24,8 @@ namespace XYZRoguelike
 		void Start() override;
 		void Restart() override;
 		void Stop() override;
+
+		void SetMainMenu(MainMenuScene* scene);
 
 	  private:
 		friend class MazeGenerator;
@@ -34,5 +37,7 @@ namespace XYZRoguelike
 		std::vector<std::shared_ptr<Floor>> floors;
 
 		void SpawnWeaponPickup(const WeaponData& data, float x, float y);
+
+		MainMenuScene* mainMenuScene = nullptr; // Невладеющий указатель на главное меню
 	};
 }

@@ -7,6 +7,7 @@
 #include "WeaponPickupComponent.h"
 #include "WeaponPresets.h"
 #include "GameOverComponent.h"
+#include "MainMenuScene.h"
 
 using namespace XYZEngine;
 
@@ -53,12 +54,29 @@ namespace XYZRoguelike
 		auto gameOverObject = GameWorld::Instance()->CreateGameObject("GameOver"); // Создаём интерфейс окончания игры
 		auto gameOver = gameOverObject->AddComponent<GameOverComponent>();
 		gameOver->SetPlayer(player->GetGameObject()); // Передаём игрока для отслеживания его состояния
+		gameOver->SetMainMenuCallback(
+		    [this]()
+		    {
+			    XYZEngine::GameWorld::Instance()->EnqueueAction(
+			        [this]()
+			        {
+				        if (mainMenuScene != nullptr)
+				        {
+					        Stop();
+					        mainMenuScene->Start();
+				        }
+			        });
+		    });
+
+		gameOver->SetRestartCallback([this]() { XYZEngine::GameWorld::Instance()->EnqueueAction([this]() { Restart(); }); });
 	}
+
 	void DeveloperLevel::Restart()
 	{
 		Stop();
 		Start();
 	}
+
 	void DeveloperLevel::Stop()
 	{
 		LOG_INFO("Developer level stopped");
@@ -75,6 +93,12 @@ namespace XYZRoguelike
 		player.reset();
 		ratEnemy.reset();
 	}
+
+	void DeveloperLevel::SetMainMenu(MainMenuScene* scene)
+	{
+		mainMenuScene = scene;
+	}
+
 	void DeveloperLevel::SpawnWeaponPickup(const WeaponData& data, float x, float y)
 	{
 		auto pickup = GameWorld::Instance()->CreateGameObject(data.name);
