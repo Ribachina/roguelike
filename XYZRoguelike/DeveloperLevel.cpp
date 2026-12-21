@@ -8,6 +8,9 @@
 #include "WeaponPresets.h"
 #include "GameOverComponent.h"
 #include "MainMenuScene.h"
+#include "EnemySpawner.h"
+#include "CreeperEnemy.h"
+#include "RatEnemy.h"
 
 using namespace XYZEngine;
 
@@ -27,16 +30,25 @@ namespace XYZRoguelike
 		mazeGenerator.Generate();
 
 		player = std::make_shared<Player>();     // Размещаем игрока внутри ПРОХОДИМЫХ клеток лабиринта
-		ratEnemy = std::make_shared<RatEnemy>(); // Размещаем крысу внутри ПРОХОДИМЫХ клеток лабиринта
-
 		auto playerTransform = player->GetGameObject()->GetComponent<XYZEngine::TransformComponent>();
 		playerTransform->SetWorldPosition(tileSize, tileSize);
 
+		EnemySpawner spawner(mazeGenerator.GetWalkablePositions());
+		spawner.ExcludePositionNear(playerTransform->GetWorldPosition(), 256.f);
+
+		enemies = spawner.SpawnEnemies(3, []()
+		{
+			return std::make_shared<RatEnemy>();
+		});
+
+		auto creepers = spawner.SpawnEnemies(2, []() 
+			{ 
+				return std::make_shared<CreeperEnemy>(); 
+			});
+		enemies.insert(enemies.end(), creepers.begin(), creepers.end());
+
 		SpawnWeaponPickup(WeaponPresets::CreateDagger(), tileSize - 20.f, tileSize);
 		SpawnWeaponPickup(WeaponPresets::CreateSword(), tileSize + 20.f, tileSize);
-
-		auto ratTransform = ratEnemy->GetGameObject()->GetComponent<XYZEngine::TransformComponent>();
-		ratTransform->SetWorldPosition((mazeWidth - 2) * tileSize, (mazeHeight - 2) * tileSize);
 
 		sf::Music* gameMusic = XYZEngine::ResourceSystem::Instance()->GetMusic("music_game");
 		if (gameMusic != nullptr)
@@ -91,7 +103,7 @@ namespace XYZRoguelike
 		walls.clear();
 		floors.clear();
 		player.reset();
-		ratEnemy.reset();
+		enemies.clear();
 	}
 
 	void DeveloperLevel::SetMainMenu(MainMenuScene* scene)

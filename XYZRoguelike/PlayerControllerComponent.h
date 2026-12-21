@@ -41,5 +41,7 @@ namespace XYZRoguelike
 		void TryPickupWeapon(); // Поиск и подбор БЛИЖАЙШЕГО оружия
 
 		bool pickupWasPressed = false;
+
+		XYZEngine::GameObject* FindNearestEnemy() const; // Возвращаем ближайшего ЖИВОГО противника
 	};
 }

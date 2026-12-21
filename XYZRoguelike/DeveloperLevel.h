@@ -31,7 +31,7 @@ namespace XYZRoguelike
 		friend class MazeGenerator;
 
 		std::shared_ptr<Player> player;
-		std::shared_ptr<RatEnemy> ratEnemy;
+		std::vector<std::shared_ptr<Enemy>> enemies; // Противники на уровне
 
 		std::vector<std::shared_ptr<Wall>> walls;
 		std::vector<std::shared_ptr<Floor>> floors;

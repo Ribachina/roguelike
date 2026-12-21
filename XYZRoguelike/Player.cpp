@@ -63,7 +63,7 @@ namespace XYZRoguelike
 		transformWeapon->SetLocalPosition(18.f, 0.f);
 
 		auto stats = gameObject->AddComponent<CharacterStatsComponent>();
-		stats->SetHealthPoints(100);
+		stats->SetHealthPoints(1000);
 		stats->SetArmor(0);
 
 		auto playerAttack = gameObject->AddComponent<AttackComponent>();

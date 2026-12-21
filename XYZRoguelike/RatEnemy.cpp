@@ -17,7 +17,7 @@ namespace XYZRoguelike
 	{
 		auto renderer = gameObject->AddComponent<XYZEngine::SpriteRendererComponent>(); // Визуал крысы
 		renderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("rat"));
-		renderer->SetPixelSize(32, 32);
+		renderer->SetPixelSize(24, 24);
 
 		auto ratAnimation = gameObject->AddComponent<XYZEngine::AnimationComponent>();
 		ratAnimation->AddAnimation("IdleDown", {"rat_idle_down", 1, 0.2f, true});
@@ -44,8 +44,8 @@ namespace XYZRoguelike
 		transform->MoveBy({200.f, 200.f});
 
 		SetupAI(200.f, 100.f);      // Радиус обнаружения и скорость
-		SetupStats(50, 5, false);   // Здоровье и броня, и остаётся на земле
-		SetupAttack(20, 40.f, 1.f); // Урон, радиуас атаки, перезарядка атаки
+		SetupStats(50, 5, false);   // Здоровье и броня, и труп остаётся на земле
+		SetupAttack(20, 30.f, 1.f); // Урон, радиуас атаки, перезарядка атаки
 		SetupEnemyAttack();
 
 		gameObject->AddComponent<CharacterAnimationComponent>(); // Компопнент выбирает анимацию и направление крысы

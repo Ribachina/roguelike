@@ -14,6 +14,8 @@
 #include <TransformComponent.h>
 #include <limits>
 #include <cmath>
+#include "CharacterStatsComponent.h"
+#include "Enemy.h"
 
 namespace XYZRoguelike
 {
@@ -61,7 +63,7 @@ namespace XYZRoguelike
 		const bool attackPressed = input->IsKeyPressed(sf::Keyboard::Space);
 		if (attackPressed && !attackWasPressed)
 		{
-			XYZEngine::GameObject* enemy = XYZEngine::GameWorld::Instance()->FindGameObject("Enemy");
+			auto enemy = FindNearestEnemy();
 
 			if (enemy != nullptr && attack != nullptr)
 			{
@@ -135,5 +137,51 @@ namespace XYZRoguelike
 		{
 			nearest->TryPickup(gameObject);
 		}
+	}
+	
+	XYZEngine::GameObject* PlayerControllerComponent::FindNearestEnemy() const
+	{
+		auto transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
+		if (transform == nullptr)
+		{
+			return nullptr;
+		}
+
+		auto playerPosition = transform->GetWorldPosition();
+		XYZEngine::GameObject* nearestEnemy = nullptr;
+		float nearestDistance = std::numeric_limits<float>::max();
+		
+		const auto& objects = XYZEngine::GameWorld::Instance()->GetGameObjects();
+		for (auto object : objects)
+		{
+			if (object == nullptr || object->GetName() != "Enemy")
+			{
+				continue;
+			}
+
+			auto stats = object->GetComponent<CharacterStatsComponent>();
+			if (stats == nullptr || stats->IsDead())
+			{
+				continue;
+			}
+
+			auto enemyTransform = object->GetComponent<XYZEngine::TransformComponent>();
+			if (enemyTransform == nullptr)
+			{
+				continue;
+			}
+			auto enemyPosition = enemyTransform->GetWorldPosition();
+
+			float dX = enemyPosition.x - playerPosition.x;
+			float dY = enemyPosition.y - playerPosition.y;
+			float distance = std::sqrt(dX * dX + dY * dY);
+			if (distance < nearestDistance)
+			{
+				nearestDistance = distance;
+				nearestEnemy = object;
+			}
+		}
+
+		return nearestEnemy;
 	}
 }

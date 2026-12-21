@@ -178,11 +178,13 @@
     <ClCompile Include="Bonus.cpp" />
     <ClCompile Include="CharacterAnimationComponent.cpp" />
     <ClCompile Include="CharacterStatsComponent.cpp" />
+    <ClCompile Include="CreeperEnemy.cpp" />
     <ClCompile Include="DeathComponent.cpp" />
     <ClCompile Include="DeveloperLevel.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyAttackComponent.cpp" />
     <ClCompile Include="EnemyChaseComponent.cpp" />
+    <ClCompile Include="EnemySpawner.cpp" />
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameOverComponent.cpp" />
@@ -224,11 +226,13 @@
     <ClInclude Include="Bonus.h" />
     <ClInclude Include="CharacterAnimationComponent.h" />
     <ClInclude Include="CharacterStatsComponent.h" />
+    <ClInclude Include="CreeperEnemy.h" />
     <ClInclude Include="DeathComponent.h" />
     <ClInclude Include="DeveloperLevel.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyAttackComponent.h" />
     <ClInclude Include="EnemyChaseComponent.h" />
+    <ClInclude Include="EnemySpawner.h" />
     <ClInclude Include="Floor.h" />
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="GameOverComponent.h" />

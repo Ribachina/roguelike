@@ -20,7 +20,9 @@ namespace XYZRoguelike
 		level - Уровень, в котором будут дорбавлены пол и стены
 		*/
 		MazeGenerator(int width, int height, float tileSize, DeveloperLevel* level);
-		void Generate(); // Генерирует новый лабиринт и создаёь его объёекты на уровне
+		void Generate(); // Генерирует новый лабиринт и создаёь его объекты на уровне
+
+		std::vector<XYZEngine::Vector2Df> GetWalkablePositions() const;
 
 	  private:
 		int width, height;

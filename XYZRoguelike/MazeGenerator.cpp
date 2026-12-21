@@ -50,6 +50,26 @@ namespace XYZRoguelike
 		BuildLevel(); // Карта готова, создаём объёкты
 	}
 
+	std::vector<XYZEngine::Vector2Df> MazeGenerator::GetWalkablePositions() const
+	{
+		std::vector<XYZEngine::Vector2Df> positions;
+		for (int y = 0; y < height; ++y)
+		{
+			for (int x = 0; x < width; ++x)
+			{
+				if (grid[y][x])
+				{
+					const float worldX = x * tileSize;
+					const float worldY = y * tileSize;
+
+					positions.push_back({worldX, worldY});
+				}
+			}
+		}
+		
+		return positions;
+	}
+
 	std::vector<std::pair<int, int>> MazeGenerator::GetAvailableDirections(int x, int y)
 	{
 		std::vector<std::pair<int, int>> directions = {{0, -2}, {0, 2}, {-2, 0}, {2, 0}};

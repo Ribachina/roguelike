@@ -10,9 +10,9 @@ namespace XYZRoguelike
 
 			dagger.name = "Dagger";        // Название оружие
 			dagger.textureName = "dagger"; // Имя текстуры в ResourceSystem
-			dagger.damage = 10;            // Урон
+			dagger.damage = 15;            // Урон
 			dagger.attackRange = 40.f;     // Дальность атаки
-			dagger.attackCooldown = 0.5f;  // Перезарядка атаки
+			dagger.attackCooldown = 0.4f;  // Перезарядка атаки
 			dagger.pixelWidth = 12;        // Ширина спрайта
 			dagger.pixelHeight = 12;       // Высота спрайта
 			dagger.swingAngle = 90.f;      // Ширина дуги взмаха
@@ -27,9 +27,9 @@ namespace XYZRoguelike
 
 			sword.name = "Sword";        // Название оружие
 			sword.textureName = "sword"; // Имя текстуры в ResourceSystem
-			sword.damage = 20;           // Урон
+			sword.damage = 25;           // Урон
 			sword.attackRange = 50.f;    // Дальность атаки
-			sword.attackCooldown = 0.7f; // Перезарядка атаки
+			sword.attackCooldown = 0.8f; // Перезарядка атаки
 			sword.pixelWidth = 20;       // Ширина спрайта
 			sword.pixelHeight = 20;      // Высота спрайта
 			sword.swingAngle = 120.f;    // Ширина дуги взмаха

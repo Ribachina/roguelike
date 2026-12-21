@@ -26,8 +26,8 @@ namespace XYZRoguelike
 			return;
 		}
 
-		auto playuerStats = player->GetComponent<CharacterStatsComponent>();
-		if (playuerStats == nullptr || playuerStats->IsDead())
+		auto playerStats = player->GetComponent<CharacterStatsComponent>();
+		if (playerStats == nullptr || playerStats->IsDead())
 		{
 			target = nullptr;
 			return;
