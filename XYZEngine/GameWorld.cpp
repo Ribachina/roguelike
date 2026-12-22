@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "GameWorld.h"
 #include <utility>
+#include <algorithm>
+#include "Logger.h"
 
 namespace XYZEngine
 {
@@ -23,6 +25,7 @@ namespace XYZEngine
 		// И устраняет дрожание при столконовении
 		PhysicsSystem::Instance()->Update();
 	}
+
 	void GameWorld::FixedUpdate(float deltaTime)
 	{
 		fixedCounter += deltaTime;
@@ -32,6 +35,7 @@ namespace XYZEngine
 			PhysicsSystem::Instance()->Update();
 		}
 	}
+
 	void GameWorld::Render()
 	{
 		for (int i = 0; i < gameObjects.size(); i++)
@@ -41,11 +45,19 @@ namespace XYZEngine
 
 		ExecuteDeferredActions(); // Выполняем отложенные действия после завершения удаления объектов
 	}
+
 	void GameWorld::LateUpdate()
 	{
-		for (int i = markedToDestroyGameObjects.size() - 1; i >= 0; i--)
+		while (!markedToDestroyGameObjects.empty())
 		{
-			DestroyGameObjectImmediate(markedToDestroyGameObjects[i]);
+			auto gameObject = markedToDestroyGameObjects.back();
+			markedToDestroyGameObjects.pop_back();
+
+			auto objectIt = std::find(gameObjects.begin(), gameObjects.end(), gameObject); // Проверяем существует ли объект в игре
+			if (objectIt != gameObjects.end())
+			{
+				DestroyGameObjectImmediate(gameObject);
+			}
 		}
 	}
 
@@ -55,31 +67,58 @@ namespace XYZEngine
 		gameObjects.push_back(newGameObject);
 		return newGameObject;
 	}
+
 	GameObject* GameWorld::CreateGameObject(std::string name)
 	{
 		GameObject* newGameObject = new GameObject(name);
 		gameObjects.push_back(newGameObject);
 		return newGameObject;
 	}
+
 	void GameWorld::DestroyGameObject(GameObject* gameObject)
 	{
+
+		if (gameObject == nullptr)
+		{
+			return;
+		}
+
+		auto objectIt = std::find(gameObjects.begin(), gameObjects.end(), gameObject); // итератор в контейнере игровых объектов
+		if (objectIt == gameObjects.end())
+		{
+			return;
+		}
+
+		auto pendingIt = std::find(markedToDestroyGameObjects.begin(), markedToDestroyGameObjects.end(), gameObject); // итератор в очереди объектов на удаление
+		if (pendingIt != markedToDestroyGameObjects.end())
+		{
+			return;
+		}
+
 		markedToDestroyGameObjects.push_back(gameObject);
 	}
+
 	void GameWorld::Clear()
 	{
-		for (int i = gameObjects.size() - 1; i >= 0; i--)
+		while (!gameObjects.empty())
 		{
-			if (gameObjects[i] == nullptr)
+			auto gameObject = gameObjects.back();
+			if (gameObject == nullptr)
 			{
+				gameObjects.pop_back();
 				continue;
 			}
 
-			if (gameObjects[i]->GetComponent<TransformComponent>()->GetParent() == nullptr)
+			const auto previousSize = gameObjects.size();
+			DestroyGameObjectImmediate(gameObject);
+			if (previousSize == gameObjects.size()) // Защита от бесконечного цикла
 			{
-				DestroyGameObjectImmediate(gameObjects[i]);
+				LOG_ERROR("Failed to destroy game object");
+				break;
 			}
 		}
 
+		markedToDestroyGameObjects.clear();
 		fixedCounter = 0.f;
 	}
 
@@ -127,15 +166,32 @@ namespace XYZEngine
 
 	void GameWorld::DestroyGameObjectImmediate(GameObject* gameObject)
 	{
-		auto parent = gameObject->GetComponent<TransformComponent>()->GetParent();
+		if (gameObject == nullptr)
+		{
+			return;
+		}
+
+		auto objectIt = std::find(gameObjects.begin(), gameObjects.end(), gameObject);
+		if (objectIt == gameObjects.end())
+		{
+			return;
+		}
+
+		auto transform = gameObject->GetComponent<TransformComponent>();
+		if (transform == nullptr)
+		{
+			return;
+		}
+
+		auto parent = transform->GetParent();
 		if (parent != nullptr)
 		{
 			parent->GetGameObject()->RemoveChild(gameObject);
 		}
 
-		for (auto transform : gameObject->GetComponentsInChildren<TransformComponent>())
+		for (auto childTransform : gameObject->GetComponentsInChildren<TransformComponent>())
 		{
-			GameObject* gameObjectToDelete = transform->GetGameObject();
+			GameObject* gameObjectToDelete = childTransform->GetGameObject();
 
 			gameObjects.erase(
 			    std::remove_if(gameObjects.begin(), gameObjects.end(), [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }),
@@ -147,6 +203,7 @@ namespace XYZEngine
 			delete gameObjectToDelete;
 		}
 	}
+
 	void GameWorld::ExecuteDeferredActions()
 	{
 		auto actions = std::move(deferredActions);

@@ -4,10 +4,9 @@
 namespace XYZRoguelike
 {
 	// Конкретный противник - криппер
-	class CreeperEnemy : public	Enemy
+	class CreeperEnemy : public Enemy
 	{
 	  public:
 		CreeperEnemy();
 	};
 }
-

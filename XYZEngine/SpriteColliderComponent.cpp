@@ -15,13 +15,14 @@ namespace XYZEngine
 		{
 			LOG_ERROR("SpriteRendererComponent is required for SpriteColliderComponent");
 
-			gameObject->RemoveComponent(this);
+			SetEnabled(false);
 			return;
 		}
 
 		sprite = spriteRenderer->GetSprite();
 		PhysicsSystem::Instance()->Subscribe(this); // Регистрируем коллайдер в физической системе, чтобы он учавствоввал в проверках столкновений
 	}
+
 	SpriteColliderComponent::~SpriteColliderComponent()
 	{
 		PhysicsSystem::Instance()->Unsubscribe(this);

@@ -8,12 +8,10 @@
 
 namespace XYZRoguelike
 {
-	EnemySpawner::EnemySpawner(std::vector<XYZEngine::Vector2Df> positions) 
-		: availablePositions(std::move(positions))
+	EnemySpawner::EnemySpawner(std::vector<XYZEngine::Vector2Df> positions) : availablePositions(std::move(positions))
 	{
-		
 	}
-	
+
 	std::vector<std::shared_ptr<Enemy>> EnemySpawner::SpawnEnemies(int count, const std::function<std::shared_ptr<Enemy>()>& factory)
 	{
 		std::vector<std::shared_ptr<Enemy>> enemies;
@@ -43,22 +41,23 @@ namespace XYZRoguelike
 			transform->SetWorldPosition(position);
 
 			enemies.push_back(std::move(enemy));
-			
+
 			availablePositions.erase(availablePositions.begin() + index);
 		}
-		
+
 		return enemies;
 	}
 	void EnemySpawner::ExcludePositionNear(const XYZEngine::Vector2Df& center, float minDistance)
 	{
-		availablePositions.erase(std::remove_if(availablePositions.begin(), availablePositions.end(), [&center, minDistance](const XYZEngine::Vector2Df& position)
-			{ 
-				const float differenceX = position.x - center.x;
-			    const float differenceY = position.y - center.y;
-			    const float distance = std::sqrt(differenceX * differenceX + differenceY * differenceY);
+		availablePositions.erase(std::remove_if(availablePositions.begin(), availablePositions.end(),
+		                                        [&center, minDistance](const XYZEngine::Vector2Df& position)
+		                                        {
+			                                        const float differenceX = position.x - center.x;
+			                                        const float differenceY = position.y - center.y;
+			                                        const float distance = std::sqrt(differenceX * differenceX + differenceY * differenceY);
 
-				return distance < minDistance;
-			}),
-		availablePositions.end());
+			                                        return distance < minDistance;
+		                                        }),
+		                         availablePositions.end());
 	}
 }

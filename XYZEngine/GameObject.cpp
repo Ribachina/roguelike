@@ -1,6 +1,9 @@
 #include "pch.h"
 #include "GameObject.h"
 #include "Component.h"
+#include "TransformComponent.h"
+#include "Logger.h"
+#include <algorithm>
 
 namespace XYZEngine
 {
@@ -9,6 +12,7 @@ namespace XYZEngine
 		name = "GameObject";
 		AddComponent<TransformComponent>();
 	}
+
 	GameObject::GameObject(std::string newName)
 	{
 		name = newName;
@@ -54,6 +58,7 @@ namespace XYZEngine
 			}
 		}
 	}
+
 	void GameObject::Render()
 	{
 		for (auto& component : components)
@@ -69,8 +74,34 @@ namespace XYZEngine
 	{
 		children.push_back(child);
 	}
+
 	void GameObject::RemoveChild(GameObject* child)
 	{
 		children.erase(std::remove_if(children.begin(), children.end(), [child](GameObject* obj) { return obj == child; }), children.end());
+	}
+
+	void GameObject::RemoveComponent(Component* component)
+	{
+		if (component == nullptr)
+		{
+			return;
+		}
+
+		auto it = std::find(components.begin(), components.end(), component);
+		if (it == components.end())
+		{
+			return;
+		}
+
+		if (dynamic_cast<TransformComponent*>(component) != nullptr)
+		{
+			LOG_WARNING("Cannot remove TransformComponent");
+			return;
+		}
+
+		components.erase(it); // Удаляем указатель из вектора
+
+		delete component; // Вызываем дестуруктор объекта
+		std::cout << "Deleted component";
 	}
 }

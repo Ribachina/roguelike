@@ -37,9 +37,9 @@ namespace XYZEngine
 			}
 
 			auto body = colliders[i]->GetGameObject()->GetComponent<RigidbodyComponent>();
-			// Кинематические объекты не перемезаются при разрешении столкновений.
+			// Кинематические объекты не перемещаются при разрешении столкновений.
 			// Стены не должны сдвигаться игроком.
-			if (body->GetKinematic())
+			if (body == nullptr || body->GetKinematic())
 			{
 				continue;
 			}
@@ -155,10 +155,24 @@ namespace XYZEngine
 		std::cout << "Subscribe " << collider << std::endl;
 		colliders.push_back(collider);
 	}
+
 	void PhysicsSystem::Unsubscribe(ColliderComponent* collider)
 	{
 		std::cout << "Unsubscribe " << collider << std::endl;
 
 		colliders.erase(std::remove_if(colliders.begin(), colliders.end(), [collider](ColliderComponent* obj) { return obj == collider; }), colliders.end());
+
+		auto it = triggersEnteredPair.begin();
+		while (it != triggersEnteredPair.end())
+		{
+			if (it->first == collider || it->second == collider)
+			{
+				it = triggersEnteredPair.erase(it);
+			}
+			else
+			{
+				++it;
+			}
+		}
 	}
 }

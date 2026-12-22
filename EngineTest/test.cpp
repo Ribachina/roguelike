@@ -1,5 +1,9 @@
 #include "pch.h"
 #include "Vector.h"
+#include "GameWorld.h"
+#include "TransformComponent.h"
+#include "Component.h"
+#include "Logger.h"
 
 TEST(VectorTests, ZeroContructor)
 {
@@ -105,4 +109,106 @@ TEST(VectorTests, GetLength)
 	XYZEngine::Vector2D<float> first(4.f, -3.f);
 
 	EXPECT_EQ(first.GetLength(), 5.f);
+}
+
+TEST(GameWorldTests, DestroyObjectTwice)
+{
+	auto world = XYZEngine::GameWorld::Instance();
+	world->Clear();
+
+	auto object = world->CreateGameObject("TestObject");
+	world->DestroyGameObject(object);
+	world->DestroyGameObject(object);
+
+	EXPECT_EQ(world->GetGameObjects().size(), 1u); // Объект ещё существует в игре
+	world->LateUpdate();
+
+	EXPECT_TRUE(world->GetGameObjects().empty()); // Объект удалён из игры
+}
+
+TEST(GameWorldTests, DestroyParentAndChild)
+{
+	auto world = XYZEngine::GameWorld::Instance();
+	world->Clear();
+
+	auto parent = world->CreateGameObject("Parent");
+	auto child = world->CreateGameObject("Child");
+
+	auto parentTransform = parent->GetComponent<XYZEngine::TransformComponent>();
+	auto childTransform = child->GetComponent<XYZEngine::TransformComponent>();
+
+	ASSERT_NE(parentTransform, nullptr);
+	ASSERT_NE(childTransform, nullptr);
+
+	childTransform->SetParent(parentTransform);
+	world->DestroyGameObject(child);
+	world->DestroyGameObject(parent);
+
+	EXPECT_EQ(world->GetGameObjects().size(), 2u);
+	world->LateUpdate();
+
+	EXPECT_TRUE(world->GetGameObjects().empty());
+}
+
+TEST(GameWorldTests, DestroyNullObject)
+{
+	auto world = XYZEngine::GameWorld::Instance();
+	world->Clear();
+
+	auto object = world->CreateGameObject("Object");
+	world->DestroyGameObject(nullptr);
+	world->LateUpdate();
+	EXPECT_EQ(world->GetGameObjects().size(), 1u);
+
+	world->Clear();
+}
+
+TEST(GameWorldTests, CannotRemoveTransform)
+{
+	XYZEngine::SetupLogger();
+
+	auto world = XYZEngine::GameWorld::Instance();
+	world->Clear();
+
+	auto object = world->CreateGameObject("Object");
+	auto objectTransform = object->GetComponent<XYZEngine::TransformComponent>();
+	ASSERT_NE(objectTransform, nullptr);
+
+	object->RemoveComponent(objectTransform);
+	auto remainingTransform = object->GetComponent<XYZEngine::TransformComponent>();
+	EXPECT_EQ(objectTransform, remainingTransform);
+
+	world->Clear();
+}
+
+TEST(GameWorldTests, ClearWorld)
+{
+	auto world = XYZEngine::GameWorld::Instance();
+	world->Clear();
+
+	auto firstChild = world->CreateGameObject("Son");
+	auto secondChild = world->CreateGameObject("SecondSon");
+	auto parent = world->CreateGameObject("Parent");
+
+	auto firstChildTransform = firstChild->GetComponent<XYZEngine::TransformComponent>();
+	auto secondChildTransform = secondChild->GetComponent<XYZEngine::TransformComponent>();
+	auto parentTransform = parent->GetComponent<XYZEngine::TransformComponent>();
+
+	ASSERT_NE(firstChildTransform, nullptr);
+	ASSERT_NE(secondChildTransform, nullptr);
+	ASSERT_NE(parentTransform, nullptr);
+
+	firstChildTransform->SetParent(parentTransform);
+	secondChildTransform->SetParent(parentTransform);
+
+	auto object = world->CreateGameObject("Object");
+
+	EXPECT_EQ(world->GetGameObjects().size(), 4u);
+
+	world->DestroyGameObject(firstChild);
+	world->Clear();
+
+	EXPECT_TRUE(world->GetGameObjects().empty());
+	world->LateUpdate();
+	EXPECT_TRUE(world->GetGameObjects().empty());
 }

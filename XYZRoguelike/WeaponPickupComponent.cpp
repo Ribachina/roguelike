@@ -10,8 +10,7 @@
 
 namespace XYZRoguelike
 {
-	WeaponPickupComponent::WeaponPickupComponent(XYZEngine::GameObject* gameObject) 
-		: Component(gameObject)
+	WeaponPickupComponent::WeaponPickupComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		renderer = gameObject->GetComponent<XYZEngine::SpriteRendererComponent>();
 		if (renderer != nullptr)
