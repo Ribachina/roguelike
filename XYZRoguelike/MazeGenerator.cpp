@@ -66,7 +66,7 @@ namespace XYZRoguelike
 				}
 			}
 		}
-		
+
 		return positions;
 	}
 

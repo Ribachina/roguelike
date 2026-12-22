@@ -40,8 +40,8 @@ namespace XYZRoguelike
 
 		auto collider = gameObject->AddComponent<XYZEngine::SpriteColliderComponent>(); // Коллайдер для столкновений
 
-		SetupAI(250.f, 65.f);		 // Радиус обнаружения и скорость
-		SetupStats(100, 8, true);   // Здоровье и броня, и труп не остаётся на земле
+		SetupAI(250.f, 65.f);        // Радиус обнаружения и скорость
+		SetupStats(100, 8, true);    // Здоровье и броня, и труп не остаётся на земле
 		SetupAttack(30, 40.f, 1.5f); // Урон, радиуас атаки, перезарядка атаки
 		SetupEnemyAttack();
 

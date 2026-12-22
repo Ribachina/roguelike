@@ -37,9 +37,9 @@ namespace XYZEngine
 			}
 
 			auto body = colliders[i]->GetGameObject()->GetComponent<RigidbodyComponent>();
-			// Кинематические объекты не перемезаются при разрешении столкновений.
+			// Кинематические объекты не перемещаются при разрешении столкновений.
 			// Стены не должны сдвигаться игроком.
-			if (body->GetKinematic())
+			if (body == nullptr || body->GetKinematic())
 			{
 				continue;
 			}
@@ -67,9 +67,9 @@ namespace XYZEngine
 						if (triggersEnteredPair.find(colliders[i]) == triggersEnteredPair.end() &&
 						    triggersEnteredPair.find(colliders[j]) == triggersEnteredPair.end())
 						{
-							auto trigger = new Trigger(colliders[i], colliders[j]);
-							colliders[i]->OnTriggerEnter(*trigger);
-							colliders[j]->OnTriggerEnter(*trigger);
+							Trigger trigger(colliders[i], colliders[j]);
+							colliders[i]->OnTriggerEnter(trigger);
+							colliders[j]->OnTriggerEnter(trigger);
 
 							triggersEnteredPair.emplace(colliders[i], colliders[j]);
 						}
@@ -127,9 +127,9 @@ namespace XYZEngine
 						// Исправленную позицию объекта в текущем кадре.
 						colliders[i]->RefreshBounds();
 
-						auto collision = new Collision(colliders[i], colliders[j], intersection);
-						colliders[i]->OnCollision(*collision);
-						colliders[j]->OnCollision(*collision);
+						Collision collision(colliders[i], colliders[j], intersection);
+						colliders[i]->OnCollision(collision);
+						colliders[j]->OnCollision(collision);
 					}
 				}
 			}
@@ -141,9 +141,9 @@ namespace XYZEngine
 			++nextTriggeredPair;
 			if (!triggeredPair->first->bounds.intersects(triggeredPair->second->bounds))
 			{
-				auto trigger = new Trigger(triggeredPair->first, triggeredPair->second);
-				triggeredPair->first->OnTriggerExit(*trigger);
-				triggeredPair->second->OnTriggerExit(*trigger);
+				Trigger trigger(triggeredPair->first, triggeredPair->second);
+				triggeredPair->first->OnTriggerExit(trigger);
+				triggeredPair->second->OnTriggerExit(trigger);
 
 				triggersEnteredPair.erase(triggeredPair);
 			}
@@ -155,10 +155,24 @@ namespace XYZEngine
 		std::cout << "Subscribe " << collider << std::endl;
 		colliders.push_back(collider);
 	}
+
 	void PhysicsSystem::Unsubscribe(ColliderComponent* collider)
 	{
 		std::cout << "Unsubscribe " << collider << std::endl;
 
 		colliders.erase(std::remove_if(colliders.begin(), colliders.end(), [collider](ColliderComponent* obj) { return obj == collider; }), colliders.end());
+
+		auto it = triggersEnteredPair.begin();
+		while (it != triggersEnteredPair.end())
+		{
+			if (it->first == collider || it->second == collider)
+			{
+				it = triggersEnteredPair.erase(it);
+			}
+			else
+			{
+				++it;
+			}
+		}
 	}
 }

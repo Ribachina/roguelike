@@ -10,7 +10,7 @@ namespace XYZRoguelike
 	class EnemySpawner
 	{
 	  public:
-		EnemySpawner(std::vector <XYZEngine::Vector2Df> positions);
+		EnemySpawner(std::vector<XYZEngine::Vector2Df> positions);
 
 		std::vector<std::shared_ptr<Enemy>> SpawnEnemies(int count, const std::function<std::shared_ptr<Enemy>()>& factory);
 		void ExcludePositionNear(const XYZEngine::Vector2Df& center, float minDistance);
@@ -19,4 +19,3 @@ namespace XYZRoguelike
 		std::vector<XYZEngine::Vector2Df> availablePositions; // ƒоступные позиции дл€ размещение противников
 	};
 }
-

@@ -1,7 +1,8 @@
 #pragma once
-
 #include "TransformComponent.h"
 #include <iostream>
+#include <algorithm>
+#include "Logger.h"
 
 namespace XYZEngine
 {
@@ -44,12 +45,7 @@ namespace XYZEngine
 			return newComponent;
 		}
 
-		void RemoveComponent(Component* component)
-		{
-			components.erase(std::remove_if(components.begin(), components.end(), [component](Component* obj) { return obj == component; }), components.end());
-			delete component;
-			std::cout << "Deleted component";
-		}
+		void RemoveComponent(Component* component);
 
 		template <typename T> T* GetComponent() const
 		{

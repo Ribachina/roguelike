@@ -29,22 +29,16 @@ namespace XYZRoguelike
 		                            this); // Генерируем окружение до создания игровых персонажей
 		mazeGenerator.Generate();
 
-		player = std::make_shared<Player>();     // Размещаем игрока внутри ПРОХОДИМЫХ клеток лабиринта
+		player = std::make_shared<Player>(); // Размещаем игрока внутри ПРОХОДИМЫХ клеток лабиринта
 		auto playerTransform = player->GetGameObject()->GetComponent<XYZEngine::TransformComponent>();
 		playerTransform->SetWorldPosition(tileSize, tileSize);
 
 		EnemySpawner spawner(mazeGenerator.GetWalkablePositions());
 		spawner.ExcludePositionNear(playerTransform->GetWorldPosition(), 256.f);
 
-		enemies = spawner.SpawnEnemies(3, []()
-		{
-			return std::make_shared<RatEnemy>();
-		});
+		enemies = spawner.SpawnEnemies(3, []() { return std::make_shared<RatEnemy>(); });
 
-		auto creepers = spawner.SpawnEnemies(2, []() 
-			{ 
-				return std::make_shared<CreeperEnemy>(); 
-			});
+		auto creepers = spawner.SpawnEnemies(2, []() { return std::make_shared<CreeperEnemy>(); });
 		enemies.insert(enemies.end(), creepers.begin(), creepers.end());
 
 		SpawnWeaponPickup(WeaponPresets::CreateDagger(), tileSize - 20.f, tileSize);

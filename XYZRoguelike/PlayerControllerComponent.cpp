@@ -138,7 +138,7 @@ namespace XYZRoguelike
 			nearest->TryPickup(gameObject);
 		}
 	}
-	
+
 	XYZEngine::GameObject* PlayerControllerComponent::FindNearestEnemy() const
 	{
 		auto transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
@@ -150,7 +150,7 @@ namespace XYZRoguelike
 		auto playerPosition = transform->GetWorldPosition();
 		XYZEngine::GameObject* nearestEnemy = nullptr;
 		float nearestDistance = std::numeric_limits<float>::max();
-		
+
 		const auto& objects = XYZEngine::GameWorld::Instance()->GetGameObjects();
 		for (auto object : objects)
 		{
