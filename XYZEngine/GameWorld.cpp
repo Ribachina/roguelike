@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "GameWorld.h"
+#include <utility>
 
 namespace XYZEngine
 {
@@ -15,6 +16,12 @@ namespace XYZEngine
 		{
 			gameObjects[i]->Update(deltaTime);
 		}
+
+		// Обрабатываем столкновения после обновления игровых объектов
+		// Чтобы использовать актуальные позиции и границы коллайдеров.
+		// Это уменьшает проникновение объектов друг в друга
+		// И устраняет дрожание при столконовении
+		PhysicsSystem::Instance()->Update();
 	}
 	void GameWorld::FixedUpdate(float deltaTime)
 	{
@@ -31,6 +38,8 @@ namespace XYZEngine
 		{
 			gameObjects[i]->Render();
 		}
+
+		ExecuteDeferredActions(); // Выполняем отложенные действия после завершения удаления объектов
 	}
 	void GameWorld::LateUpdate()
 	{
@@ -89,6 +98,11 @@ namespace XYZEngine
 		}
 	}
 
+	const std::vector<GameObject*>& GameWorld::GetGameObjects() const
+	{
+		return gameObjects;
+	}
+
 	GameObject* GameWorld::FindGameObject(const std::string& name) const
 	{
 		for (GameObject* gameObject : gameObjects)
@@ -100,6 +114,15 @@ namespace XYZEngine
 		}
 
 		return nullptr;
+	}
+
+	void GameWorld::EnqueueAction(std::function<void()> action)
+	{
+		if (!action)
+		{
+			return;
+		}
+		deferredActions.push_back(std::move(action));
 	}
 
 	void GameWorld::DestroyGameObjectImmediate(GameObject* gameObject)
@@ -114,10 +137,24 @@ namespace XYZEngine
 		{
 			GameObject* gameObjectToDelete = transform->GetGameObject();
 
-			gameObjects.erase(std::remove_if(gameObjects.begin(), gameObjects.end(), [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }), gameObjects.end());
-			markedToDestroyGameObjects.erase(std::remove_if(markedToDestroyGameObjects.begin(), markedToDestroyGameObjects.end(), [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }), markedToDestroyGameObjects.end());
+			gameObjects.erase(
+			    std::remove_if(gameObjects.begin(), gameObjects.end(), [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }),
+			    gameObjects.end());
+			markedToDestroyGameObjects.erase(std::remove_if(markedToDestroyGameObjects.begin(), markedToDestroyGameObjects.end(),
+			                                                [gameObjectToDelete](GameObject* obj) { return obj == gameObjectToDelete; }),
+			                                 markedToDestroyGameObjects.end());
 
 			delete gameObjectToDelete;
+		}
+	}
+	void GameWorld::ExecuteDeferredActions()
+	{
+		auto actions = std::move(deferredActions);
+		deferredActions.clear();
+
+		for (const auto& action : actions)
+		{
+			action();
 		}
 	}
 }

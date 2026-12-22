@@ -9,7 +9,7 @@ namespace XYZEngine
 
 	class GameObject
 	{
-	public:
+	  public:
 		GameObject();
 		GameObject(std::string newName);
 
@@ -21,8 +21,7 @@ namespace XYZEngine
 		void Update(float deltaTime);
 		void Render();
 
-		template <typename T>
-		T* AddComponent()
+		template <typename T> T* AddComponent()
 		{
 			if constexpr (!std::is_base_of<Component, T>::value)
 			{
@@ -52,8 +51,7 @@ namespace XYZEngine
 			std::cout << "Deleted component";
 		}
 
-		template <typename T>
-		T* GetComponent() const
+		template <typename T> T* GetComponent() const
 		{
 			for (const auto& component : components)
 			{
@@ -65,8 +63,7 @@ namespace XYZEngine
 			return nullptr;
 		}
 
-		template <typename T>
-		T* GetComponentInChildren() const
+		template <typename T> T* GetComponentInChildren() const
 		{
 			T* component = GetComponent<T>();
 			if (component != nullptr || children.size() == 0)
@@ -86,8 +83,7 @@ namespace XYZEngine
 			return nullptr;
 		}
 
-		template <typename T>
-		std::vector<T*> GetComponents() const
+		template <typename T> std::vector<T*> GetComponents() const
 		{
 			std::vector<T*> result;
 			for (const auto& component : components)
@@ -100,8 +96,7 @@ namespace XYZEngine
 			return result;
 		}
 
-		template <typename T>
-		std::vector<T*> GetComponentsInChildren() const
+		template <typename T> std::vector<T*> GetComponentsInChildren() const
 		{
 			std::vector<T*> result;
 			for (const auto& component : GetComponents<T>())
@@ -123,7 +118,7 @@ namespace XYZEngine
 		friend class GameWorld;
 		friend class TransformComponent;
 
-	private:
+	  private:
 		std::string name;
 
 		std::vector<GameObject*> children = {};

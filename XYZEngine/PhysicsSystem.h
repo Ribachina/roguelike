@@ -10,7 +10,7 @@ namespace XYZEngine
 {
 	class PhysicsSystem
 	{
-	public:
+	  public:
 		static PhysicsSystem* Instance();
 
 		void Update();
@@ -18,12 +18,17 @@ namespace XYZEngine
 		float GetFixedDeltaTime() const;
 		void Subscribe(ColliderComponent* collider);
 		void Unsubscribe(ColliderComponent* collider);
-	private:
-		PhysicsSystem() {}
-		~PhysicsSystem() {}
+
+	  private:
+		PhysicsSystem()
+		{
+		}
+		~PhysicsSystem()
+		{
+		}
 
 		PhysicsSystem(PhysicsSystem const&) = delete;
-		PhysicsSystem& operator= (PhysicsSystem const&) = delete;
+		PhysicsSystem& operator=(PhysicsSystem const&) = delete;
 
 		std::vector<ColliderComponent*> colliders;
 		std::map<ColliderComponent*, ColliderComponent*> triggersEnteredPair;

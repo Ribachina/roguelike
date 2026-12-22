@@ -9,14 +9,18 @@ namespace XYZEngine
 {
 	class SpriteColliderComponent : public ColliderComponent
 	{
-	public:
+	  public:
 		SpriteColliderComponent(GameObject* gameObject);
 		~SpriteColliderComponent();
 
 		void Update(float deltaTime) override;
 		void Render() override;
-	private:
-		const sf::Sprite* sprite;
+
+		void RefreshBounds() override;
+
+	  private:
+		const sf::Sprite* sprite = nullptr;
+
+		SpriteRendererComponent* spriteRenderer = nullptr;
 	};
 }
-

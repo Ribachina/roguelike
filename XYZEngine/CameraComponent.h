@@ -7,7 +7,7 @@ namespace XYZEngine
 {
 	class CameraComponent : public Component
 	{
-	public:
+	  public:
 		CameraComponent(GameObject* gameObject);
 		~CameraComponent();
 
@@ -18,7 +18,8 @@ namespace XYZEngine
 		void ZoomBy(float newZoom);
 
 		void SetBaseResolution(int width, int height);
-	private:
+
+	  private:
 		TransformComponent* transform;
 		sf::RenderWindow* window;
 		sf::View* view;

@@ -7,8 +7,7 @@
 
 namespace XYZRoguelike
 {
-	MazeGenerator::MazeGenerator(int width, int height, float tileSize, DeveloperLevel* level)
-		: width(width), height(height), tileSize(tileSize), level(level)
+	MazeGenerator::MazeGenerator(int width, int height, float tileSize, DeveloperLevel* level) : width(width), height(height), tileSize(tileSize), level(level)
 	{
 		grid.resize(height, std::vector<bool>(width, false));
 	}
@@ -22,7 +21,7 @@ namespace XYZRoguelike
 		int startY = 1 + 2 * (std::rand() % ((height - 1) / 2));
 
 		std::stack<std::pair<int, int>> stack;
-		stack.push({ startX, startY });
+		stack.push({startX, startY});
 		grid[startY][startX] = true;
 
 		while (!stack.empty())
@@ -35,7 +34,7 @@ namespace XYZRoguelike
 			if (!directions.empty())
 			{
 				// Сохраняем текущую клетку для возврата к ней, если выбранное направление приведёт в тупик
-				stack.push({ x,y });
+				stack.push({x, y});
 
 				std::pair<int, int> dir = directions[std::rand() % directions.size()];
 				int nx = x + dir.first;
@@ -44,22 +43,36 @@ namespace XYZRoguelike
 				RemoveWall(x, y, nx, ny);
 
 				grid[ny][nx] = true;
-				stack.push({ nx,ny });
+				stack.push({nx, ny});
 			}
 		}
 
 		BuildLevel(); // Карта готова, создаём объёкты
 	}
 
+	std::vector<XYZEngine::Vector2Df> MazeGenerator::GetWalkablePositions() const
+	{
+		std::vector<XYZEngine::Vector2Df> positions;
+		for (int y = 0; y < height; ++y)
+		{
+			for (int x = 0; x < width; ++x)
+			{
+				if (grid[y][x])
+				{
+					const float worldX = x * tileSize;
+					const float worldY = y * tileSize;
+
+					positions.push_back({worldX, worldY});
+				}
+			}
+		}
+		
+		return positions;
+	}
+
 	std::vector<std::pair<int, int>> MazeGenerator::GetAvailableDirections(int x, int y)
 	{
-		std::vector<std::pair<int, int>> directions =
-		{
-			{0, -2},
-			{0, 2},
-			{-2, 0},
-			{2, 0}
-		};
+		std::vector<std::pair<int, int>> directions = {{0, -2}, {0, 2}, {-2, 0}, {2, 0}};
 
 		std::vector<std::pair<int, int>> available;
 

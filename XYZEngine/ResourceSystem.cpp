@@ -27,7 +27,7 @@ namespace XYZEngine
 
 			throw std::runtime_error("Failed to load texture: " + sourcePath);
 		}
-		
+
 		newTexture->setSmooth(isSmooth);
 		textures.emplace(name, newTexture);
 
@@ -55,7 +55,7 @@ namespace XYZEngine
 		if (textureMaps.find(name) != textureMaps.end())
 		{
 			LOG_WARNING("Texture map already loaded: " + name); // Повторная загрузка
-			
+
 			return;
 		}
 
@@ -64,76 +64,92 @@ namespace XYZEngine
 		{
 			throw std::runtime_error("Failed to load texure map: " + sourcePath); // Невозможно загрузить элемент или файл
 		}
-			
+
 		std::vector<sf::Texture*> textureMapElements;
 		auto textureSize = textureMap.getSize();
 		int loadedElements = 0;
 
-			for (int y = 0; y + elementPixelSize.y <= textureSize.y; y += elementPixelSize.y)
+		for (int y = 0; y + elementPixelSize.y <= textureSize.y; y += elementPixelSize.y)
+		{
+			if (loadedElements == totalElements)
+			{
+				break;
+			}
+
+			for (int x = 0; x + elementPixelSize.x <= textureSize.x; x += elementPixelSize.x)
 			{
 				if (loadedElements == totalElements)
 				{
 					break;
 				}
 
-				for (int x = 0; x + elementPixelSize.x <= textureSize.x; x += elementPixelSize.x)
+				sf::Texture* newTextureMapElement = new sf::Texture();
+				if (!newTextureMapElement->loadFromFile(sourcePath, sf::IntRect(x, y, elementPixelSize.x, elementPixelSize.y)))
 				{
-					if (loadedElements == totalElements)
+					delete newTextureMapElement;
+
+					for (auto* element : textureMapElements)
 					{
-						break;
+						delete element;
 					}
 
-					sf::Texture* newTextureMapElement = new sf::Texture();
-					if (!newTextureMapElement->loadFromFile(sourcePath, sf::IntRect(x, y, elementPixelSize.x, elementPixelSize.y)))
-					{
-						delete newTextureMapElement;
-
-						for (auto* element : textureMapElements)
-						{
-							delete element;
-						}
-
-						throw std::runtime_error("Failed to load texture map element: " + sourcePath);
-					}
-					
-					newTextureMapElement->setSmooth(isSmooth);
-
-					textureMapElements.push_back(newTextureMapElement);
-					
-					loadedElements++;
+					throw std::runtime_error("Failed to load texture map element: " + sourcePath);
 				}
-			}
 
-			if (loadedElements != totalElements)
+				newTextureMapElement->setSmooth(isSmooth);
+
+				textureMapElements.push_back(newTextureMapElement);
+
+				loadedElements++;
+			}
+		}
+
+		if (loadedElements != totalElements)
+		{
+			for (auto* element : textureMapElements)
 			{
-				for (auto* element : textureMapElements)
-				{
-					delete element;
-				}
-
-				throw std::runtime_error("Texture map don't contain enough elements: " + name);
+				delete element;
 			}
 
-			textureMaps.emplace(name, std::move(textureMapElements));
+			throw std::runtime_error("Texture map don't contain enough elements: " + name);
+		}
 
-			LOG_INFO("Texture map loaded: " + name + " (" + std::to_string(totalElements) + " elements)"); // Всё ок
+		textureMaps.emplace(name, std::move(textureMapElements));
+
+		LOG_INFO("Texture map loaded: " + name + " (" + std::to_string(totalElements) + " elements)"); // Всё ок
 	}
 	const sf::Texture* ResourceSystem::GetTextureMapElementShared(const std::string& name, int elementIndex) const
 	{
-		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
+		auto textureMap = textureMaps.find(name); // Проверяем наличие карты текстур
+		if (textureMap == textureMaps.end())
+		{
+			return nullptr;
+		}
+
+		const auto& textures = textureMap->second; // Проверка границ массива
+		if (elementIndex < 0 || static_cast<std::size_t>(elementIndex) >= textures.size())
+		{
+			return nullptr;
+		}
+
 		return textures[elementIndex];
 	}
 	sf::Texture* ResourceSystem::GetTextureMapElementCopy(const std::string& name, int elementIndex) const
 	{
 		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
+
+		const auto& textures = textureMap->second;
 		return new sf::Texture(*textures[elementIndex]);
 	}
 	int ResourceSystem::GetTextureMapElementsCount(const std::string& name) const
 	{
 		auto textureMap = textureMaps.find(name);
-		auto textures = textureMap->second;
+		if (textureMap == textureMaps.end())
+		{
+			return 0;
+		}
+
+		const auto& textures = textureMap->second;
 		return textures.size();
 	}
 	void ResourceSystem::DeleteSharedTextureMap(const std::string& name)
@@ -164,7 +180,7 @@ namespace XYZEngine
 
 			throw std::runtime_error("Failed to load sound: " + sourcePath);
 		}
-		
+
 		soundBuffers.emplace(name, newSoundBuffer);
 
 		LOG_INFO("Sound loaded: " + name);
@@ -177,7 +193,7 @@ namespace XYZEngine
 		{
 			return nullptr;
 		}
-		
+
 		return soundBuffer->second;
 	}
 	sf::SoundBuffer* ResourceSystem::GetSoundBufferCopy(const std::string& name) const
@@ -213,7 +229,7 @@ namespace XYZEngine
 
 			throw std::runtime_error("Failed to load music: " + sourcePath);
 		}
-		
+
 		musics.emplace(name, newMusic);
 
 		LOG_INFO("Music loaded: " + name);

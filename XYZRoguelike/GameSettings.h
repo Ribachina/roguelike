@@ -1,19 +1,19 @@
 #pragma once
 #include <string>
 
-
 namespace XYZRoguelike
 {
-	class GameWorld {
-	private:
-
+	class GameWorld
+	{
+	  private:
 		GameWorld() = default;
-	public:
-		static GameWorld& Instance() {
+
+	  public:
+		static GameWorld& Instance()
+		{
 			static GameWorld gameWorld;
 			return gameWorld;
 		}
-
 
 		// Resources path
 		const std::string RESOURCES_PATH = "Resources/";

@@ -3,25 +3,31 @@
 #include "GameObject.h"
 #include "TransformComponent.h"
 #include "Vector.h"
+#include "CharacterStatsComponent.h"
 #include <iostream>
 #include <cassert>
 
 namespace XYZRoguelike
 {
-	PlayerSearchComponent::PlayerSearchComponent(XYZEngine::GameObject* gameObject)
-		: Component(gameObject)
+	PlayerSearchComponent::PlayerSearchComponent(XYZEngine::GameObject* gameObject) : Component(gameObject)
 	{
 		transform = gameObject->GetComponent<XYZEngine::TransformComponent>();
 
 		assert(transform != nullptr && "TransformComponent is required for PlayerSearchComponent"); // Объект врага обязан иметь Transform
 	}
 
-
 	void XYZRoguelike::PlayerSearchComponent::Update(float deltaTime)
 	{
 		XYZEngine::GameObject* player = XYZEngine::GameWorld::Instance()->FindGameObject("Player");
 
 		if (player == nullptr)
+		{
+			target = nullptr;
+			return;
+		}
+
+		auto playerStats = player->GetComponent<CharacterStatsComponent>();
+		if (playerStats == nullptr || playerStats->IsDead())
 		{
 			target = nullptr;
 			return;
@@ -37,7 +43,7 @@ namespace XYZRoguelike
 		XYZEngine::Vector2Df enemyPosition = transform->GetLocalPosition();
 		XYZEngine::Vector2Df playerPosition = playerTransform->GetLocalPosition();
 		XYZEngine::Vector2Df toPlayer = playerPosition - enemyPosition;
-		
+
 		float distance = toPlayer.GetLength();
 		if (distance <= detectionRadius)
 		{
@@ -47,11 +53,10 @@ namespace XYZRoguelike
 		{
 			target = nullptr;
 		}
-	}	
+	}
 
 	void PlayerSearchComponent::Render()
 	{
-
 	}
 
 	XYZEngine::GameObject* PlayerSearchComponent::GetTarget() const

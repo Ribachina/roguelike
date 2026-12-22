@@ -22,7 +22,7 @@ namespace XYZEngine
 	{
 		sf::Clock gameClock;
 		sf::Event event;
-		
+
 		while (RenderSystem::Instance()->GetMainWindow().isOpen())
 		{
 			sf::Time dt = gameClock.restart();
@@ -44,7 +44,7 @@ namespace XYZEngine
 			RenderSystem::Instance()->GetMainWindow().clear();
 
 			GameWorld::Instance()->Update(deltaTime);
-			GameWorld::Instance()->FixedUpdate(deltaTime);
+			// GameWorld::Instance()->FixedUpdate(deltaTime);
 			GameWorld::Instance()->Render();
 			GameWorld::Instance()->LateUpdate();
 

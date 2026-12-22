@@ -3,7 +3,7 @@
 
 class GameStateData
 {
-public:
+  public:
 	virtual ~GameStateData() = default;
 
 	virtual void Init() = 0;
@@ -11,4 +11,3 @@ public:
 	virtual void Update(float timeDelta) = 0;
 	virtual void Draw(sf::RenderWindow& window) = 0;
 };
-

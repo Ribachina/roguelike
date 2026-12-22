@@ -27,7 +27,7 @@ namespace XYZRoguelike
 
 	class GameStatePlayingData : public GameStateData, public IObserver, public std::enable_shared_from_this<GameStatePlayingData>
 	{
-	public:
+	  public:
 		void Init() override;
 		void HandleWindowEvent(const sf::Event& event) override;
 		void Update(float timeDelta) override;
@@ -35,10 +35,9 @@ namespace XYZRoguelike
 		void LoadNextLevel();
 		void Notify(std::shared_ptr<IObservable> observable) override;
 
-	private:
+	  private:
 		void createBlocks();
-		void GetBallInverse(const sf::Vector2f& ballPos, const sf::FloatRect& blockRect, bool& needInverseDirX,
-			bool& needInverseDirY);
+		void GetBallInverse(const sf::Vector2f& ballPos, const sf::FloatRect& blockRect, bool& needInverseDirX, bool& needInverseDirY);
 
 		// Resources
 		sf::Texture appleTexture;
@@ -61,16 +60,15 @@ namespace XYZRoguelike
 		sf::Sound gameOverSound;
 		sf::Sound bonusSound;
 
-		//Blocks creator
+		// Blocks creator
 		std::unordered_map<BlockType, std::unique_ptr<BlockFactory>> factories;
 		int breackableBlocksCount = 0;
 
-		//Levels
+		// Levels
 		LevelLoader levelLoder;
 		int currentLevel = 0;
 
-
-		//Bonus
+		// Bonus
 		std::map<BonusType, Bonus> bonuses;
 	};
 }

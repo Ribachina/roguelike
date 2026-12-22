@@ -12,17 +12,17 @@ namespace XYZEngine
 namespace XYZRoguelike
 {
 	class AttackComponent;
-	
+
 	// Класс управления игроком
 	class PlayerControllerComponent : public XYZEngine::Component
 	{
-	public:
+	  public:
 		PlayerControllerComponent(XYZEngine::GameObject* gameObject);
 
 		void Update(float deltaTime) override;
 		void Render() override;
 
-	private:
+	  private:
 		XYZEngine::InputComponent* input = nullptr;
 		XYZEngine::RigidbodyComponent* rigidbody = nullptr;
 		XYZEngine::AudioComponent* audio = nullptr;
@@ -37,5 +37,11 @@ namespace XYZRoguelike
 
 		AttackComponent* attack = nullptr;
 		bool attackWasPressed = false;
+
+		void TryPickupWeapon(); // Поиск и подбор БЛИЖАЙШЕГО оружия
+
+		bool pickupWasPressed = false;
+
+		XYZEngine::GameObject* FindNearestEnemy() const; // Возвращаем ближайшего ЖИВОГО противника
 	};
 }

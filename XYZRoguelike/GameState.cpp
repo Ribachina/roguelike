@@ -9,12 +9,9 @@
 
 #include <assert.h>
 
-
 namespace XYZRoguelike
 {
-	GameState::GameState(GameStateType type, bool isExclusivelyVisible)
-		: type(type)
-		, isExclusivelyVisible(isExclusivelyVisible)
+	GameState::GameState(GameStateType type, bool isExclusivelyVisible) : type(type), isExclusivelyVisible(isExclusivelyVisible)
 	{
 		switch (type)
 		{
@@ -52,14 +49,16 @@ namespace XYZRoguelike
 			assert(false); // We want to know if we forgot to implement new game state
 			break;
 		}
-		if (data) {
+		if (data)
+		{
 			data->Init();
 		}
 	}
 
 	GameState::~GameState()
 	{
-		if (data) {
+		if (data)
+		{
 			data = nullptr;
 		}
 	}

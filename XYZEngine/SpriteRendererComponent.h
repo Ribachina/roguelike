@@ -9,7 +9,7 @@ namespace XYZEngine
 {
 	class SpriteRendererComponent : public Component
 	{
-	public:
+	  public:
 		SpriteRendererComponent(GameObject* gameObject);
 		~SpriteRendererComponent();
 
@@ -22,7 +22,12 @@ namespace XYZEngine
 
 		void FlipX(bool flip);
 		void FlipY(bool flip);
-	private:
+
+		void SetOrigin(float x, float y); // Устанавливает относительную точку вращения спрайта
+
+		void SyncTransform(); // Синхронизирует трансформацию спрайта с TransformComponent
+
+	  private:
 		Vector2Df scale;
 		sf::Sprite* sprite;
 		TransformComponent* transform;

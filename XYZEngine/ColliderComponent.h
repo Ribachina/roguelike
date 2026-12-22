@@ -12,7 +12,7 @@ namespace XYZEngine
 {
 	class ColliderComponent : public Component
 	{
-	public:
+	  public:
 		ColliderComponent(GameObject* gameObject);
 
 		virtual void Update(float deltaTime) = 0;
@@ -31,7 +31,9 @@ namespace XYZEngine
 
 		friend class PhysicsSystem;
 
-	protected:
+		virtual void RefreshBounds() = 0; // Обновляет границы коллайдера
+
+	  protected:
 		sf::FloatRect bounds;
 		bool isTrigger = false;
 

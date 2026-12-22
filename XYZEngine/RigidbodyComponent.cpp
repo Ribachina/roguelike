@@ -21,11 +21,11 @@ namespace XYZEngine
 
 		if (std::abs(linearVelocity.x) < 0.001f)
 		{
-			linearVelocity = { 0.f, linearVelocity.y };
+			linearVelocity = {0.f, linearVelocity.y};
 		}
 		if (std::abs(linearVelocity.y) < 0.001f)
 		{
-			linearVelocity = { linearVelocity.x, 0.f };
+			linearVelocity = {linearVelocity.x, 0.f};
 		}
 
 		if (std::abs(angleVelocity) < 0.001f)
@@ -35,7 +35,6 @@ namespace XYZEngine
 	}
 	void RigidbodyComponent::Render()
 	{
-
 	}
 
 	void RigidbodyComponent::SetLinearVelocity(Vector2Df newLinearVelocity)

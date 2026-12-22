@@ -176,13 +176,18 @@
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="BlockFactory.cpp" />
     <ClCompile Include="Bonus.cpp" />
+    <ClCompile Include="CharacterAnimationComponent.cpp" />
     <ClCompile Include="CharacterStatsComponent.cpp" />
+    <ClCompile Include="CreeperEnemy.cpp" />
+    <ClCompile Include="DeathComponent.cpp" />
     <ClCompile Include="DeveloperLevel.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyAttackComponent.cpp" />
     <ClCompile Include="EnemyChaseComponent.cpp" />
+    <ClCompile Include="EnemySpawner.cpp" />
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="GameOverComponent.cpp" />
     <ClCompile Include="GameResources.cpp" />
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="GameStateData.cpp" />
@@ -208,6 +213,9 @@
     <ClCompile Include="Text.cpp" />
     <ClCompile Include="ThreeHitBlock.cpp" />
     <ClCompile Include="Wall.cpp" />
+    <ClCompile Include="WeaponComponent.cpp" />
+    <ClCompile Include="WeaponPickupComponent.cpp" />
+    <ClCompile Include="WeaponPresets.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Application.h" />
@@ -216,13 +224,18 @@
     <ClInclude Include="Block.h" />
     <ClInclude Include="BlockFactory.h" />
     <ClInclude Include="Bonus.h" />
+    <ClInclude Include="CharacterAnimationComponent.h" />
     <ClInclude Include="CharacterStatsComponent.h" />
+    <ClInclude Include="CreeperEnemy.h" />
+    <ClInclude Include="DeathComponent.h" />
     <ClInclude Include="DeveloperLevel.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyAttackComponent.h" />
     <ClInclude Include="EnemyChaseComponent.h" />
+    <ClInclude Include="EnemySpawner.h" />
     <ClInclude Include="Floor.h" />
     <ClInclude Include="GameObject.h" />
+    <ClInclude Include="GameOverComponent.h" />
     <ClInclude Include="GameResources.h" />
     <ClInclude Include="GameState.h" />
     <ClInclude Include="GameStateData.h" />
@@ -253,6 +266,10 @@
     <ClInclude Include="ThreeHitBlock.h" />
     <ClInclude Include="Vector.h" />
     <ClInclude Include="Wall.h" />
+    <ClInclude Include="WeaponComponent.h" />
+    <ClInclude Include="WeaponData.h" />
+    <ClInclude Include="WeaponPickupComponent.h" />
+    <ClInclude Include="WeaponPresets.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\XYZEngine\XYZEngine.vcxproj">

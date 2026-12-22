@@ -5,15 +5,15 @@
 
 namespace XYZEngine
 {
-	TransformComponent::TransformComponent(GameObject* gameObject) : Component(gameObject) {}
+	TransformComponent::TransformComponent(GameObject* gameObject) : Component(gameObject)
+	{
+	}
 
 	void TransformComponent::Update(float deltaTime)
 	{
-
 	}
 	void TransformComponent::Render()
 	{
-
 	}
 
 	void TransformComponent::MoveBy(const Vector2Df& offset)
@@ -34,7 +34,7 @@ namespace XYZEngine
 	}
 	void TransformComponent::SetWorldPosition(float positionX, float positionY)
 	{
-		Vector2Df newPosition = { positionX, positionY };
+		Vector2Df newPosition = {positionX, positionY};
 		if (parent == nullptr)
 		{
 			localPosition = newPosition;
@@ -124,7 +124,7 @@ namespace XYZEngine
 	}
 	void TransformComponent::SetWorldScale(float scaleX, float scaleY)
 	{
-		Vector2Df newScale = { scaleX, scaleY };
+		Vector2Df newScale = {scaleX, scaleY};
 		if (parent == nullptr)
 		{
 			localScale = newScale;
