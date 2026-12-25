@@ -10,13 +10,13 @@ namespace XYZEngine
 
 namespace XYZRoguelike
 {
-	class DeveloperLevel;
+	class DungeonLevel;
 
 	// √лавное меню. ”правл€ет созданием-удалением объектов в меню, ну и музыкой в меню заодно
 	class MainMenuScene : public XYZEngine::Scene
 	{
 	  public:
-		MainMenuScene(std::shared_ptr<DeveloperLevel> developerLevel);
+		MainMenuScene(std::shared_ptr<DungeonLevel> dungeonLevel);
 
 		void Start() override;
 		void Restart() override;
@@ -25,7 +25,7 @@ namespace XYZRoguelike
 		void StartGame();
 
 	  private:
-		std::shared_ptr<DeveloperLevel> developerLevel;
+		std::shared_ptr<DungeonLevel> dungeonLevel;
 		XYZEngine::GameObject* menuObject = nullptr;
 	};
 }

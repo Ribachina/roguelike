@@ -1,14 +1,16 @@
 #include "MainMenuScene.h"
 #include "MainMenuComponent.h"
-#include "DeveloperLevel.h"
+#include "DungeonLevel.h"
 #include "GameWorld.h"
 #include "GameObject.h"
 #include "ResourceSystem.h"
 #include "RenderSystem.h"
+#include "RenderLayer.h"
 
 namespace XYZRoguelike
 {
-	MainMenuScene::MainMenuScene(std::shared_ptr<DeveloperLevel> developerLevel) : developerLevel(developerLevel)
+	MainMenuScene::MainMenuScene(std::shared_ptr<DungeonLevel> dungeonLevel) 
+		: dungeonLevel(dungeonLevel)
 	{
 	}
 
@@ -19,6 +21,7 @@ namespace XYZRoguelike
 		window.setView(sf::View(sf::FloatRect(0.f, 0.f, 1280.f, 720.f)));
 
 		menuObject = XYZEngine::GameWorld::Instance()->CreateGameObject("MainMenu");
+		menuObject->SetRenderLayer(XYZEngine::RenderLayer::UI);
 
 		auto menuComponent = menuObject->AddComponent<MainMenuComponent>();
 		menuComponent->SetMenuScene(this);
@@ -56,9 +59,9 @@ namespace XYZRoguelike
 	{
 		Stop();
 
-		if (developerLevel != nullptr)
+		if (dungeonLevel != nullptr)
 		{
-			developerLevel->Start();
+			dungeonLevel->StartNewGame();
 		}
 	}
 }

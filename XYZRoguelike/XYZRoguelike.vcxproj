@@ -180,7 +180,7 @@
     <ClCompile Include="CharacterStatsComponent.cpp" />
     <ClCompile Include="CreeperEnemy.cpp" />
     <ClCompile Include="DeathComponent.cpp" />
-    <ClCompile Include="DeveloperLevel.cpp" />
+    <ClCompile Include="DungeonLevel.cpp" />
     <ClCompile Include="Enemy.cpp" />
     <ClCompile Include="EnemyAttackComponent.cpp" />
     <ClCompile Include="EnemyChaseComponent.cpp" />
@@ -192,7 +192,9 @@
     <ClCompile Include="GameState.cpp" />
     <ClCompile Include="GameStateData.cpp" />
     <ClCompile Include="GameStateGameWin.cpp" />
+    <ClCompile Include="LevelExitComponent.cpp" />
     <ClCompile Include="LevelLoader.cpp" />
+    <ClCompile Include="LevelManager.cpp" />
     <ClCompile Include="MainMenuComponent.cpp" />
     <ClCompile Include="MainMenuScene.cpp" />
     <ClCompile Include="MazeGenerator.cpp" />
@@ -228,7 +230,7 @@
     <ClInclude Include="CharacterStatsComponent.h" />
     <ClInclude Include="CreeperEnemy.h" />
     <ClInclude Include="DeathComponent.h" />
-    <ClInclude Include="DeveloperLevel.h" />
+    <ClInclude Include="DungeonLevel.h" />
     <ClInclude Include="Enemy.h" />
     <ClInclude Include="EnemyAttackComponent.h" />
     <ClInclude Include="EnemyChaseComponent.h" />
@@ -243,7 +245,10 @@
     <ClInclude Include="Collidable.h" />
     <ClInclude Include="IDelayedAction.h" />
     <ClInclude Include="IObserver.h" />
+    <ClInclude Include="LevelConfig.h" />
+    <ClInclude Include="LevelExitComponent.h" />
     <ClInclude Include="LevelLoader.h" />
+    <ClInclude Include="LevelManager.h" />
     <ClInclude Include="MainMenuComponent.h" />
     <ClInclude Include="MainMenuScene.h" />
     <ClInclude Include="MazeGenerator.h" />

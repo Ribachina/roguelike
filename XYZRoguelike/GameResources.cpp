@@ -59,6 +59,8 @@ namespace XYZRoguelike
 
 		resources->LoadTexture("game_over", "Resources/Textures/ui/game_over.png"); // Фоновое изображение экрана GameOver
 
+		resources->LoadTexture("stairs_down", "Resources/Textures/dungeon/stairs_down.png"); // Лестница вниз
+
 		LOG_INFO("Game resources loaded");
 	}
 }

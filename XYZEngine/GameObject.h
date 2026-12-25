@@ -3,6 +3,7 @@
 #include <iostream>
 #include <algorithm>
 #include "Logger.h"
+#include "RenderLayer.h"
 
 namespace XYZEngine
 {
@@ -114,6 +115,9 @@ namespace XYZEngine
 		friend class GameWorld;
 		friend class TransformComponent;
 
+		void SetRenderLayer(RenderLayer layer);
+		RenderLayer GetRenderLayer() const;
+
 	  private:
 		std::string name;
 
@@ -122,5 +126,7 @@ namespace XYZEngine
 
 		void AddChild(GameObject* child);
 		void RemoveChild(GameObject* child);
+
+		RenderLayer renderLayer = RenderLayer::Characters;
 	};
 }

@@ -4,12 +4,14 @@
 #include "TransformComponent.h"
 #include "SpriteRendererComponent.h"
 #include "ResourceSystem.h"
+#include "RenderLayer.h"
 
 namespace XYZRoguelike
 {
 	Floor::Floor(float x, float y, float width, float height)
 	{
 		gameObject = XYZEngine::GameWorld::Instance()->CreateGameObject("Floor");
+		gameObject->SetRenderLayer(XYZEngine::RenderLayer::Environment);
 
 		auto renderer = gameObject->AddComponent<XYZEngine::SpriteRendererComponent>();
 		renderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("floor"));

@@ -3,12 +3,14 @@
 
 #include <SFML/Graphics.hpp>
 #include "Engine.h"
-#include "DeveloperLevel.h"
+#include "DungeonLevel.h"
 #include "GameResources.h"
 #include "MainMenuScene.h"
 #include "Logger.h"
 #include <exception>
 #include <cstdlib>
+#include "LevelConfig.h"
+#include "LevelManager.h"
 
 using namespace XYZRoguelike;
 
@@ -23,9 +25,9 @@ int main()
 
 		GameResources::Load();
 
-		auto developerLevel = std::make_shared<DeveloperLevel>();
-		auto mainMenuScene = std::make_shared<MainMenuScene>(developerLevel);
-		developerLevel->SetMainMenu(mainMenuScene.get());
+		auto dungeonLevel = std::make_shared<DungeonLevel>();
+		auto mainMenuScene = std::make_shared<MainMenuScene>(dungeonLevel);
+		dungeonLevel->SetMainMenu(mainMenuScene.get());
 
 		mainMenuScene->Start();
 

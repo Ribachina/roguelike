@@ -10,6 +10,7 @@
 #include "CharacterAnimationComponent.h"
 #include "WeaponComponent.h"
 #include "WeaponPresets.h"
+#include "RenderLayer.h"
 
 namespace XYZRoguelike
 {
@@ -22,6 +23,7 @@ namespace XYZRoguelike
 		playerRenderer->SetPixelSize(32, 32);
 
 		auto weapon = XYZEngine::GameWorld::Instance()->CreateGameObject("Weapon"); // ׁמחהא¸ל מעהוכüםûי מבתוךע Weapon
+		weapon->SetRenderLayer(XYZEngine::RenderLayer::EquippedWeapons);
 
 		auto weaponRenderer = weapon->AddComponent<XYZEngine::SpriteRendererComponent>();
 		weaponRenderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("wall_01"));
