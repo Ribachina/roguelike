@@ -1,5 +1,4 @@
 #pragma once
-
 #include <iostream>
 #include <array>
 #include "Scene.h"
@@ -8,6 +7,8 @@
 #include <vector>
 #include "Wall.h"
 #include "WeaponData.h"
+#include "LevelConfig.h"
+#include "LevelManager.h"
 
 using namespace XYZEngine;
 
@@ -18,7 +19,7 @@ namespace XYZRoguelike
 	class Wall;
 	class MainMenuScene;
 
-	class DeveloperLevel : public Scene
+	class DungeonLevel : public Scene
 	{
 	  public:
 		void Start() override;
@@ -26,6 +27,9 @@ namespace XYZRoguelike
 		void Stop() override;
 
 		void SetMainMenu(MainMenuScene* scene);
+		void StartNewGame();
+
+		void GoToNextLevel();
 
 	  private:
 		friend class MazeGenerator;
@@ -38,6 +42,9 @@ namespace XYZRoguelike
 
 		void SpawnWeaponPickup(const WeaponData& data, float x, float y);
 
-		MainMenuScene* mainMenuScene = nullptr; // Невладеющий указатель на главное меню
+		MainMenuScene* mainMenuScene = nullptr; // Указатель на главное меню
+		LevelManager levelManager;
+
+		void SpawnLevelExit(const XYZEngine::Vector2Df& position);
 	};
 }

@@ -5,12 +5,14 @@
 #include "RigidbodyComponent.h"
 #include "SpriteColliderComponent.h"
 #include "ResourceSystem.h"
+#include "RenderLayer.h"
 
 namespace XYZRoguelike
 {
 	Wall::Wall(float x, float y, float width, float height)
 	{
 		gameObject = XYZEngine::GameWorld::Instance()->CreateGameObject("Wall");
+		gameObject->SetRenderLayer(XYZEngine::RenderLayer::Environment);
 
 		auto renderer = gameObject->AddComponent<XYZEngine::SpriteRendererComponent>();
 		renderer->SetTexture(*XYZEngine::ResourceSystem::Instance()->GetTextureShared("wall_01"));

@@ -70,6 +70,16 @@ namespace XYZEngine
 		}
 	}
 
+	void GameObject::SetRenderLayer(RenderLayer layer)
+	{
+		renderLayer = layer;
+	}
+
+	RenderLayer GameObject::GetRenderLayer() const
+	{
+		return renderLayer;
+	}
+
 	void GameObject::AddChild(GameObject* child)
 	{
 		children.push_back(child);

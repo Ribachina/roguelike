@@ -1,5 +1,5 @@
 #pragma once
-#include "DeveloperLevel.h"
+#include "DungeonLevel.h"
 #include <vector>
 #include <stack>
 
@@ -19,7 +19,7 @@ namespace XYZRoguelike
 		height - Высота лабиринта
 		level - Уровень, в котором будут дорбавлены пол и стены
 		*/
-		MazeGenerator(int width, int height, float tileSize, DeveloperLevel* level);
+		MazeGenerator(int width, int height, float tileSize, DungeonLevel* level);
 		void Generate(); // Генерирует новый лабиринт и создаёь его объекты на уровне
 
 		std::vector<XYZEngine::Vector2Df> GetWalkablePositions() const;
@@ -27,7 +27,7 @@ namespace XYZRoguelike
 	  private:
 		int width, height;
 		const float tileSize;
-		DeveloperLevel* level;
+		DungeonLevel* level;
 		std::vector<std::vector<bool>> grid; // Карта лабиринта false - стена, true - прооход
 
 		std::vector<std::pair<int, int>> GetAvailableDirections(int x, int y); // Возвращает доступные непосещённые направления для генерации

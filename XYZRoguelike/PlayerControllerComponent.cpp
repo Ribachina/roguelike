@@ -36,6 +36,12 @@ namespace XYZRoguelike
 		float vertical = input->GetVerticalAxis();
 
 		XYZEngine::Vector2Df direction{horizontal, vertical};
+		const float vectorLength = direction.GetLength(); // Нормализуем вектор
+		if (vectorLength > 1.f) // На ноль делить нельзя!
+		{
+			direction.x = direction.x / vectorLength;
+			direction.y = direction.y / vectorLength;
+		}
 
 		rigidbody->SetLinearVelocity(direction * moveSpeed);
 
@@ -91,9 +97,11 @@ namespace XYZRoguelike
 		}
 		pickupWasPressed = pickupPressed;
 	}
+	
 	void PlayerControllerComponent::Render()
 	{
 	}
+	
 	void PlayerControllerComponent::TryPickupWeapon()
 	{
 		auto transform = gameObject->GetComponent<XYZEngine::TransformComponent>();

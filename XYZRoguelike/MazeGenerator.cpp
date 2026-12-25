@@ -1,5 +1,5 @@
 #include "MazeGenerator.h"
-#include "DeveloperLevel.h"
+#include "DungeonLevel.h"
 #include "Wall.h"
 #include "Floor.h"
 #include <cstdlib>
@@ -7,7 +7,8 @@
 
 namespace XYZRoguelike
 {
-	MazeGenerator::MazeGenerator(int width, int height, float tileSize, DeveloperLevel* level) : width(width), height(height), tileSize(tileSize), level(level)
+	MazeGenerator::MazeGenerator(int width, int height, float tileSize, DungeonLevel* level) 
+		: width(width), height(height), tileSize(tileSize), level(level)
 	{
 		grid.resize(height, std::vector<bool>(width, false));
 	}

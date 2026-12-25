@@ -3,6 +3,7 @@
 #include <utility>
 #include <algorithm>
 #include "Logger.h"
+#include "RenderLayer.h"
 
 namespace XYZEngine
 {
@@ -38,9 +39,19 @@ namespace XYZEngine
 
 	void GameWorld::Render()
 	{
-		for (int i = 0; i < gameObjects.size(); i++)
+		const RenderLayer layers[] = {RenderLayer::Environment, RenderLayer::Items, RenderLayer::EquippedWeapons, RenderLayer::Characters, RenderLayer::UI};
+
+		for (auto layer : layers) // Перебираем слои отрисовки
 		{
-			gameObjects[i]->Render();
+			for (auto object : gameObjects) // Перебираем объекты мира
+			{
+				if (object == nullptr || object->GetRenderLayer() != layer) // Пропускаем объекты, которых нет и которые принадлежат другому слою
+				{
+					continue;
+				}
+
+				object->Render(); // Отрисовываем объекты текущего слоя
+			}
 		}
 
 		ExecuteDeferredActions(); // Выполняем отложенные действия после завершения удаления объектов
